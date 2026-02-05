@@ -1,0 +1,31 @@
+# --- B2G Secrets & Keys ---
+# Never commit private keys or sensitive credentials
+*.pem
+*.key
+*.pub
+secrets.json
+.env
+
+# --- Python Environment ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+build/
+dist/
+*.egg-info/
+
+# --- Linux / OS Specific ---
+.DS_Store
+.directory
+.bash_history
+.python_history
+
+# --- Project Specifics ---
+# Local database for caching Care Minutes/RN data before piping
+*.sql
+*.csv
+*.log
+data/
