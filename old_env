@@ -1,0 +1,7 @@
+# --- B2G SVT CONFIG ---
+B2G_CLIENT_ID="KennyHilton"
+B2G_PRIVATE_KEY_PATH="/home/ben/Downloads/M2M/svt_key.pem"
+B2G_SOFTWARE_ID="SW-000003"
+
+# The specific B2G Gateway SVT Auth Endpoint
+B2G_AUTH_URL="https://api.b2g.health.gov.au/acm/Authentication-API/v1/token"
