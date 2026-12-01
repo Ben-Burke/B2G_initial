@@ -20,6 +20,8 @@ def get_svt_token():
     headers = {
         "Content-Type": "application/x-www-form-urlencoded",
         "X-Correlation-Id": correlation_id,
+	"client_id": client_id,
+	"client_secret": client_secret,
     }
     payload = {
         "grant_type": "client_credentials",
@@ -36,7 +38,7 @@ def get_svt_token():
         response = requests.post(auth_url, headers=headers, data=payload, timeout=15)
         print(f"[*] HTTP Status: {response.status_code}")
 
-        if response.status_code == 200:
+        if response.status_code in (200,201):
             data = response.json()
             token = data.get("access_token", "")
             expires_in = data.get("expires_in", "unknown")
