@@ -50,6 +50,8 @@ class B2GConfig:
             api_urls["provider"] = os.environ["B2G_PROVIDER_URL"].rstrip("/")
         if os.getenv("B2G_RN_URL"):
             api_urls["registered-nurses"] = os.environ["B2G_RN_URL"].rstrip("/")
+        if os.getenv("B2G_QI_URL"):
+            api_urls["qi"] = os.environ["B2G_QI_URL"].rstrip("/")            
 
         return cls(
             client_id=client_id,
