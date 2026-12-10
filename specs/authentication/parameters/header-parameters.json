@@ -1,0 +1,24 @@
+{  
+  "correlation_id": {
+    "name": "X-Correlation-Id",
+    "description": "The Correlation ID of the consumer",
+    "required": false,
+    "in": "header",
+    "schema": {
+      "description": "The Correlation ID of the consumer",
+      "example": "86032cbe-a804-4c3b-86ce-ec3041e3effc",
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    }
+  },
+  "x_correlation_id": {  
+  "description": "Correlation ID for tracing the request",
+  "schema": {
+    "type": "string",
+    "required": "true",
+    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+    "example": "86032cbe-a804-4c3b-86ce-ec3041e3effc"
+  }
+} 
+  
+}

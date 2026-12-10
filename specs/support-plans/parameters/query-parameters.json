@@ -1,0 +1,39 @@
+{
+  "identifier": {
+    "name": "identifier",
+    "description": "Patient Id",
+    "required": true,
+    "in": "query",
+    "schema": {
+      "description": "Patient Id",
+      "type": "string",
+      "pattern": "^AC[0-9]{8}$"
+    }
+  },
+  "_include": {
+    "name": "_include",
+    "description": "Include additional resource into Bundle",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "List of resource to include",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [ "CarePlan:supportingInfo","CarePlan:goal","CarePlan:activity-plannedActivityReference" ]
+      }
+    }
+  },
+  "subject": {
+    "name": "subject",
+    "description": "Patient Id",
+    "required": true,
+    "in": "query",
+    "schema": {
+      "description": "Patient Id",
+      "type": "string",
+      "pattern": "^Patient\/AC[0-9]{8}$",
+      "example": "Patient/AC12345678"
+    }
+  }
+}

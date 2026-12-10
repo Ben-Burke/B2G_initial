@@ -1,0 +1,65 @@
+{
+  "subject": {
+    "name": "subject",
+    "description": "Patient Id",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Patient Id",
+      "type": "string",
+      "pattern": "^Patient\/AC[0-9]{8}$",
+      "example": "Patient/AC12345678"
+    }
+  },
+  "status": {
+    "name": "status",
+    "description": "Status of the referral",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Referral Status",
+      "type": "string",
+      "enum": [ "draft", "active", "completed" ],
+      "pattern": "^(draft|active|completed)$"
+    }
+  },
+  "performer": {
+    "name": "performer",
+    "description": "Outlet ID of the referrals",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Outlet ID of the referrals",
+      "type": "string",
+      "pattern": "^Organization/OUT-[A-Za-z0-9](?:-[A-Za-z0-9]+){1,2}$",
+      "example": "Organization/OUT-1-AF34567"
+    }
+  },
+  "page": {
+    "name": "page",
+    "description": "Pagination page number",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Pagination page number",
+      "type": "integer",      
+      "minimum": 1,
+      "default": 1,
+      "example": 1
+    }
+  },
+  "_count": {
+    "name": "_count",
+    "description": "Pagination records per page",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Pagination records per page",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 80,
+      "default": 50,
+      "example": 50      
+    }
+  }
+}

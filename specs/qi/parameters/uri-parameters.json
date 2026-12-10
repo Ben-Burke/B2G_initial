@@ -1,0 +1,26 @@
+{
+  "questionnaire-id" : {
+    "name": "id",
+    "description": "Questionnaire Id",
+    "required": true,
+    "in": "path",
+   "schema": {
+      "description": "Questionnaire Id",
+      "pattern": "^QC-\\d+$",
+      "type": "string"
+    },
+    "example": ""
+  },
+  "questionnaireresponse-id": {
+    "name": "id",
+    "description": "Questionnaire Id",
+    "required": true,
+    "in": "path",
+    "schema": {
+      "description": "Questionnaire Id",
+      "pattern": "^QISV?-\\d+$",
+      "type": "string"
+    },
+    "example": ""
+  }
+}

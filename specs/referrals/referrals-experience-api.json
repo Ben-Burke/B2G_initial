@@ -1,0 +1,2922 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "1.1.9",
+    "title": "Referrals Experience API",
+    "description": "Referrals Experience API"
+  },
+  "security": [
+    {
+      "jwt-enforcement": []
+    }
+  ],
+  "paths": {
+    "/ServiceRequest": {
+      "get": {
+        "description": "Retrieve Service Request bundle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/subject"
+          },
+          {
+            "$ref": "#/components/parameters/status"
+          },
+          {
+            "$ref": "#/components/parameters/performer"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/_count"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/BundleType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ServiceRequestType"
+                      }
+                    ]
+                  }
+                },
+                "examples": {
+                  "bundle-draft-example": {
+                    "$ref": "#/components/examples/get-service-request-bundle-draft-example"
+                  },
+                  "bundle-active-example": {
+                    "$ref": "#/components/examples/get-service-request-bundle-active-example"
+                  },
+                  "bundle-completed-example-1": {
+                    "$ref": "#/components/examples/get-service-request-bundle-completed-example-1"
+                  },
+                  "bundle-completed-example-2": {
+                    "$ref": "#/components/examples/get-service-request-bundle-completed-example-2"
+                  },
+                  "example-1": {
+                    "$ref": "#/components/examples/get-service-request-by-id-example-1"
+                  },
+                  "example-2": {
+                    "$ref": "#/components/examples/get-service-request-by-id-example-2"
+                  },
+                  "example-3": {
+                    "$ref": "#/components/examples/get-service-request-by-id-example-3"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "subject": {
+        "$ref": "/parameters/query-parameters.json#/subject"
+      },
+      "status": {
+        "$ref": "/parameters/query-parameters.json#/status"
+      },
+      "performer": {
+        "$ref": "/parameters/query-parameters.json#/performer"
+      },
+      "page": {
+        "$ref": "/parameters/query-parameters.json#/page"
+      },
+      "_count": {
+        "$ref": "/parameters/query-parameters.json#/_count"
+      },
+      "transaction-id": {
+        "$ref": "/parameters/header-parameters.json#/transaction-id"
+      },
+      "correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/correlation_id"
+      },
+      "x-outlet-id": {
+        "$ref": "/parameters/header-parameters.json#/x-outlet-id"
+      },
+      "x-federated-id": {
+        "$ref": "/parameters/header-parameters.json#/x-federated-id"
+      }
+    },
+    "headers": {
+      "x_correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/x_correlation_id"
+      }
+    },
+    "securitySchemes": {
+      "jwt-enforcement": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "BundleType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "type"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "Indicates this is a domain resource of type 'Bundle'",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "A persistent identifier for the bundle that won't change as a bundle is copied from server to server.",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType"
+            }
+          },
+          "type": {
+            "description": "Indicates the purpose of this bundle - how it is intended to be used. Permissible Values | document | message | transaction | transaction-response | batch | batch-response | history | searchset | collection | subscription-notification",
+            "x-signature": "MAoXyW7qbb",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "timestamp": {
+            "description": "The date/time that the bundle was assembled - i.e. when the resources were placed in the bundle.",
+            "x-signature": "Reeqjkr9na",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "total": {
+            "description": "If a set of search matches, this is the (potentially estimated) total number of entries of type 'match' across all pages in the search. It does not include search.mode = 'include' or 'outcome' entries and it does not provide a count of the number of entries in the Bundle.",
+            "x-signature": "Q0lHCcmTFR",
+            "type": "integer"
+          },
+          "link": {
+            "description": "A series of links that provide context to this bundle.",
+            "x-signature": "fexa7UB6ZK",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LinkType"
+            }
+          },
+          "entry": {
+            "description": "An entry in a bundle resource - will either contain a resource or information about a resource (transactions and history only).",
+            "x-signature": "UPn8S4DV8O",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntryType"
+            }
+          }
+        }
+      },
+      "ServiceRequestType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "intent",
+          "subject",
+          "status"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "intent": {
+            "description": "",
+            "x-signature": "Y9gpWW3AQF",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "occurenceDateTime": {
+            "description": "When the service referral was issued",
+            "x-signature": "lYBUYFGC3w",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "authoredOn": {
+            "description": "When the Service Request was approved/signed",
+            "x-signature": "XdFJG5GSIb",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "subject": {
+            "description": "",
+            "x-signature": "BGHerO5K/e",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "status": {
+            "description": "draft | active | on-hold | entered-in-error | ended | completed | revoked | unknown | Binding: RequestStatus (Required)",
+            "x-signature": "N3B4pNaQZl",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "category": {
+            "description": "Classification of service",
+            "x-signature": "E5k6y/xLIW",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "priority": {
+            "description": "Indicates how quickly the ServiceRequest should be addressed with respect to other requests. routine = low |  | urgent = medium |  | asap = high |  | stat = emergency",
+            "x-signature": "TKzsEXafcD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "code": {
+            "description": "A code or reference that identifies a particular service (i.e., procedure, diagnostic investigation, or panel of investigations) that has been requested.",
+            "x-signature": "a3srRsjOsx",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "A reference from one resource to another",
+                "x-signature": "GffmdQav99",
+                "type": "object",
+                "properties": {
+                  "reference": {
+                    "description": "Literal reference, Relative, internal or absolute URL",
+                    "x-signature": "NW1dhipDLe",
+                    "type": "string"
+                  },
+                  "display": {
+                    "description": "Text alternative for the resource",
+                    "x-signature": "AhgXLN9og1",
+                    "type": "string"
+                  },
+                  "type": {
+                    "description": "Type the reference refers to (e.g. 'Patient')",
+                    "x-signature": "REtYpULEaj",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  }
+                }
+              },
+              "concept": {
+                "description": "Reference to a concept (by class)",
+                "x-signature": "SmaFASoFMO",
+                "type": "object",
+                "properties": {
+                  "coding": {
+                    "description": "Code defined by a terminology system",
+                    "x-signature": "I+esH1JKTE",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "text": {
+                    "description": "Plain text representation of the concept",
+                    "x-signature": "Ic/60UScHT",
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "orderDetail": {
+            "description": "Additional information about the request",
+            "x-signature": "DdnGxn7OMt",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderDetailType"
+            }
+          },
+          "note": {
+            "description": "Comments about the Service Request",
+            "x-signature": "eVkwhQOqMF",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnnotationType"
+            }
+          },
+          "performer": {
+            "description": "The desired performer for doing the requested service",
+            "x-signature": "hnu7rINGVx",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReferenceType"
+            }
+          },
+          "extension": {
+            "x-signature": "j3wYdexSIL",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DueDateExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/AcceptedDateExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/RecommendedPeriodExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/RecommendedServiceFrequencyExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/RecommendedServiceIntensityExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/PlannedReviewDateExtensionType"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "ResponseType": {
+        "x-amf-examples": {
+          "amf_example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Bad Gateway. The Server is unable to process your request at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Requested method is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "amf_example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "forbidden",
+                "details": {
+                  "text": "User is forbidden to perform this action"
+                }
+              }
+            ]
+          },
+          "example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "security",
+                "details": {
+                  "text": "Unauthorised. Incoming request is not authorized"
+                }
+              }
+            ]
+          },
+          "amf_example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "exception",
+                "details": {
+                  "text": "Internal Server Error. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-implemented",
+                "details": {
+                  "text": "The resource you are trying to access is not implemented"
+                }
+              }
+            ]
+          },
+          "amf_example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-found",
+                "details": {
+                  "text": "Requested resource not found"
+                }
+              }
+            ]
+          },
+          "example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Too many requests"
+                }
+              }
+            ]
+          },
+          "amf_example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Media type of the incoming request is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_0": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "invalid",
+                "details": {
+                  "text": "Bad request"
+                }
+              }
+            ]
+          },
+          "amf_example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Not acceptable. Data supplied in the Accept header is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Service Unavailable. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "conflict",
+                "details": {
+                  "text": "Request cannot be processed due to a conflict in the requested data"
+                }
+              }
+            ]
+          },
+          "amf_example_7": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "timeout",
+                "details": {
+                  "text": "Gateway timeout. The server processing your request is unable to respond within the stipulated timeframe"
+                }
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "resourceType",
+          "issue"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "Indicates this is a domain resource of type 'OperationOutcome'",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "issue": {
+            "description": "A single issue associated with the action",
+            "x-signature": "IiWj/k08sV",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IssueType"
+            }
+          }
+        }
+      },
+      "IdentifierType": {
+        "type": "object",
+        "properties": {
+          "use": {
+            "description": "usual | official | temp | secondary | old (If known)",
+            "x-signature": "lI9Cwk0nYZ",
+            "type": "string"
+          },
+          "type": {
+            "description": "Description of identifier",
+            "x-signature": "fxN2P+NXD2",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "system": {
+            "description": "The namespace for the identifier value",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "value": {
+            "description": "The value that is unique",
+            "x-signature": "jJWDYuvJc7",
+            "type": "string"
+          },
+          "period": {
+            "description": "Time period when id is/was valid for use",
+            "x-signature": "GcSxjevfFC",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          },
+          "assigner": {
+            "description": "Organization that issued id (may be just text)",
+            "x-signature": "E4nuyxnfTk",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "LinkType": {
+        "type": "object",
+        "required": [
+          "relation",
+          "url"
+        ],
+        "properties": {
+          "relation": {
+            "description": "A name which details the functional use for this link - see http://www.iana.org/assignments/link-relations/link-relations.xhtml#link-relations-1 icon.",
+            "x-signature": "IlBqy3n0XJ",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "url": {
+            "description": "The reference details for the link.",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          }
+        }
+      },
+      "EntryType": {
+        "type": "object",
+        "properties": {
+          "fullUrl": {
+            "description": "The Absolute URL for the resource. Except for transactions and batches, each entry in a Bundle must have a fullUrl. The fullUrl SHALL NOT disagree with the id in the resource - i.e. if the fullUrl is not a urn:uuid, the URL shall be version-independent URL consistent with the Resource.id. The fullUrl is a version independent reference to the resource. Even when not required, fullUrl MAY be set to a urn:uuid to allow referencing entries in a transaction. The fullUrl can be an arbitrary URI and is not limited to urn:uuid, urn:oid, http, and https. The fullUrl element SHALL have a value except when:  | invoking a create | invoking or responding to an operation where the body is not a single identified resource | invoking or returning the results of a search or history operation.",
+            "x-signature": "Eg3tEl7FJO",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "resource": {
+            "description": "This specification defines a series of different types of resource that can be used to exchange and/or store data in order to solve a wide range of healthcare related problems, both clinical and administrative. In addition, this specification defines several different ways of exchanging the resources.",
+            "x-signature": "lhma9frizy",
+            "type": "object",
+            "properties": {
+              "meta": {
+                "description": "The metadata about the resource. This is content that is maintained by the infrastructure. Changes to the content might not always be associated with version changes to the resource.",
+                "x-signature": "haXj0rccyp",
+                "type": "object",
+                "properties": {
+                  "versionId": {
+                    "description": "The version specific identifier, as it appears in the version portion of the URL. This value changes when the resource is created, updated, or deleted.",
+                    "x-signature": "bvS7qypYb8",
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+                  },
+                  "profile": {
+                    "description": "A list of profiles (references to StructureDefinition resources) that this resource claims to conform to. The URL is a reference to StructureDefinition.url.",
+                    "x-signature": "APdPK+iRlW",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  },
+                  "source": {
+                    "description": "A uri that identifies the source system of the resource. This provides a minimal amount of Provenance information that can be used to track or differentiate the source of information in the resource. The source may identify another FHIR server, document, message, database, etc.",
+                    "x-signature": "T1esinViXN",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  },
+                  "security": {
+                    "description": "Security labels applied to this resource. These tags connect specific resources to the overall security policy and infrastructure.",
+                    "x-signature": "VfAldhp0c4",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "tag": {
+                    "description": "Tags applied to this resource. Tags are intended to be used to identify and relate resources to process and workflow, and applications are not required to consider the tags when interpreting the meaning of a resource.",
+                    "x-signature": "RwAy1+Qat7",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "lastUpdated": {
+                    "description": "An instant in time in a format that is a subset of [ISO8601] icon: YYYY-MM-DDThh:mm:ss.sss+zz:zz (e.g. 2015-02-07T13:28:17.239+02:00 or 2017-01-01T00:00:00Z). The time SHALL specified at least to the second and SHALL include a timezone offset. Actual timezone codes can be sent using the [[[http://hl7.org/fhir/StructureDefinition/timezone extension]]], if desired. Note: This is intended for when precisely observed times are required (typically system logs etc.), and not human-reported times - for those, use date or dateTime (which can be as precise as instant, but is not required to be). instant is a more constrained dateTime",
+                    "x-signature": "DBWSuI5bQK",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  }
+                }
+              },
+              "language": {
+                "description": "The base language in which the resource is written.",
+                "x-signature": "eP1hkLDVKm",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "id": {
+                "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+                "x-signature": "b7lzRVz4nN",
+                "type": "string",
+                "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+              },
+              "implicitRules": {
+                "description": "A reference to a set of rules that were followed when the resource was constructed, and which must be understood when processing the content. Often, this is a reference to an implementation guide that defines the special rules along with other profiles etc.",
+                "x-signature": "cmmPkMt5UO",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "CodeableConceptType": {
+        "type": "object",
+        "properties": {
+          "coding": {
+            "description": "Code defined by a terminology system",
+            "x-signature": "I+esH1JKTE",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodingType"
+            }
+          },
+          "text": {
+            "description": "Plain text representation of the concept",
+            "x-signature": "Ic/60UScHT",
+            "type": "string"
+          }
+        }
+      },
+      "CodingType": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "Identity of the terminology system",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "version": {
+            "description": "Version of the system - if relevant",
+            "x-signature": "eNwr/ek7bR",
+            "type": "string"
+          },
+          "code": {
+            "description": "Symbol in syntax defined by the system",
+            "x-signature": "hLfd/Bh0tD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "display": {
+            "description": "Representation defined by the system",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          },
+          "userSelected": {
+            "description": "If this coding was chosen directly by the user",
+            "x-signature": "bFxVo9fV2x",
+            "type": "boolean"
+          }
+        }
+      },
+      "OrderDetailType": {
+        "type": "object",
+        "required": [
+          "parameter"
+        ],
+        "properties": {
+          "parameter": {
+            "description": "The parameter details for the service being requested",
+            "x-signature": "guCB5hb7K2",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ParameterType"
+            }
+          }
+        }
+      },
+      "AnnotationType": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "authorString": {
+            "description": "Individual responsible for the annotation",
+            "x-signature": "FQVQWo7DXD",
+            "type": "string"
+          },
+          "authorReference": {
+            "description": "Individual responsible for the annotation",
+            "x-signature": "SwvY8ZHJb9",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "time": {
+            "description": "When the annotation was made | ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+            "x-signature": "HItAfdLORn",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "text": {
+            "description": "The annotation - text content (as markdown)",
+            "x-signature": "UG9CZL6maP",
+            "type": "string"
+          }
+        }
+      },
+      "ReferenceType": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "description": "Literal reference, Relative, internal or absolute URL",
+            "x-signature": "NW1dhipDLe",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type the reference refers to (e.g. 'Patient')",
+            "x-signature": "REtYpULEaj",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "display": {
+            "description": "Text alternative for the resource",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          }
+        }
+      },
+      "DueDateExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueDate": {
+            "description": "The Due Date for the Service Referral",
+            "x-signature": "HTaOzSwvf9",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$"
+          }
+        }
+      },
+      "AcceptedDateExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueDate": {
+            "description": "The Due Date for a QuestionnaireResponse that allows the submitter to understand the target Due Date for the submission.",
+            "x-signature": "HTaOzSwvf9",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$"
+          }
+        }
+      },
+      "RecommendedPeriodExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valuePeriod": {
+            "description": "The recommended start and end dates for the service",
+            "x-signature": "AXRyXuJZqV",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          }
+        }
+      },
+      "RecommendedServiceFrequencyExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "the recommended frequency of the referred service",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "RecommendedServiceIntensityExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "the recommended intensity of the referred service",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "PlannedReviewDateExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueDate": {
+            "description": "The planned review date for the referred services",
+            "x-signature": "HTaOzSwvf9",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$"
+          }
+        }
+      },
+      "IssueType": {
+        "type": "object",
+        "required": [
+          "severity",
+          "code"
+        ],
+        "properties": {
+          "severity": {
+            "description": "Indicates whether the issue indicates a variation from successful processing. fatal | error | warning | information | success | bounded to https://www.hl7.org/fhir/valueset-issue-severity.html (required)",
+            "x-signature": "Lv+bcLSxDt",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "code": {
+            "description": "Describes the type of the issue. The system that creates an OperationOutcome SHALL choose the most applicable code from the IssueType value set, and may additional provide its own code for the error in the details element.",
+            "x-signature": "BjZAF3EqCL",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "details": {
+            "description": "Describes the type of the issue. The system that creates an OperationOutcome SHALL choose the most applicable code from the IssueType value set, and may additional provide its own code for the error in the details element. Binding: https://www.hl7.org/fhir/valueset-operation-outcome.html (example)",
+            "x-signature": "fcjVcKcWVw",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType_1"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "diagnostics": {
+            "description": "Additional diagnostic information about the issue.",
+            "x-signature": "FUFBzjdCDX",
+            "type": "string"
+          },
+          "expression": {
+            "description": "A simple subset of FHIRPath limited to element names, repetition indicators and the default child accessor that identifies one of the elements in the resource that caused this issue to be raised.",
+            "x-signature": "hevbFgLdum",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ParameterType": {
+        "type": "object",
+        "required": [
+          "code",
+          "valueString"
+        ],
+        "properties": {
+          "code": {
+            "description": "The detail of the order being requested",
+            "x-signature": "iXe+MWWLTn",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "valueString": {
+            "description": "The value for the order detail",
+            "x-signature": "W7gGH/khyO",
+            "type": "string"
+          }
+        }
+      },
+      "CodingType_1": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "Identity of the terminology system",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "version": {
+            "description": "Version of the system - if relevant",
+            "x-signature": "eNwr/ek7bR",
+            "type": "string"
+          },
+          "code": {
+            "description": "Symbol in syntax defined by the system",
+            "x-signature": "hLfd/Bh0tD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "display": {
+            "description": "Representation defined by the system",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          },
+          "userSelected": {
+            "description": "If this coding was chosen directly by the user",
+            "x-signature": "bFxVo9fV2x",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "examples": {
+      "get-service-request-bundle-draft-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 4,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=draft&_count=10&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=draft&_count=10&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=draft&_count=10&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "1-93AB-7402",
+                  "status": "draft",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "urgent",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-11XYZA90"
+                        }
+                      ],
+                      "text": "Support at Home"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-90K"
+                              }
+                            ]
+                          },
+                          "valueString": "Gardening"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-2222",
+                      "display": "Canberra Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18684",
+                      "display": "Canberra Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Draft referral for home support services."
+                    }
+                  ],
+                  "authoredOn": "2026-02-05",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-03-05"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC23456789",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "2-57CD-9814",
+                  "status": "draft",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC23456789"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "routine",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-22LMNO44"
+                        }
+                      ],
+                      "text": "Social support and community engagement"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-73P"
+                              }
+                            ]
+                          },
+                          "valueString": "Accompanied activities"
+                        },
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-84Q"
+                              }
+                            ]
+                          },
+                          "valueString": "Individual social support"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-2222",
+                      "display": "Canberra Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18684",
+                      "display": "Canberra Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Draft referral for social support services."
+                    }
+                  ],
+                  "authoredOn": "2026-01-15",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-02-15"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC34567890",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "3-64EF-2197",
+                  "status": "draft",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC34567890"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "asap",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-33GHJK88"
+                        }
+                      ],
+                      "text": "Allied health and therapy"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-61R"
+                              }
+                            ]
+                          },
+                          "valueString": "Speech pathology"
+                        },
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-72S"
+                              }
+                            ]
+                          },
+                          "valueString": "Diet or nutrition"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-1111",
+                      "display": "Sydney Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18585",
+                      "display": "Sydney Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Draft referral for therapy and nutrition services."
+                    }
+                  ],
+                  "authoredOn": "2026-01-05",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-02-05"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC45678912",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "4-82GH-5563",
+                  "status": "draft",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC45678912"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "routine",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-99MNOP12"
+                        }
+                      ],
+                      "text": "Transport"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-51T"
+                              }
+                            ]
+                          },
+                          "valueString": "Direct transport"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-1111",
+                      "display": "Sydney Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18585",
+                      "display": "Sydney Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Draft referral for transport assistance."
+                    }
+                  ],
+                  "authoredOn": "2026-01-20",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-02-20"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-service-request-bundle-active-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 4,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=active&_count=10&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=active&_count=10&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=active&_count=10&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "5-11JK-7349",
+                  "status": "active",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "urgent",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-54TYHG77"
+                        }
+                      ],
+                      "text": "Domestic assistance"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-66U"
+                              }
+                            ]
+                          },
+                          "valueString": "Shopping assistance"
+                        },
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-77V"
+                              }
+                            ]
+                          },
+                          "valueString": "Laundry services"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-2222",
+                      "display": "Canberra Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18684",
+                      "display": "Canberra Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Active referral for domestic assistance services."
+                    }
+                  ],
+                  "authoredOn": "2026-02-01",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-03-01"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                      "valueDate": "2026-02-03"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                      "valuePeriod": {
+                        "start": "2026-02-15",
+                        "end": "2026-08-15"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                      "valueCode": "2"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                      "valueCode": "Days per week"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                      "valueDate": "2026-07-15"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC67891234",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "6-45LM-8821",
+                  "status": "active",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC67891234"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "asap",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-81QWER66"
+                        }
+                      ],
+                      "text": "Allied health and therapy"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-88M"
+                              }
+                            ]
+                          },
+                          "valueString": "Physiotherapy"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-2222",
+                      "display": "Canberra Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18684",
+                      "display": "Canberra Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Active referral for physiotherapy services."
+                    }
+                  ],
+                  "authoredOn": "2026-01-25",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-02-25"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                      "valueDate": "2026-01-27"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                      "valuePeriod": {
+                        "start": "2026-02-01",
+                        "end": "2026-08-01"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                      "valueCode": "2"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                      "valueCode": "Days per week"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                      "valueDate": "2026-07-01"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC78912345",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "7-29NP-6645",
+                  "status": "active",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC78912345"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "routine",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-67ZXCV21"
+                        }
+                      ],
+                      "text": "Transport"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-92W"
+                              }
+                            ]
+                          },
+                          "valueString": "Indirect transport"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-1111",
+                      "display": "Sydney Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18585",
+                      "display": "Sydney Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Active referral for transport services."
+                    }
+                  ],
+                  "authoredOn": "2026-02-12",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-03-12"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                      "valueDate": "2026-02-14"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                      "valuePeriod": {
+                        "start": "2026-02-20",
+                        "end": "2026-08-20"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                      "valueCode": "2"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                      "valueCode": "Days per week"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                      "valueDate": "2026-07-20"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC89123456",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "8-73QR-1156",
+                  "status": "active",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC89123456"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "urgent",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-90ASDF33"
+                        }
+                      ],
+                      "text": "Support at Home"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-33L"
+                              }
+                            ]
+                          },
+                          "valueString": "Medication management"
+                        },
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-44N"
+                              }
+                            ]
+                          },
+                          "valueString": "Preparation of meals"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-1111",
+                      "display": "Sydney Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18585",
+                      "display": "Sydney Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Active referral for home-based support services."
+                    }
+                  ],
+                  "authoredOn": "2026-02-18",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-03-18"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                      "valueDate": "2026-02-20"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                      "valuePeriod": {
+                        "start": "2026-02-25",
+                        "end": "2026-08-25"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                      "valueCode": "2"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                      "valueCode": "Days per week"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                      "valueDate": "2026-07-25"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-service-request-bundle-completed-example-1": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 2,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=completed&_count=10&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=completed&_count=10&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=completed&_count=10&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "9-58ST-4472",
+                  "status": "completed",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "urgent",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-71PLMK55"
+                        }
+                      ],
+                      "text": "Allied health and therapy"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-47Z"
+                              }
+                            ]
+                          },
+                          "valueString": "Podiatry"
+                        },
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-58Y"
+                              }
+                            ]
+                          },
+                          "valueString": "Physiotherapy"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-2222",
+                      "display": "Canberra Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18684",
+                      "display": "Canberra Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Completed referral for allied health services."
+                    }
+                  ],
+                  "authoredOn": "2026-01-10",
+                  "occurrenceDateTime": "2026-01-20",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-02-10"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                      "valueDate": "2026-01-12"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                      "valuePeriod": {
+                        "start": "2026-01-20",
+                        "end": "2026-07-20"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                      "valueCode": "2"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                      "valueCode": "Days per week"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                      "valueDate": "2026-06-20"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC99887766",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "10-84UV-9033",
+                  "status": "completed",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC99887766"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "routine",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-36ZXBN78"
+                        }
+                      ],
+                      "text": "Domestic assistance"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-19D"
+                              }
+                            ]
+                          },
+                          "valueString": "General house cleaning"
+                        },
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-28E"
+                              }
+                            ]
+                          },
+                          "valueString": "Laundry services"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-2222",
+                      "display": "Canberra Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18684",
+                      "display": "Canberra Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Completed referral for domestic support."
+                    }
+                  ],
+                  "authoredOn": "2026-01-08",
+                  "occurrenceDateTime": "2026-01-18",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-02-08"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                      "valueDate": "2026-01-10"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                      "valuePeriod": {
+                        "start": "2026-01-18",
+                        "end": "2026-07-18"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                      "valueCode": "2"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                      "valueCode": "Days per week"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                      "valueDate": "2026-06-18"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-service-request-bundle-completed-example-2": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 2,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=completed&_count=10&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=completed&_count=10&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?status=completed&_count=10&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC88776655",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "11-67WX-5219",
+                  "status": "completed",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC88776655"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "asap",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-18BNMK40"
+                        }
+                      ],
+                      "text": "Support at Home"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-62H"
+                              }
+                            ]
+                          },
+                          "valueString": "Gardening"
+                        },
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-73J"
+                              }
+                            ]
+                          },
+                          "valueString": "Preparation of meals"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-1111",
+                      "display": "Sydney Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18585",
+                      "display": "Sydney Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Completed referral for home care services."
+                    }
+                  ],
+                  "authoredOn": "2026-01-03",
+                  "occurrenceDateTime": "2026-01-12",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-02-03"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                      "valueDate": "2026-01-05"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                      "valuePeriod": {
+                        "start": "2026-01-12",
+                        "end": "2026-07-12"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                      "valueCode": "2"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                      "valueCode": "Days per week"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                      "valueDate": "2026-06-12"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC77665544",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "12-39YZ-2684",
+                  "status": "completed",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC77665544"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "routine",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-44QAZX91"
+                        }
+                      ],
+                      "text": "Social support and community engagement"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-81P"
+                              }
+                            ]
+                          },
+                          "valueString": "Individual social support"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-1111",
+                      "display": "Sydney Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-18585",
+                      "display": "Sydney Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Completed referral for social engagement services."
+                    }
+                  ],
+                  "authoredOn": "2026-01-15",
+                  "occurrenceDateTime": "2026-01-25",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-02-15"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                      "valueDate": "2026-01-17"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                      "valuePeriod": {
+                        "start": "2026-01-25",
+                        "end": "2026-07-25"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                      "valueCode": "2"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                      "valueCode": "Days per week"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                      "valueDate": "2026-06-25"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-service-request-by-id-example-1": {
+        "value": [
+          {
+            "resourceType": "ServiceRequest",
+            "id": "6-45LM-8821",
+            "status": "active",
+            "intent": "option",
+            "subject": {
+              "reference": "Patient/AC67891234"
+            },
+            "category": [
+              {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                    "code": "ServiceReferral",
+                    "display": "Referral to Service Provider"
+                  }
+                ],
+                "text": "Service Referral"
+              }
+            ],
+            "priority": "asap",
+            "code": {
+              "concept": {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                    "code": "2-81QWER66"
+                  }
+                ],
+                "text": "Allied health and therapy"
+              }
+            },
+            "orderDetail": [
+              {
+                "parameter": [
+                  {
+                    "code": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                          "code": "1-88M"
+                        }
+                      ]
+                    },
+                    "valueString": "Physiotherapy"
+                  }
+                ]
+              }
+            ],
+            "performer": [
+              {
+                "type": "Organization",
+                "reference": "Organization/OUT-1-FW-2222",
+                "display": "Canberra Health Home Care Services  - Allied Health"
+              },
+              {
+                "type": "HealthcareService",
+                "reference": "HealthcareService/SRV-18684",
+                "display": "Canberra Health Care Group  Community and Home Support"
+              }
+            ],
+            "note": [
+              {
+                "text": "Active referral for physiotherapy services."
+              }
+            ],
+            "authoredOn": "2026-01-25",
+            "extension": [
+              {
+                "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                "valueDate": "2026-02-25"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                "valueDate": "2026-01-27"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                "valuePeriod": {
+                  "start": "2026-02-01",
+                  "end": "2026-08-01"
+                }
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                "valueCode": "2"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                "valueCode": "Days per week"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                "valueDate": "2026-07-01"
+              }
+            ]
+          }
+        ]
+      },
+      "get-service-request-by-id-example-2": {
+        "value": [
+          {
+            "resourceType": "ServiceRequest",
+            "id": "12-39YZ-2684",
+            "status": "completed",
+            "intent": "option",
+            "subject": {
+              "reference": "Patient/AC77665544"
+            },
+            "category": [
+              {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                    "code": "ServiceReferral",
+                    "display": "Referral to Service Provider"
+                  }
+                ],
+                "text": "Service Referral"
+              }
+            ],
+            "priority": "routine",
+            "code": {
+              "concept": {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                    "code": "2-44QAZX91"
+                  }
+                ],
+                "text": "Social support and community engagement"
+              }
+            },
+            "orderDetail": [
+              {
+                "parameter": [
+                  {
+                    "code": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                          "code": "1-81P"
+                        }
+                      ]
+                    },
+                    "valueString": "Individual social support"
+                  }
+                ]
+              }
+            ],
+            "performer": [
+              {
+                "type": "Organization",
+                "reference": "Organization/OUT-1-FW-1111",
+                "display": "Sydney Health Home Care Services  - Allied Health"
+              },
+              {
+                "type": "HealthcareService",
+                "reference": "HealthcareService/SRV-18585",
+                "display": "Sydney Health Care Group  Community and Home Support"
+              }
+            ],
+            "note": [
+              {
+                "text": "Completed referral for social engagement services."
+              }
+            ],
+            "authoredOn": "2026-01-15",
+            "occurrenceDateTime": "2026-01-25",
+            "extension": [
+              {
+                "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                "valueDate": "2026-02-15"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/AcceptedDate",
+                "valueDate": "2026-01-17"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedPeriod",
+                "valuePeriod": {
+                  "start": "2026-01-25",
+                  "end": "2026-07-25"
+                }
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceFrequency",
+                "valueCode": "2"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/RecommendedServiceIntensity",
+                "valueCode": "Days per week"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/PlannedReviewDate",
+                "valueDate": "2026-06-25"
+              }
+            ]
+          }
+        ]
+      },
+      "get-service-request-by-id-example-3": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 2,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC11223344&_count=10&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC11223344&_count=10&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/referrals/v1/ServiceRequest?subject=Patient/AC11223344&_count=10&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest/1-93AB-7402?subject=Patient/AC11223344",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "1-93AB-7402",
+                  "status": "draft",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC11223344"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "urgent",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-11XYZA90"
+                        }
+                      ],
+                      "text": "Support at Home"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-90K"
+                              }
+                            ]
+                          },
+                          "valueString": "Gardening"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-3333",
+                      "display": "Melbourne Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-17684",
+                      "display": "Melbourne Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Draft referral for home support services."
+                    }
+                  ],
+                  "authoredOn": "2026-02-05",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-03-05"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/referrals/v1/ServiceRequest/5-11JK-7349?subject=Patient/AC11223344",
+                "resource": {
+                  "resourceType": "ServiceRequest",
+                  "id": "5-11JK-7349",
+                  "status": "draft",
+                  "intent": "option",
+                  "subject": {
+                    "reference": "Patient/AC11223344"
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ReferralType",
+                          "code": "ServiceReferral",
+                          "display": "Referral to Service Provider"
+                        }
+                      ],
+                      "text": "Service Referral"
+                    }
+                  ],
+                  "priority": "asap",
+                  "code": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/ServiceType",
+                          "code": "2-54TYHG77"
+                        }
+                      ],
+                      "text": "Domestic assistance"
+                    }
+                  },
+                  "orderDetail": [
+                    {
+                      "parameter": [
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-66U"
+                              }
+                            ]
+                          },
+                          "valueString": "Shopping assistance"
+                        },
+                        {
+                          "code": {
+                            "coding": [
+                              {
+                                "system": "http://ontoserver.health.gov.au/CodeSystem/AgedCareServiceSubType",
+                                "code": "1-77V"
+                              }
+                            ]
+                          },
+                          "valueString": "Laundry services"
+                        }
+                      ]
+                    }
+                  ],
+                  "performer": [
+                    {
+                      "type": "Organization",
+                      "reference": "Organization/OUT-1-FW-3333",
+                      "display": "Melbourne Health Home Care Services  - Allied Health"
+                    },
+                    {
+                      "type": "HealthcareService",
+                      "reference": "HealthcareService/SRV-17684",
+                      "display": "Melbourne Health Care Group  Community and Home Support"
+                    }
+                  ],
+                  "note": [
+                    {
+                      "text": "Draft referral for domestic assistance services."
+                    }
+                  ],
+                  "authoredOn": "2026-02-01",
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/DueDate",
+                      "valueDate": "2026-03-01"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "responses": {
+      "400": {
+        "$ref": "/responses/common-error-responses.json#/400-bad-request"
+      },
+      "401": {
+        "$ref": "/responses/common-error-responses.json#/401-unauthorised"
+      },
+      "403": {
+        "$ref": "/responses/common-error-responses.json#/403-forbidden"
+      },
+      "404": {
+        "$ref": "/responses/common-error-responses.json#/404-not-found"
+      },
+      "405": {
+        "$ref": "/responses/common-error-responses.json#/405-not-supported"
+      },
+      "406": {
+        "$ref": "/responses/common-error-responses.json#/406-not-acceptable"
+      },
+      "409": {
+        "$ref": "/responses/common-error-responses.json#/409-conflict"
+      },
+      "415": {
+        "$ref": "/responses/common-error-responses.json#/415-media-not-supported"
+      },
+      "429": {
+        "$ref": "/responses/common-error-responses.json#/429-too-many-request"
+      },
+      "500": {
+        "$ref": "/responses/common-error-responses.json#/500-server-error"
+      },
+      "501": {
+        "$ref": "/responses/common-error-responses.json#/501-not-implemented"
+      },
+      "502": {
+        "$ref": "/responses/common-error-responses.json#/502-bad-gateway"
+      },
+      "503": {
+        "$ref": "/responses/common-error-responses.json#/503-service-unavailable"
+      },
+      "504": {
+        "$ref": "/responses/common-error-responses.json#/504-timeout"
+      }
+    }
+  }
+}

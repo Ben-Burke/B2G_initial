@@ -1,0 +1,14 @@
+{
+  "subject": {
+    "name": "subject",
+    "description": "Patient Id",
+    "required": true,
+    "in": "query",
+    "schema": {
+      "description": "Patient Id",
+      "type": "string",
+      "pattern": "^Patient\/AC[0-9]{8}$",
+      "example": "Patient/AC12345678"
+    }
+  }
+}

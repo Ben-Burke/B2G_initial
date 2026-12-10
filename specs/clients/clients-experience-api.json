@@ -1,0 +1,3840 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "1.1.11",
+    "title": "Clients Experience API",
+    "description": "Clients Experience API"
+  },
+  "security": [
+    {
+      "jwt-enforcement": []
+    }
+  ],
+  "paths": {
+    "/Patient": {
+      "get": {
+        "description": "Get patient or bundle with patient and related person",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/identifier"
+          },
+          {
+            "$ref": "#/components/parameters/_revinclude"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/BundleType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/PatientType"
+                      }
+                    ]
+                  }
+                },
+                "examples": {
+                  "get-patient-bundle-example": {
+                    "$ref": "#/components/examples/get-patient-bundle-example"
+                  },
+                  "get-patient-by-identifier-example": {
+                    "$ref": "#/components/examples/get-patient-by-identifier-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/Patient/{id}": {
+      "get": {
+        "description": "Find patient record utilising a specific MAC ID",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PatientType"
+                  }
+                },
+                "examples": {
+                  "get-patient-by-id-example": {
+                    "$ref": "#/components/examples/get-patient-by-id-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/RelatedPerson": {
+      "get": {
+        "description": "Get related persons of patient",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/patient"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/BundleType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/RelatedPersonType"
+                      }
+                    ]
+                  }
+                },
+                "examples": {
+                  "get-related-person-bundle-example": {
+                    "$ref": "#/components/examples/get-related-person-bundle-example"
+                  },
+                  "get-related-person-by-patient-identifier-example": {
+                    "$ref": "#/components/examples/get-related-person-by-patient-identifier-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/RelatedPerson/{id}": {
+      "get": {
+        "description": "Get related person of patient",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9](?:-[A-Za-z0-9]+){1,2}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/patient"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RelatedPersonType"
+                  }
+                },
+                "examples": {
+                  "get-related-person-by-id-example-1": {
+                    "$ref": "#/components/examples/get-related-person-by-id-example-1"
+                  },
+                  "get-related-person-by-id-example-2": {
+                    "$ref": "#/components/examples/get-related-person-by-id-example-2"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "transaction-id": {
+        "$ref": "/parameters/header-parameters.json#/transaction-id"
+      },
+      "x-federated-id": {
+        "$ref": "/parameters/header-parameters.json#/x-federated-id"
+      },
+      "x-outlet-id": {
+        "$ref": "/parameters/header-parameters.json#/x-outlet-id"
+      },
+      "correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/correlation_id"
+      },
+      "id": {
+        "$ref": "/parameters/query-parameters.json#/id"
+      },
+      "identifier": {
+        "$ref": "/parameters/query-parameters.json#/identifier"
+      },
+      "_revinclude": {
+        "$ref": "/parameters/query-parameters.json#/_revinclude"
+      },
+      "patient": {
+        "$ref": "/parameters/query-parameters.json#/patient"
+      }
+    },
+    "headers": {
+      "x_correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/x_correlation_id"
+      }
+    },
+    "securitySchemes": {
+      "jwt-enforcement": {
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    },
+    "schemas": {
+      "schema": {
+        "enum": [
+          "RelatedPerson:patient"
+        ],
+        "type": "string",
+        "pattern": "^(RelatedPerson:patient)$"
+      },
+      "schema_1": {
+        "description": "Pagination page number",
+        "example": 1,
+        "type": "integer",
+        "minimum": 1
+      },
+      "BundleType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "type"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "Indicates this is a domain resource of type 'Bundle'",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "Logical id of this artifact",
+            "x-signature": "b7lzRVz4nN",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+          },
+          "identifier": {
+            "description": "A persistent identifier for the bundle that won't change as a bundle is copied from server to server.",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType"
+            }
+          },
+          "type": {
+            "description": "Indicates the purpose of this bundle - how it is intended to be used. Permissible Values | document | message | transaction | transaction-response | batch | batch-response | history | searchset | collection | subscription-notification",
+            "x-signature": "MAoXyW7qbb",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "timestamp": {
+            "description": "The date/time that the bundle was assembled - i.e. when the resources were placed in the bundle.",
+            "x-signature": "Reeqjkr9na",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "total": {
+            "description": "If a set of search matches, this is the (potentially estimated) total number of entries of type 'match' across all pages in the search. It does not include search.mode = 'include' or 'outcome' entries and it does not provide a count of the number of entries in the Bundle.",
+            "x-signature": "Q0lHCcmTFR",
+            "type": "integer"
+          },
+          "link": {
+            "description": "A series of links that provide context to this bundle.",
+            "x-signature": "fexa7UB6ZK",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LinkType"
+            }
+          },
+          "entry": {
+            "description": "An entry in a bundle resource - will either contain a resource or information about a resource (transactions and history only).",
+            "x-signature": "UPn8S4DV8O",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntryType"
+            }
+          }
+        }
+      },
+      "PatientType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "name",
+          "birthDate"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "A unique external business identifier for the Patient.  | Supported Systems:  | ?official? = 'macid' - This is the My Aged Care identifier for the patient | ?official? = 'ihi' - This is the Individual Health Identifier issued to the patient by Services Australia. Although a preferred identifier, this is known to be sparsely populated in MAC. 'secondary' = 'medicare': The Medicare card number of the patient. Note: a patient can have multiple medicare numbers concurrently, and a 10-digit Medicare number is not unique to a patient (as a single card can contain up to 9 individuals) | 'secondary' = 'dva': Identifies an individual via their Department of Veterans' Affairs number. Noting this is restricted to eligible individuals so is sparsely populated. 'secondary'='pen': Identifies an individual by the Pensioner Concession Card number (AKA: Centrelink Customer Reference Number (CRN))",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType_2"
+            }
+          },
+          "active": {
+            "description": "Whether this patient's record is in active use",
+            "x-signature": "eQJqtKjokr",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "A name associated with the patient",
+            "x-signature": "JtMsCMoxcW",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HumanNameType"
+            }
+          },
+          "birthDate": {
+            "description": "The date of birth for the individual.",
+            "x-signature": "aOyj9+/Q60",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$"
+          },
+          "_birthDate": {
+            "description": "Date of birth extended for time and accuracy indicator",
+            "x-signature": "gw+/z5wUm1",
+            "type": "object",
+            "properties": {
+              "extension": {
+                "x-signature": "Ju6us02VTk",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AccuracyIndicatorExtensionType"
+                }
+              }
+            }
+          },
+          "telecom": {
+            "description": "A contact detail for the individual",
+            "x-signature": "DeZmfc9xhu",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactPointType"
+            }
+          },
+          "gender": {
+            "description": "The gender of a person used for administrative purposes. Permissible Values: male | female | other | unknown",
+            "x-signature": "ZSUSccxS2i",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "extension": {
+            "x-signature": "IjYN+PhCAz",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/IndigenousStatusExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/BirthPlaceExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/AccommodationTypeExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/EthnicityExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/LivingArrangementExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/VeteranOrWidowExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/PreferredCorrespondenceMethodExtensionType"
+                }
+              ]
+            }
+          },
+          "address": {
+            "description": "An address for the individual",
+            "x-signature": "IKixfDh6Kw",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddressType"
+            }
+          },
+          "contact": {
+            "description": "A contact party (e.g. guardian, partner, friend) for the patient",
+            "x-signature": "YEKY+yYI0K",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactType"
+            }
+          },
+          "maritalStatus": {
+            "description": "Marital (civil) status of a patient | Binding: http://hl7.org/fhir/ValueSet/marital-status",
+            "x-signature": "kWKdfYS/My",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "communication": {
+            "description": "A language which may be used to communicate with the patient about his or her health",
+            "x-signature": "Ww7ob+hRzB",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommunicationType"
+            }
+          },
+          "deceasedBoolean": {
+            "description": "Indicates if the individual is deceased",
+            "x-signature": "HvGRXOQDnv",
+            "type": "boolean"
+          }
+        }
+      },
+      "ResponseType": {
+        "x-amf-examples": {
+          "amf_example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Bad Gateway. The Server is unable to process your request at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Requested method is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "amf_example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "forbidden",
+                "details": {
+                  "text": "User is forbidden to perform this action"
+                }
+              }
+            ]
+          },
+          "example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "security",
+                "details": {
+                  "text": "Unauthorised. Incoming request is not authorized"
+                }
+              }
+            ]
+          },
+          "amf_example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "exception",
+                "details": {
+                  "text": "Internal Server Error. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-implemented",
+                "details": {
+                  "text": "The resource you are trying to access is not implemented"
+                }
+              }
+            ]
+          },
+          "amf_example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-found",
+                "details": {
+                  "text": "Requested resource not found"
+                }
+              }
+            ]
+          },
+          "example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Too many requests"
+                }
+              }
+            ]
+          },
+          "amf_example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Media type of the incoming request is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_0": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "invalid",
+                "details": {
+                  "text": "Bad request"
+                }
+              }
+            ]
+          },
+          "amf_example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Not acceptable. Data supplied in the Accept header is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Service Unavailable. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "conflict",
+                "details": {
+                  "text": "Request cannot be processed due to a conflict in the requested data"
+                }
+              }
+            ]
+          },
+          "amf_example_7": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "timeout",
+                "details": {
+                  "text": "Gateway timeout. The server processing your request is unable to respond within the stipulated timeframe"
+                }
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "resourceType",
+          "issue"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "Indicates this is a domain resource of type 'OperationOutcome'",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "issue": {
+            "description": "A single issue associated with the action",
+            "x-signature": "IiWj/k08sV",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IssueType"
+            }
+          }
+        }
+      },
+      "RelatedPersonType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "patient"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "active": {
+            "description": "Whether this patient's record is in active use",
+            "x-signature": "eQJqtKjokr",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "A name associated with the patient",
+            "x-signature": "LXePw9n7jN",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HumanNameType"
+            }
+          },
+          "patient": {
+            "description": "A reference from one resource to another",
+            "x-signature": "Ir83JQnR7Z",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "relationship": {
+            "description": "The personal relationship of the related person to the patient",
+            "x-signature": "gy/2Zm9SOR",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "telecom": {
+            "description": "A contact detail for the individual",
+            "x-signature": "DeZmfc9xhu",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactPointType"
+            }
+          },
+          "gender": {
+            "description": "The gender of a person used for administrative purposes. Permissible Values: male | female | other | unknown",
+            "x-signature": "ZSUSccxS2i",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "birthDate": {
+            "description": "The date of birth for the individual.",
+            "x-signature": "hTBQ98LsLU",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$"
+          },
+          "extension": {
+            "x-signature": "AmCwm/FEiT",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PreferredCorrespondenceMethodExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/RelationshipStatusExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/LivesWithPatientIndicatorExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/PrimaryContactIndicatorExtensionType"
+                }
+              ]
+            }
+          },
+          "address": {
+            "description": "An address for the individual",
+            "x-signature": "IKixfDh6Kw",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddressType"
+            }
+          }
+        }
+      },
+      "IdentifierType": {
+        "type": "object",
+        "properties": {
+          "use": {
+            "description": "usual | official | temp | secondary | old (If known)",
+            "x-signature": "lI9Cwk0nYZ",
+            "type": "string"
+          },
+          "type": {
+            "description": "Description of identifier",
+            "x-signature": "fxN2P+NXD2",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "system": {
+            "description": "The namespace for the identifier value",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "value": {
+            "description": "The value that is unique",
+            "x-signature": "jJWDYuvJc7",
+            "type": "string"
+          },
+          "period": {
+            "description": "Time period when id is/was valid for use",
+            "x-signature": "GcSxjevfFC",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          },
+          "assigner": {
+            "description": "Organization that issued id (may be just text)",
+            "x-signature": "E4nuyxnfTk",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "LinkType": {
+        "type": "object",
+        "required": [
+          "relation",
+          "url"
+        ],
+        "properties": {
+          "relation": {
+            "description": "A name which details the functional use for this link - see http://www.iana.org/assignments/link-relations/link-relations.xhtml#link-relations-1 icon.",
+            "x-signature": "IlBqy3n0XJ",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "url": {
+            "description": "The reference details for the link.",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          }
+        }
+      },
+      "EntryType": {
+        "type": "object",
+        "properties": {
+          "fullUrl": {
+            "description": "The Absolute URL for the resource. Except for transactions and batches, each entry in a Bundle must have a fullUrl. The fullUrl SHALL NOT disagree with the id in the resource - i.e. if the fullUrl is not a urn:uuid, the URL shall be version-independent URL consistent with the Resource.id. The fullUrl is a version independent reference to the resource. Even when not required, fullUrl MAY be set to a urn:uuid to allow referencing entries in a transaction. The fullUrl can be an arbitrary URI and is not limited to urn:uuid, urn:oid, http, and https. The fullUrl element SHALL have a value except when:  | invoking a create | invoking or responding to an operation where the body is not a single identified resource | invoking or returning the results of a search or history operation.",
+            "x-signature": "Eg3tEl7FJO",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "resource": {
+            "description": "This specification defines a series of different types of resource that can be used to exchange and/or store data in order to solve a wide range of healthcare related problems, both clinical and administrative. In addition, this specification defines several different ways of exchanging the resources.",
+            "x-signature": "lhma9frizy",
+            "type": "object",
+            "properties": {
+              "meta": {
+                "description": "The metadata about the resource. This is content that is maintained by the infrastructure. Changes to the content might not always be associated with version changes to the resource.",
+                "x-signature": "haXj0rccyp",
+                "type": "object",
+                "properties": {
+                  "versionId": {
+                    "description": "The version specific identifier, as it appears in the version portion of the URL. This value changes when the resource is created, updated, or deleted.",
+                    "x-signature": "bvS7qypYb8",
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+                  },
+                  "profile": {
+                    "description": "A list of profiles (references to StructureDefinition resources) that this resource claims to conform to. The URL is a reference to StructureDefinition.url.",
+                    "x-signature": "APdPK+iRlW",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  },
+                  "source": {
+                    "description": "A uri that identifies the source system of the resource. This provides a minimal amount of Provenance information that can be used to track or differentiate the source of information in the resource. The source may identify another FHIR server, document, message, database, etc.",
+                    "x-signature": "T1esinViXN",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  },
+                  "security": {
+                    "description": "Security labels applied to this resource. These tags connect specific resources to the overall security policy and infrastructure.",
+                    "x-signature": "VfAldhp0c4",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "tag": {
+                    "description": "Tags applied to this resource. Tags are intended to be used to identify and relate resources to process and workflow, and applications are not required to consider the tags when interpreting the meaning of a resource.",
+                    "x-signature": "RwAy1+Qat7",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "lastUpdated": {
+                    "description": "An instant in time in a format that is a subset of [ISO8601] icon: YYYY-MM-DDThh:mm:ss.sss+zz:zz (e.g. 2015-02-07T13:28:17.239+02:00 or 2017-01-01T00:00:00Z). The time SHALL specified at least to the second and SHALL include a timezone offset. Actual timezone codes can be sent using the [[[http://hl7.org/fhir/StructureDefinition/timezone extension]]], if desired. Note: This is intended for when precisely observed times are required (typically system logs etc.), and not human-reported times - for those, use date or dateTime (which can be as precise as instant, but is not required to be). instant is a more constrained dateTime",
+                    "x-signature": "DBWSuI5bQK",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  }
+                }
+              },
+              "language": {
+                "description": "The base language in which the resource is written.",
+                "x-signature": "eP1hkLDVKm",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "id": {
+                "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+                "x-signature": "b7lzRVz4nN",
+                "type": "string",
+                "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+              },
+              "implicitRules": {
+                "description": "A reference to a set of rules that were followed when the resource was constructed, and which must be understood when processing the content. Often, this is a reference to an implementation guide that defines the special rules along with other profiles etc.",
+                "x-signature": "cmmPkMt5UO",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "IdentifierType_2": {
+        "type": "object",
+        "properties": {
+          "use": {
+            "description": "usual | official | temp | secondary | old (If known)",
+            "x-signature": "lI9Cwk0nYZ",
+            "type": "string"
+          },
+          "type": {
+            "description": "Description of identifier",
+            "x-signature": "fxN2P+NXD2",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "system": {
+            "description": "The namespace for the identifier value",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "value": {
+            "description": "The value that is unique",
+            "x-signature": "jJWDYuvJc7",
+            "type": "string"
+          },
+          "period": {
+            "description": "Time period when id is/was valid for use",
+            "x-signature": "GcSxjevfFC",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          },
+          "assigner": {
+            "description": "Organization that issued id (may be just text)",
+            "x-signature": "E4nuyxnfTk",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "identifier": {
+                "description": "Logical reference, when literal reference is not known",
+                "type": "object",
+                "properties": {
+                  "assigner": {
+                    "description": "Organization that issued id (may be just text)",
+                    "x-signature": "E4nuyxnfTk",
+                    "type": "object",
+                    "properties": {
+                      "reference": {
+                        "description": "Literal reference, Relative, internal or absolute URL",
+                        "x-signature": "NW1dhipDLe",
+                        "type": "string"
+                      },
+                      "display": {
+                        "description": "Text alternative for the resource",
+                        "x-signature": "AhgXLN9og1",
+                        "type": "string"
+                      },
+                      "type": {
+                        "description": "Type the reference refers to (e.g. 'Patient')",
+                        "x-signature": "REtYpULEaj",
+                        "type": "string",
+                        "pattern": "^\\S*$"
+                      }
+                    }
+                  },
+                  "use": {
+                    "description": "usual | official | temp | secondary | old (If known)",
+                    "x-signature": "lI9Cwk0nYZ",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "The value that is unique",
+                    "x-signature": "jJWDYuvJc7",
+                    "type": "string"
+                  },
+                  "period": {
+                    "description": "Time period when id is/was valid for use",
+                    "x-signature": "GcSxjevfFC",
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                        "x-signature": "eEXt1Jsfnv",
+                        "type": "string",
+                        "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                      },
+                      "end": {
+                        "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                        "x-signature": "H+tfQxzpD2",
+                        "type": "string",
+                        "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                      }
+                    }
+                  },
+                  "type": {
+                    "description": "Description of identifier",
+                    "x-signature": "fxN2P+NXD2",
+                    "type": "object",
+                    "properties": {
+                      "coding": {
+                        "description": "Code defined by a terminology system",
+                        "x-signature": "I+esH1JKTE",
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/CodingType"
+                        }
+                      },
+                      "text": {
+                        "description": "Plain text representation of the concept",
+                        "x-signature": "Ic/60UScHT",
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "system": {
+                    "description": "The namespace for the identifier value",
+                    "x-signature": "BY4PnjO9Vu",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  }
+                }
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "HumanNameType": {
+        "type": "object",
+        "properties": {
+          "use": {
+            "description": "",
+            "x-signature": "C/rIbkgNHP",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "text": {
+            "description": "Text representation of the full name",
+            "x-signature": "Ic/60UScHT",
+            "type": "string"
+          },
+          "family": {
+            "description": "Family name (often called 'Surname')",
+            "x-signature": "CaQdihCiam",
+            "type": "string"
+          },
+          "given": {
+            "description": "Given names (not always 'first'). Includes middle names",
+            "x-signature": "RC5YsYK12A",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "suffix": {
+            "description": "Parts that come after the name | This repeating element order: Suffixes appear in the correct order for presenting the name",
+            "x-signature": "huKMiZa7eF",
+            "type": "string"
+          },
+          "prefix": {
+            "description": "Parts that come before the name | This repeating element order: Prefixes appear in the correct order for presenting the name",
+            "x-signature": "WzTPpEC1nz",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "period": {
+            "description": "Time period when name was/is in use",
+            "x-signature": "GcSxjevfFC",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          }
+        }
+      },
+      "AccuracyIndicatorExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCoding": {
+            "description": "Birth date accuracy indicator | Binding: https://healthterminologies.gov.au/fhir/ValueSet/date-accuracy-indicator-1",
+            "x-signature": "UoXyDS7NT7",
+            "type": "object",
+            "properties": {
+              "code": {
+                "description": "Symbol in syntax defined by the system",
+                "x-signature": "hLfd/Bh0tD",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "version": {
+                "description": "Version of the system - if relevant",
+                "x-signature": "eNwr/ek7bR",
+                "type": "string"
+              },
+              "display": {
+                "description": "Representation defined by the system",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "userSelected": {
+                "description": "If this coding was chosen directly by the user",
+                "x-signature": "bFxVo9fV2x",
+                "type": "boolean"
+              },
+              "system": {
+                "description": "Identity of the terminology system",
+                "x-signature": "BY4PnjO9Vu",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "ContactPointType": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "",
+            "x-signature": "K+m2OFQv8g",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "value": {
+            "description": "The actual contact point details",
+            "x-signature": "jJWDYuvJc7",
+            "type": "string"
+          },
+          "use": {
+            "description": "The purpose of this contact point | (http://hl7.org/fhir/R4/valueset-contact-point-use.html) | Permissable Values: home | work | temp | old | mobile - purpose of this contact point",
+            "x-signature": "C/rIbkgNHP",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "rank": {
+            "description": "Specify preferred order of use (1 = highest)",
+            "x-signature": "Zb3rDtKGlL",
+            "type": "integer"
+          },
+          "period": {
+            "description": "Time period when the contact point was/is in use",
+            "x-signature": "V/gwMvTFL2",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PeriodType"
+            }
+          }
+        }
+      },
+      "IndigenousStatusExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCoding": {
+            "description": "A reference to a code defined by a terminology system.",
+            "x-signature": "UoXyDS7NT7",
+            "type": "object",
+            "properties": {
+              "code": {
+                "description": "Symbol in syntax defined by the system",
+                "x-signature": "hLfd/Bh0tD",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "version": {
+                "description": "Version of the system - if relevant",
+                "x-signature": "eNwr/ek7bR",
+                "type": "string"
+              },
+              "display": {
+                "description": "Representation defined by the system",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "userSelected": {
+                "description": "If this coding was chosen directly by the user",
+                "x-signature": "bFxVo9fV2x",
+                "type": "boolean"
+              },
+              "system": {
+                "description": "Identity of the terminology system",
+                "x-signature": "BY4PnjO9Vu",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "BirthPlaceExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueAddress": {
+            "description": "The registered place of birth of the patient. A system may use the address.text if they don't store the birthPlace address in discrete elements.",
+            "x-signature": "cDjTBXtQuz",
+            "type": "object",
+            "properties": {
+              "state": {
+                "description": "sub-unit of a country with limited sovereignty in a federally organized country. A code may be used if codes are in common use (e.g. US 2 letter state codes).",
+                "x-signature": "V67JKi/wti",
+                "type": "string"
+              },
+              "line": {
+                "description": "This component contains the house number, apartment number, street name, street direction, P.O. Box number, delivery hints, and similar address information.",
+                "x-signature": "ZlErKsNgbj",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "use": {
+                "description": "The purpose of this address. Value Set: http://hl7.org/fhir/ValueSet/address-use | Permissible Values: home | work | temp | old | billing",
+                "x-signature": "C/rIbkgNHP",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "country": {
+                "description": "Country - a nation as commonly understood or generally accepted. ISO 3166 3 letter codes can be used in place of a human readable country name.",
+                "x-signature": "kLDspIyTyg",
+                "type": "string"
+              },
+              "district": {
+                "description": "The name of the administrative area (county).",
+                "x-signature": "IyOJP4WeSY",
+                "type": "string"
+              },
+              "text": {
+                "description": "Specifies the entire address as it should be displayed e.g. on a postal label. This may be provided instead of or as well as the specific parts.",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              },
+              "city": {
+                "description": "The name of the city, town, suburb, village or other community or delivery center.",
+                "x-signature": "J54sPCb/90",
+                "type": "string"
+              },
+              "period": {
+                "description": "Time period when address was/is in use.",
+                "x-signature": "GcSxjevfFC",
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                    "x-signature": "eEXt1Jsfnv",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  },
+                  "end": {
+                    "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                    "x-signature": "H+tfQxzpD2",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  }
+                }
+              },
+              "type": {
+                "description": "Distinguishes between physical addresses (those you can visit) and mailing addresses (e.g. PO Boxes and care-of addresses). Most addresses are both. Value Set: http://hl7.org/fhir/address-type | Permissible Values: postal | physical | both",
+                "x-signature": "erLSX3aUGf",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "postalCode": {
+                "description": "A postal code designating a region defined by the postal service.",
+                "x-signature": "ltLz07n5nV",
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "AccommodationTypeExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "EthnicityExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "LivingArrangementExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "Defines the nature of the patient's living arrangement.  | Permissible Values: Lives alone | Not Specified | Not applicable | With family | With friends | With others | With partner",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "VeteranOrWidowExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "Defines if the patient is a veteran, war widow, or war widower | Permissible Values: No, Not stated/unknown, Yes",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "PreferredCorrespondenceMethodExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "A code to indicate the patient?s preferred method for receiving correspondence or communication from healthcare providers or organizations.  | Permissible values are: email : Electronic mail | fax : Facsimile transmission | post : Postal mail | agent : Through an authorised agent | supporter : Through a nominated supporter",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "AddressType": {
+        "type": "object",
+        "properties": {
+          "use": {
+            "description": "The purpose of this address. Value Set: http://hl7.org/fhir/ValueSet/address-use | Permissible Values: home | work | temp | old | billing",
+            "x-signature": "C/rIbkgNHP",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "type": {
+            "description": "Distinguishes between physical addresses (those you can visit) and mailing addresses (e.g. PO Boxes and care-of addresses). Most addresses are both. Value Set: http://hl7.org/fhir/address-type | Permissible Values: postal | physical | both",
+            "x-signature": "erLSX3aUGf",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "text": {
+            "description": "Specifies the entire address as it should be displayed e.g. on a postal label. This may be provided instead of or as well as the specific parts.",
+            "x-signature": "Ic/60UScHT",
+            "type": "string"
+          },
+          "line": {
+            "description": "This component contains the house number, apartment number, street name, street direction, P.O. Box number, delivery hints, and similar address information.",
+            "x-signature": "ZlErKsNgbj",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "city": {
+            "description": "The name of the city, town, suburb, village or other community or delivery center.",
+            "x-signature": "J54sPCb/90",
+            "type": "string"
+          },
+          "district": {
+            "description": "The name of the administrative area (county).",
+            "x-signature": "IyOJP4WeSY",
+            "type": "string"
+          },
+          "state": {
+            "description": "sub-unit of a country with limited sovereignty in a federally organized country. A code may be used if codes are in common use (e.g. US 2 letter state codes).",
+            "x-signature": "V67JKi/wti",
+            "type": "string"
+          },
+          "postalCode": {
+            "description": "A postal code designating a region defined by the postal service.",
+            "x-signature": "ltLz07n5nV",
+            "type": "string"
+          },
+          "country": {
+            "description": "Country - a nation as commonly understood or generally accepted. ISO 3166 3 letter codes can be used in place of a human readable country name.",
+            "x-signature": "kLDspIyTyg",
+            "type": "string"
+          },
+          "period": {
+            "description": "Time period when address was/is in use.",
+            "x-signature": "GcSxjevfFC",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          }
+        }
+      },
+      "ContactType": {
+        "type": "object",
+        "properties": {
+          "relationship": {
+            "description": "The kind of personal relationship | Binding to: https://terminology.hl7.org/6.4.0/ValueSet-v3-PersonalRelationshipRoleType.html",
+            "x-signature": "gy/2Zm9SOR",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "name": {
+            "description": "A name associated with the contact person",
+            "x-signature": "i884g0Ouml",
+            "type": "object",
+            "properties": {
+              "use": {
+                "description": "",
+                "x-signature": "C/rIbkgNHP",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "prefix": {
+                "description": "Parts that come before the name | This repeating element order: Prefixes appear in the correct order for presenting the name",
+                "x-signature": "WzTPpEC1nz",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "suffix": {
+                "description": "Parts that come after the name | This repeating element order: Suffixes appear in the correct order for presenting the name",
+                "x-signature": "huKMiZa7eF",
+                "type": "string"
+              },
+              "family": {
+                "description": "Family name (often called 'Surname')",
+                "x-signature": "CaQdihCiam",
+                "type": "string"
+              },
+              "text": {
+                "description": "Text representation of the full name",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              },
+              "period": {
+                "description": "Time period when name was/is in use",
+                "x-signature": "GcSxjevfFC",
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                    "x-signature": "eEXt1Jsfnv",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  },
+                  "end": {
+                    "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                    "x-signature": "H+tfQxzpD2",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  }
+                }
+              },
+              "given": {
+                "description": "Given names (not always 'first'). Includes middle names",
+                "x-signature": "RC5YsYK12A",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "additionalName": {
+            "description": "Additional names for the contact person",
+            "x-signature": "dsKaM7lQVW",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HumanNameType"
+            }
+          },
+          "telecom": {
+            "description": "A contact detail for the person",
+            "x-signature": "DeZmfc9xhu",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactPointType"
+            }
+          },
+          "address": {
+            "description": "Address for the contact person",
+            "x-signature": "PtsgoIcnyd",
+            "type": "object",
+            "properties": {
+              "state": {
+                "description": "sub-unit of a country with limited sovereignty in a federally organized country. A code may be used if codes are in common use (e.g. US 2 letter state codes).",
+                "x-signature": "V67JKi/wti",
+                "type": "string"
+              },
+              "line": {
+                "description": "This component contains the house number, apartment number, street name, street direction, P.O. Box number, delivery hints, and similar address information.",
+                "x-signature": "ZlErKsNgbj",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "use": {
+                "description": "The purpose of this address. Value Set: http://hl7.org/fhir/ValueSet/address-use | Permissible Values: home | work | temp | old | billing",
+                "x-signature": "C/rIbkgNHP",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "country": {
+                "description": "Country - a nation as commonly understood or generally accepted. ISO 3166 3 letter codes can be used in place of a human readable country name.",
+                "x-signature": "kLDspIyTyg",
+                "type": "string"
+              },
+              "district": {
+                "description": "The name of the administrative area (county).",
+                "x-signature": "IyOJP4WeSY",
+                "type": "string"
+              },
+              "text": {
+                "description": "Specifies the entire address as it should be displayed e.g. on a postal label. This may be provided instead of or as well as the specific parts.",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              },
+              "city": {
+                "description": "The name of the city, town, suburb, village or other community or delivery center.",
+                "x-signature": "J54sPCb/90",
+                "type": "string"
+              },
+              "period": {
+                "description": "Time period when address was/is in use.",
+                "x-signature": "GcSxjevfFC",
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                    "x-signature": "eEXt1Jsfnv",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  },
+                  "end": {
+                    "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                    "x-signature": "H+tfQxzpD2",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  }
+                }
+              },
+              "type": {
+                "description": "Distinguishes between physical addresses (those you can visit) and mailing addresses (e.g. PO Boxes and care-of addresses). Most addresses are both. Value Set: http://hl7.org/fhir/address-type | Permissible Values: postal | physical | both",
+                "x-signature": "erLSX3aUGf",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "postalCode": {
+                "description": "A postal code designating a region defined by the postal service.",
+                "x-signature": "ltLz07n5nV",
+                "type": "string"
+              }
+            }
+          },
+          "gender": {
+            "description": "male | female | other | unknown | Binding: http://hl7.org/fhir/ValueSet/administrative-gender",
+            "x-signature": "ZSUSccxS2i",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "organization": {
+            "description": "Organization that is associated with the contact",
+            "x-signature": "l1/VwroRMV",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReferenceType"
+            }
+          },
+          "period": {
+            "description": "The period during which this contact person or organization is valid to be contacted relating to this patient",
+            "x-signature": "GcSxjevfFC",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          }
+        }
+      },
+      "CodingType": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "Identity of the terminology system",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "version": {
+            "description": "Version of the system - if relevant",
+            "x-signature": "eNwr/ek7bR",
+            "type": "string"
+          },
+          "code": {
+            "description": "Symbol in syntax defined by the system",
+            "x-signature": "hLfd/Bh0tD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "display": {
+            "description": "Representation defined by the system",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          },
+          "userSelected": {
+            "description": "If this coding was chosen directly by the user",
+            "x-signature": "bFxVo9fV2x",
+            "type": "boolean"
+          }
+        }
+      },
+      "CommunicationType": {
+        "type": "object",
+        "required": [
+          "language"
+        ],
+        "properties": {
+          "language": {
+            "description": "The language which can be used to communicate with the patient about his or her health | Binding: https://tx.ontoserver.csiro.au/fhir/ValueSet/common-languages-australia-2",
+            "x-signature": "DbL+krWHFj",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "preferred": {
+            "description": "Language preference indicator",
+            "x-signature": "dKlpnLZiAm",
+            "type": "boolean"
+          }
+        }
+      },
+      "IssueType": {
+        "type": "object",
+        "required": [
+          "severity",
+          "code"
+        ],
+        "properties": {
+          "severity": {
+            "description": "Indicates whether the issue indicates a variation from successful processing. fatal | error | warning | information | success | bounded to https://www.hl7.org/fhir/valueset-issue-severity.html (required)",
+            "x-signature": "Lv+bcLSxDt",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "code": {
+            "description": "Describes the type of the issue. The system that creates an OperationOutcome SHALL choose the most applicable code from the IssueType value set, and may additional provide its own code for the error in the details element.",
+            "x-signature": "BjZAF3EqCL",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "details": {
+            "description": "Describes the type of the issue. The system that creates an OperationOutcome SHALL choose the most applicable code from the IssueType value set, and may additional provide its own code for the error in the details element. Binding: https://www.hl7.org/fhir/valueset-operation-outcome.html (example)",
+            "x-signature": "fcjVcKcWVw",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType_3"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "diagnostics": {
+            "description": "Additional diagnostic information about the issue.",
+            "x-signature": "FUFBzjdCDX",
+            "type": "string"
+          },
+          "expression": {
+            "description": "A simple subset of FHIRPath limited to element names, repetition indicators and the default child accessor that identifies one of the elements in the resource that caused this issue to be raised.",
+            "x-signature": "hevbFgLdum",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CodeableConceptType": {
+        "type": "object",
+        "properties": {
+          "coding": {
+            "description": "Code defined by a terminology system",
+            "x-signature": "I+esH1JKTE",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodingType"
+            }
+          },
+          "text": {
+            "description": "Plain text representation of the concept",
+            "x-signature": "Ic/60UScHT",
+            "type": "string"
+          }
+        }
+      },
+      "RelationshipStatusExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "Related Person Relationship status | Binding: https://ontoserver.health.gov.au/fhir/ValueSet/related-person-relationship-status",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "LivesWithPatientIndicatorExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueBoolean": {
+            "description": "Indicates whether the RelatedPerson lives with the referenced Patient",
+            "x-signature": "MNfRiYdaRT",
+            "type": "boolean"
+          }
+        }
+      },
+      "PrimaryContactIndicatorExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueBoolean": {
+            "description": "Indicates whether the RelatedPerson is the Primary Contact for the referenced Patient",
+            "x-signature": "MNfRiYdaRT",
+            "type": "boolean"
+          }
+        }
+      },
+      "PeriodType": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+            "x-signature": "eEXt1Jsfnv",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "end": {
+            "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+            "x-signature": "H+tfQxzpD2",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          }
+        }
+      },
+      "ReferenceType": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "description": "Literal reference, Relative, internal or absolute URL",
+            "x-signature": "NW1dhipDLe",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type the reference refers to (e.g. 'Patient')",
+            "x-signature": "REtYpULEaj",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "identifier": {
+            "description": "Logical reference, when literal reference is not known",
+            "type": "object",
+            "properties": {
+              "assigner": {
+                "description": "Organization that issued id (may be just text)",
+                "x-signature": "E4nuyxnfTk",
+                "type": "object",
+                "properties": {
+                  "reference": {
+                    "description": "Literal reference, Relative, internal or absolute URL",
+                    "x-signature": "NW1dhipDLe",
+                    "type": "string"
+                  },
+                  "identifier": {
+                    "description": "Logical reference, when literal reference is not known",
+                    "type": "object",
+                    "properties": {
+                      "assigner": {
+                        "description": "Organization that issued id (may be just text)",
+                        "x-signature": "E4nuyxnfTk",
+                        "type": "object",
+                        "properties": {
+                          "reference": {
+                            "description": "Literal reference, Relative, internal or absolute URL",
+                            "x-signature": "NW1dhipDLe",
+                            "type": "string"
+                          },
+                          "display": {
+                            "description": "Text alternative for the resource",
+                            "x-signature": "AhgXLN9og1",
+                            "type": "string"
+                          },
+                          "type": {
+                            "description": "Type the reference refers to (e.g. 'Patient')",
+                            "x-signature": "REtYpULEaj",
+                            "type": "string",
+                            "pattern": "^\\S*$"
+                          }
+                        }
+                      },
+                      "use": {
+                        "description": "usual | official | temp | secondary | old (If known)",
+                        "x-signature": "lI9Cwk0nYZ",
+                        "type": "string"
+                      },
+                      "value": {
+                        "description": "The value that is unique",
+                        "x-signature": "jJWDYuvJc7",
+                        "type": "string"
+                      },
+                      "period": {
+                        "description": "Time period when id is/was valid for use",
+                        "x-signature": "GcSxjevfFC",
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                            "x-signature": "eEXt1Jsfnv",
+                            "type": "string",
+                            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                          },
+                          "end": {
+                            "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                            "x-signature": "H+tfQxzpD2",
+                            "type": "string",
+                            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                          }
+                        }
+                      },
+                      "type": {
+                        "description": "Description of identifier",
+                        "x-signature": "fxN2P+NXD2",
+                        "type": "object",
+                        "properties": {
+                          "coding": {
+                            "description": "Code defined by a terminology system",
+                            "x-signature": "I+esH1JKTE",
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/CodingType"
+                            }
+                          },
+                          "text": {
+                            "description": "Plain text representation of the concept",
+                            "x-signature": "Ic/60UScHT",
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "system": {
+                        "description": "The namespace for the identifier value",
+                        "x-signature": "BY4PnjO9Vu",
+                        "type": "string",
+                        "pattern": "^\\S*$"
+                      }
+                    }
+                  },
+                  "display": {
+                    "description": "Text alternative for the resource",
+                    "x-signature": "AhgXLN9og1",
+                    "type": "string"
+                  },
+                  "type": {
+                    "description": "Type the reference refers to (e.g. 'Patient')",
+                    "x-signature": "REtYpULEaj",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  }
+                }
+              },
+              "use": {
+                "description": "usual | official | temp | secondary | old (If known)",
+                "x-signature": "lI9Cwk0nYZ",
+                "type": "string"
+              },
+              "value": {
+                "description": "The value that is unique",
+                "x-signature": "jJWDYuvJc7",
+                "type": "string"
+              },
+              "period": {
+                "description": "Time period when id is/was valid for use",
+                "x-signature": "GcSxjevfFC",
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                    "x-signature": "eEXt1Jsfnv",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  },
+                  "end": {
+                    "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                    "x-signature": "H+tfQxzpD2",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  }
+                }
+              },
+              "type": {
+                "description": "Description of identifier",
+                "x-signature": "fxN2P+NXD2",
+                "type": "object",
+                "properties": {
+                  "coding": {
+                    "description": "Code defined by a terminology system",
+                    "x-signature": "I+esH1JKTE",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "text": {
+                    "description": "Plain text representation of the concept",
+                    "x-signature": "Ic/60UScHT",
+                    "type": "string"
+                  }
+                }
+              },
+              "system": {
+                "description": "The namespace for the identifier value",
+                "x-signature": "BY4PnjO9Vu",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "display": {
+            "description": "Text alternative for the resource",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          }
+        }
+      },
+      "CodingType_3": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "Identity of the terminology system",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "version": {
+            "description": "Version of the system - if relevant",
+            "x-signature": "eNwr/ek7bR",
+            "type": "string"
+          },
+          "code": {
+            "description": "Symbol in syntax defined by the system",
+            "x-signature": "hLfd/Bh0tD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "display": {
+            "description": "Representation defined by the system",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          },
+          "userSelected": {
+            "description": "If this coding was chosen directly by the user",
+            "x-signature": "bFxVo9fV2x",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "examples": {
+      "get-patient-bundle-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 2,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/clients/v1/Patient?identifier=AC12345678&_revinclude=RelatedPerson:patient"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/clients/v1/Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Patient",
+                  "id": "AC12345678",
+                  "active": true,
+                  "identifier": [
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "https://health.gov.au/fhir/Identifiers/MACID",
+                            "code": "MACID"
+                          }
+                        ],
+                        "text": "MAC Identifier"
+                      },
+                      "system": "https://health.gov.au/fhir/Identifiers/MACID",
+                      "value": "AC12345678"
+                    },
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                            "code": "MC",
+                            "display": "Patient's Medicare Number"
+                          }
+                        ],
+                        "text": "Medicare Number"
+                      },
+                      "system": "http://ns.electronichealth.net.au/id/medicare-number",
+                      "value": "41151234561",
+                      "period": {
+                        "end": "2030-01"
+                      }
+                    },
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                            "code": "HC",
+                            "display": "Health Card Number"
+                          }
+                        ],
+                        "text": "Health Care Card Number"
+                      },
+                      "system": "http://ns.electronichealth.net.au/id/centrelink-customer-reference-number",
+                      "value": "123456789A"
+                    },
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                            "code": "DVG",
+                            "display": "DVA Number (Gold Card)"
+                          }
+                        ],
+                        "text": "DVA Number (Gold)"
+                      },
+                      "system": "http://ns.electronichealth.net.au/id/dva",
+                      "value": "NBUR1111"
+                    },
+                    {
+                      "use": "official",
+                      "type": {
+                        "text": "ACMPS Identifier"
+                      },
+                      "system": "https://servicesaustralia.gov.au/fhir/identifier/acmps",
+                      "value": "1234567890",
+                      "assigner": {
+                        "display": "Services Australia"
+                      }
+                    }
+                  ],
+                  "name": [
+                    {
+                      "use": "official",
+                      "family": "Dyne",
+                      "given": [
+                        "Chris",
+                        "Awesome"
+                      ],
+                      "prefix": [
+                        "Mr"
+                      ]
+                    },
+                    {
+                      "use": "usual",
+                      "family": "Dyne",
+                      "given": [
+                        "Awesome"
+                      ],
+                      "prefix": [
+                        "Mr"
+                      ]
+                    }
+                  ],
+                  "birthDate": "1985-10-14",
+                  "_birthDate": {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org.au/fhir/StructureDefinition/date-accuracy-indicator",
+                        "valueCoding": {
+                          "system": "https://healthterminologies.gov.au/fhir/CodeSystem/date-accuracy-indicator-1",
+                          "code": "AAA",
+                          "display": "Day, month and year are accurate"
+                        }
+                      }
+                    ]
+                  },
+                  "gender": "male",
+                  "maritalStatus": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+                        "code": "M",
+                        "display": "Married"
+                      }
+                    ]
+                  },
+                  "extension": [
+                    {
+                      "url": "http://hl7.org.au/fhir/StructureDefinition/indigenous-status",
+                      "valueCoding": {
+                        "system": "https://healthterminologies.gov.au/fhir/CodeSystem/australian-indigenous-status-1",
+                        "code": "2",
+                        "display": "Torres Strait Islander but not Aboriginal origin"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/accommodation-type",
+                      "valueCode": "Independent living within a retirement village"
+                    },
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/patient-birthPlace",
+                      "valueAddress": {
+                        "country": "AUS"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/patient-ethnicity",
+                      "valueCode": "Australian"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/patient-livingArrangement",
+                      "valueCode": "with-partner"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/veteran-or-war-widow",
+                      "valueCode": "yes"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/preferred-correspondence-method",
+                      "valueCode": "post"
+                    }
+                  ],
+                  "communication": [
+                    {
+                      "language": {
+                        "coding": [
+                          {
+                            "system": "urn:ietf:bcp:47",
+                            "code": "en-AU",
+                            "display": "English (Australia)"
+                          }
+                        ]
+                      },
+                      "preferred": true
+                    }
+                  ],
+                  "address": [
+                    {
+                      "use": "home",
+                      "type": "physical",
+                      "text": "123 Smith St, PeasantVille, Rainbow, Vic  3234",
+                      "line": [
+                        "123 Smith St"
+                      ],
+                      "city": "PleasantVille",
+                      "district": "Rainbow",
+                      "state": "Vic",
+                      "postalCode": "3234"
+                    },
+                    {
+                      "use": "billing",
+                      "type": "postal",
+                      "text": "234 Smith St, PeasantVille, Rainbow, Vic  3234",
+                      "line": [
+                        "234 Smith St"
+                      ],
+                      "city": "PleasantVille",
+                      "district": "Rainbow",
+                      "state": "Vic",
+                      "postalCode": "3234"
+                    },
+                    {
+                      "use": "temp",
+                      "type": "physical",
+                      "text": "345 Smith St, PeasantVille, Rainbow, Vic  3234",
+                      "line": [
+                        "345 Smith St"
+                      ],
+                      "city": "PleasantVille",
+                      "district": "Rainbow",
+                      "state": "Vic",
+                      "postalCode": "3234"
+                    }
+                  ],
+                  "telecom": [
+                    {
+                      "system": "phone",
+                      "value": "+61401234567",
+                      "use": "mobile",
+                      "rank": 1
+                    },
+                    {
+                      "system": "phone",
+                      "value": "+61291234567",
+                      "use": "home"
+                    },
+                    {
+                      "system": "fax",
+                      "value": "+61291234568"
+                    },
+                    {
+                      "system": "email",
+                      "value": "hichris@email.com"
+                    }
+                  ],
+                  "contact": [
+                    {
+                      "name": {
+                        "use": "maiden",
+                        "family": "Princess",
+                        "given": [
+                          "Leila"
+                        ]
+                      },
+                      "relationship": [
+                        {
+                          "coding": [
+                            {
+                              "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                              "code": "child",
+                              "display": "Child"
+                            }
+                          ]
+                        },
+                        {
+                          "coding": [
+                            {
+                              "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                              "code": "car",
+                              "display": "Carer"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/clients/v1/RelatedPerson/1-1HVZMGWR?patient=AC12345678",
+                "resource": {
+                  "resourceType": "RelatedPerson",
+                  "id": "1-1HVZMGWR",
+                  "active": true,
+                  "patient": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "name": [
+                    {
+                      "use": "official",
+                      "family": "Princess",
+                      "given": [
+                        "Leila",
+                        "Sweet"
+                      ],
+                      "prefix": [
+                        "Miss"
+                      ]
+                    },
+                    {
+                      "use": "usual",
+                      "family": "Princess",
+                      "given": [
+                        "Sweet"
+                      ],
+                      "prefix": [
+                        "Miss"
+                      ]
+                    }
+                  ],
+                  "relationship": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                          "code": "child",
+                          "display": "Child"
+                        }
+                      ]
+                    },
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                          "code": "car",
+                          "display": "Carer"
+                        }
+                      ]
+                    }
+                  ],
+                  "telecom": [
+                    {
+                      "system": "phone",
+                      "value": "+61401234589",
+                      "use": "mobile",
+                      "rank": 1
+                    },
+                    {
+                      "system": "phone",
+                      "value": "+61291234589",
+                      "use": "home"
+                    },
+                    {
+                      "system": "email",
+                      "value": "hileila@email.com"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/primary-contact-indicator",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/preferred-correspondence-method",
+                      "valueCode": "email"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/relationship-status",
+                      "valueCode": "Active"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/lives-with-patient-indicator",
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-patient-by-identifier-example": {
+        "value": [
+          {
+            "resourceType": "Patient",
+            "id": "AC23456789",
+            "active": true,
+            "identifier": [
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "https://health.gov.au/fhir/Identifiers/MACID",
+                      "code": "MACID"
+                    }
+                  ],
+                  "text": "MAC Identifier"
+                },
+                "system": "https://health.gov.au/fhir/Identifiers/MACID",
+                "value": "AC23456789"
+              },
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                      "code": "MC",
+                      "display": "Patient's Medicare Number"
+                    }
+                  ],
+                  "text": "Medicare Number"
+                },
+                "system": "http://ns.electronichealth.net.au/id/medicare-number",
+                "value": "41152345671",
+                "period": {
+                  "end": "2030-02"
+                }
+              },
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                      "code": "HC",
+                      "display": "Health Card Number"
+                    }
+                  ],
+                  "text": "Health Care Card Number"
+                },
+                "system": "http://ns.electronichealth.net.au/id/centrelink-customer-reference-number",
+                "value": "234567890A"
+              },
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                      "code": "DVG",
+                      "display": "DVA Number (Gold Card)"
+                    }
+                  ],
+                  "text": "DVA Number (Gold)"
+                },
+                "system": "http://ns.electronichealth.net.au/id/dva",
+                "value": "NBUR2222"
+              },
+              {
+                "use": "official",
+                "type": {
+                  "text": "ACMPS Identifier"
+                },
+                "system": "https://servicesaustralia.gov.au/fhir/identifier/acmps",
+                "value": "2345678901",
+                "assigner": {
+                  "display": "Services Australia"
+                }
+              }
+            ],
+            "name": [
+              {
+                "use": "official",
+                "family": "Pyne",
+                "given": [
+                  "Haris",
+                  "Cool"
+                ],
+                "prefix": [
+                  "Mr"
+                ]
+              },
+              {
+                "use": "usual",
+                "family": "Pyne",
+                "given": [
+                  "Cool"
+                ],
+                "prefix": [
+                  "Mr"
+                ]
+              }
+            ],
+            "birthDate": "1966-10-14",
+            "_birthDate": {
+              "extension": [
+                {
+                  "url": "http://hl7.org.au/fhir/StructureDefinition/date-accuracy-indicator",
+                  "valueCoding": {
+                    "system": "https://healthterminologies.gov.au/fhir/CodeSystem/date-accuracy-indicator-1",
+                    "code": "AAA",
+                    "display": "Day, month and year are accurate"
+                  }
+                }
+              ]
+            },
+            "gender": "male",
+            "maritalStatus": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+                  "code": "S",
+                  "display": "Never Married"
+                }
+              ]
+            },
+            "extension": [
+              {
+                "url": "http://hl7.org.au/fhir/StructureDefinition/indigenous-status",
+                "valueCoding": {
+                  "system": "https://healthterminologies.gov.au/fhir/CodeSystem/australian-indigenous-status-1",
+                  "code": "1",
+                  "display": "Aboriginal but not Torres Strait Islander origin"
+                }
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/accommodation-type",
+                "valueCode": "Private residence: Private/Rental"
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/patient-birthPlace",
+                "valueAddress": {
+                  "country": "AUS"
+                }
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/patient-ethnicity",
+                "valueCode": "Australian"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/patient-livingArrangement",
+                "valueCode": "with-partner"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/veteran-or-war-widow",
+                "valueCode": "yes"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/preferred-correspondence-method",
+                "valueCode": "post"
+              }
+            ],
+            "communication": [
+              {
+                "language": {
+                  "coding": [
+                    {
+                      "system": "urn:ietf:bcp:47",
+                      "code": "en-AU",
+                      "display": "English (Australia)"
+                    }
+                  ]
+                },
+                "preferred": true
+              }
+            ],
+            "address": [
+              {
+                "use": "home",
+                "type": "both",
+                "text": "234 Smith St, PeasantVille, Rainbow, Vic  3234",
+                "line": [
+                  "234 Smith St"
+                ],
+                "city": "PleasantVille",
+                "district": "Rainbow",
+                "state": "Vic",
+                "postalCode": "3234"
+              },
+              {
+                "use": "billing",
+                "type": "postal",
+                "text": "434 Smith St, PeasantVille, Rainbow, Vic  3234",
+                "line": [
+                  "434 Smith St"
+                ],
+                "city": "PleasantVille",
+                "district": "Rainbow",
+                "state": "Vic",
+                "postalCode": "3234"
+              }
+            ],
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+61401234568",
+                "use": "mobile",
+                "rank": 1
+              },
+              {
+                "system": "phone",
+                "value": "+61291234568",
+                "use": "home"
+              },
+              {
+                "system": "fax",
+                "value": "+61291234569"
+              },
+              {
+                "system": "email",
+                "value": "hiharis@email.com"
+              }
+            ],
+            "contact": [
+              {
+                "name": {
+                  "use": "official",
+                  "family": "Pyne",
+                  "given": [
+                    "Pennylope"
+                  ]
+                },
+                "relationship": [
+                  {
+                    "coding": [
+                      {
+                        "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                        "code": "Partner",
+                        "display": "Spouse/Partner"
+                      }
+                    ]
+                  },
+                  {
+                    "coding": [
+                      {
+                        "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                        "code": "car",
+                        "display": "Carer"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "get-patient-by-id-example": {
+        "value": [
+          {
+            "resourceType": "Patient",
+            "id": "AC34567890",
+            "active": true,
+            "identifier": [
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "https://health.gov.au/fhir/Identifiers/MACID",
+                      "code": "MACID"
+                    }
+                  ],
+                  "text": "MAC Identifier"
+                },
+                "system": "https://health.gov.au/fhir/Identifiers/MACID",
+                "value": "AC34567890"
+              },
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                      "code": "MC",
+                      "display": "Patient's Medicare Number"
+                    }
+                  ],
+                  "text": "Medicare Number"
+                },
+                "system": "http://ns.electronichealth.net.au/id/medicare-number",
+                "value": "41153456710",
+                "period": {
+                  "end": "2030-03"
+                }
+              },
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                      "code": "HC",
+                      "display": "Health Card Number"
+                    }
+                  ],
+                  "text": "Health Care Card Number"
+                },
+                "system": "http://ns.electronichealth.net.au/id/centrelink-customer-reference-number",
+                "value": "345678901A"
+              },
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+                      "code": "DVG",
+                      "display": "DVA Number (Gold Card)"
+                    }
+                  ],
+                  "text": "DVA Number (Gold)"
+                },
+                "system": "http://ns.electronichealth.net.au/id/dva",
+                "value": "NBUR3333"
+              },
+              {
+                "use": "official",
+                "type": {
+                  "text": "ACMPS Identifier"
+                },
+                "system": "https://servicesaustralia.gov.au/fhir/identifier/acmps",
+                "value": "3456789012",
+                "assigner": {
+                  "display": "Services Australia"
+                }
+              }
+            ],
+            "name": [
+              {
+                "use": "official",
+                "family": "Smith",
+                "given": [
+                  "Sarah",
+                  "Happy"
+                ],
+                "prefix": [
+                  "Mrs"
+                ]
+              },
+              {
+                "use": "usual",
+                "family": "Smith",
+                "given": [
+                  "Happy"
+                ],
+                "prefix": [
+                  "Mrs"
+                ]
+              }
+            ],
+            "birthDate": "1966-08-15",
+            "_birthDate": {
+              "extension": [
+                {
+                  "url": "http://hl7.org.au/fhir/StructureDefinition/date-accuracy-indicator",
+                  "valueCoding": {
+                    "system": "https://healthterminologies.gov.au/fhir/CodeSystem/date-accuracy-indicator-1",
+                    "code": "AAA",
+                    "display": "Day, month and year are accurate"
+                  }
+                }
+              ]
+            },
+            "gender": "male",
+            "maritalStatus": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+                  "code": "M",
+                  "display": "Married"
+                }
+              ]
+            },
+            "extension": [
+              {
+                "url": "http://hl7.org.au/fhir/StructureDefinition/indigenous-status",
+                "valueCoding": {
+                  "system": "https://healthterminologies.gov.au/fhir/CodeSystem/australian-indigenous-status-1",
+                  "code": "4",
+                  "display": "Neither Aboriginal nor Torres Strait Islander origin"
+                }
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/accommodation-type",
+                "valueCode": "Private residence: Client owns/is purchasing"
+              },
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/patient-birthPlace",
+                "valueAddress": {
+                  "country": "GRC"
+                }
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/patient-ethnicity",
+                "valueCode": "Greek"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/patient-livingArrangement",
+                "valueCode": "With partner"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/veteran-or-war-widow",
+                "valueCode": "yes"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/preferred-correspondence-method",
+                "valueCode": "email"
+              }
+            ],
+            "communication": [
+              {
+                "language": {
+                  "coding": [
+                    {
+                      "system": "urn:ietf:bcp:47",
+                      "code": "en-AU",
+                      "display": "English (Australia)"
+                    }
+                  ]
+                },
+                "preferred": true
+              }
+            ],
+            "address": [
+              {
+                "use": "home",
+                "type": "both",
+                "text": "4 Michael St, PeasantVille, Rainbow, NSW  2234",
+                "line": [
+                  "4 Michael St"
+                ],
+                "city": "PleasantVille",
+                "district": "Rainbow",
+                "state": "NSW",
+                "postalCode": "2234"
+              },
+              {
+                "use": "temp",
+                "type": "physical",
+                "text": "14 Michael St, PeasantVille, Rainbow, NSW  2234",
+                "line": [
+                  "14 Michael St"
+                ],
+                "city": "PleasantVille",
+                "district": "Rainbow",
+                "state": "NSW",
+                "postalCode": "2234"
+              }
+            ],
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+61401234568",
+                "use": "mobile"
+              },
+              {
+                "system": "phone",
+                "value": "+61291234568",
+                "use": "home",
+                "rank": 1
+              },
+              {
+                "system": "fax",
+                "value": "+61291234569"
+              },
+              {
+                "system": "email",
+                "value": "Sarah.s@gmail.com"
+              }
+            ],
+            "contact": [
+              {
+                "name": {
+                  "use": "official",
+                  "family": "Henry",
+                  "given": [
+                    "Princess"
+                  ]
+                },
+                "relationship": [
+                  {
+                    "coding": [
+                      {
+                        "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                        "code": "friend",
+                        "display": "Friend"
+                      }
+                    ]
+                  },
+                  {
+                    "coding": [
+                      {
+                        "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                        "code": "sup",
+                        "display": "Supporter"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": {
+                  "use": "official",
+                  "family": "Smith",
+                  "given": [
+                    "Jane"
+                  ]
+                },
+                "relationship": [
+                  {
+                    "coding": [
+                      {
+                        "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                        "code": "friend",
+                        "display": "Friend"
+                      }
+                    ]
+                  },
+                  {
+                    "coding": [
+                      {
+                        "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                        "code": "sup",
+                        "display": "Supporter"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "get-related-person-bundle-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b9",
+            "type": "searchset",
+            "total": 2,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/clients/v1/RelatedPerson?patient=AC34567890"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/clients/v1/RelatedPerson/1-1HVZMPRQ?patient=AC34567890",
+                "resource": {
+                  "resourceType": "RelatedPerson",
+                  "id": "1-1HVZMPRQ",
+                  "active": true,
+                  "patient": {
+                    "reference": "Patient/AC34567890"
+                  },
+                  "name": [
+                    {
+                      "use": "official",
+                      "family": "Smith",
+                      "given": [
+                        "Jane"
+                      ],
+                      "prefix": [
+                        "Miss"
+                      ]
+                    },
+                    {
+                      "use": "usual",
+                      "family": "Smith",
+                      "given": [
+                        "Jane"
+                      ],
+                      "prefix": [
+                        "Miss"
+                      ]
+                    }
+                  ],
+                  "relationship": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                          "code": "friend",
+                          "display": "Friend"
+                        }
+                      ]
+                    },
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                          "code": "sup",
+                          "display": "Supporter"
+                        }
+                      ]
+                    }
+                  ],
+                  "telecom": [
+                    {
+                      "system": "phone",
+                      "value": "+61401356589",
+                      "use": "mobile",
+                      "rank": 1
+                    },
+                    {
+                      "system": "phone",
+                      "value": "+61291453589",
+                      "use": "home"
+                    },
+                    {
+                      "system": "email",
+                      "value": "jane.s@gmail.com"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/primary-contact-indicator",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/preferred-correspondence-method",
+                      "valueCode": "email"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/relationship-status",
+                      "valueCode": "Active"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/lives-with-patient-indicator",
+                      "valueBoolean": false
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/clients/v1/RelatedPerson/2-2HVZMSTU?patient=AC34567890",
+                "resource": {
+                  "resourceType": "RelatedPerson",
+                  "id": "2-2HVZMSTU",
+                  "active": true,
+                  "patient": {
+                    "reference": "Patient/AC34567890"
+                  },
+                  "name": [
+                    {
+                      "use": "official",
+                      "family": "Henry",
+                      "given": [
+                        "Kate",
+                        "Princess"
+                      ],
+                      "prefix": [
+                        "Miss"
+                      ]
+                    },
+                    {
+                      "use": "usual",
+                      "family": "Henry",
+                      "given": [
+                        "Princess"
+                      ],
+                      "prefix": [
+                        "Miss"
+                      ]
+                    }
+                  ],
+                  "relationship": [
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                          "code": "friend",
+                          "display": "Friend"
+                        }
+                      ]
+                    },
+                    {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                          "code": "sup",
+                          "display": "Supporter"
+                        }
+                      ]
+                    }
+                  ],
+                  "telecom": [
+                    {
+                      "system": "phone",
+                      "value": "+61401256589",
+                      "use": "mobile",
+                      "rank": 1
+                    },
+                    {
+                      "system": "phone",
+                      "value": "+61291454589",
+                      "use": "home"
+                    },
+                    {
+                      "system": "email",
+                      "value": "kate.h@gmail.com"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/primary-contact-indicator",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/preferred-correspondence-method",
+                      "valueCode": "email"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/relationship-status",
+                      "valueCode": "Active"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/lives-with-patient-indicator",
+                      "valueBoolean": false
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-related-person-by-patient-identifier-example": {
+        "value": [
+          {
+            "resourceType": "RelatedPerson",
+            "id": "1-1HVZMGRR",
+            "active": true,
+            "patient": {
+              "reference": "Patient/AC23456789"
+            },
+            "name": [
+              {
+                "use": "official",
+                "family": "Pyne",
+                "given": [
+                  "Pennylope"
+                ],
+                "prefix": [
+                  "Mrs"
+                ]
+              },
+              {
+                "use": "usual",
+                "family": "Pyne",
+                "given": [
+                  "Penny"
+                ],
+                "prefix": [
+                  "Mrs"
+                ]
+              }
+            ],
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                    "code": "Partner",
+                    "display": "Spouse/Partner"
+                  }
+                ]
+              },
+              {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                    "code": "car",
+                    "display": "Carer"
+                  }
+                ]
+              }
+            ],
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+61422123565",
+                "use": "mobile",
+                "rank": 1
+              },
+              {
+                "system": "phone",
+                "value": "+61291231289",
+                "use": "home"
+              },
+              {
+                "system": "email",
+                "value": "hipenny@email.com"
+              }
+            ],
+            "extension": [
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/primary-contact-indicator",
+                "valueBoolean": true
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/preferred-correspondence-method",
+                "valueCode": "email"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/relationship-status",
+                "valueCode": "Active"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/lives-with-patient-indicator",
+                "valueBoolean": true
+              }
+            ]
+          }
+        ]
+      },
+      "get-related-person-by-id-example-1": {
+        "value": [
+          {
+            "resourceType": "RelatedPerson",
+            "id": "1-1HVZMPRQ",
+            "active": true,
+            "patient": {
+              "reference": "Patient/AC34567890"
+            },
+            "name": [
+              {
+                "use": "official",
+                "family": "Smith",
+                "given": [
+                  "Jane"
+                ],
+                "prefix": [
+                  "Miss"
+                ]
+              },
+              {
+                "use": "usual",
+                "family": "Smith",
+                "given": [
+                  "Jane"
+                ],
+                "prefix": [
+                  "Miss"
+                ]
+              }
+            ],
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                    "code": "friend",
+                    "display": "Friend"
+                  }
+                ]
+              },
+              {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                    "code": "sup",
+                    "display": "Supporter"
+                  }
+                ]
+              }
+            ],
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+61401356589",
+                "use": "mobile",
+                "rank": 1
+              },
+              {
+                "system": "phone",
+                "value": "+61291453589",
+                "use": "home"
+              },
+              {
+                "system": "email",
+                "value": "jane.s@gmail.com"
+              }
+            ],
+            "extension": [
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/primary-contact-indicator",
+                "valueBoolean": true
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/preferred-correspondence-method",
+                "valueCode": "email"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/relationship-status",
+                "valueCode": "Active"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/lives-with-patient-indicator",
+                "valueBoolean": false
+              }
+            ]
+          }
+        ]
+      },
+      "get-related-person-by-id-example-2": {
+        "value": [
+          {
+            "resourceType": "RelatedPerson",
+            "id": "2-2HVZMSTU",
+            "active": true,
+            "patient": {
+              "reference": "Patient/AC34567890"
+            },
+            "name": [
+              {
+                "use": "official",
+                "family": "Henry",
+                "given": [
+                  "Kate",
+                  "Princess"
+                ],
+                "prefix": [
+                  "Miss"
+                ]
+              },
+              {
+                "use": "usual",
+                "family": "Henry",
+                "given": [
+                  "Princess"
+                ],
+                "prefix": [
+                  "Miss"
+                ]
+              }
+            ],
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRelationship",
+                    "code": "friend",
+                    "display": "Friend"
+                  }
+                ]
+              },
+              {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/fhir/CodeSystem/AgedCareUserRoleType",
+                    "code": "sup",
+                    "display": "Supporter"
+                  }
+                ]
+              }
+            ],
+            "telecom": [
+              {
+                "system": "phone",
+                "value": "+61401256589",
+                "use": "mobile",
+                "rank": 1
+              },
+              {
+                "system": "phone",
+                "value": "+61291454589",
+                "use": "home"
+              },
+              {
+                "system": "email",
+                "value": "kate.h@gmail.com"
+              }
+            ],
+            "extension": [
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/primary-contact-indicator",
+                "valueBoolean": true
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/preferred-correspondence-method",
+                "valueCode": "email"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/relationship-status",
+                "valueCode": "Active"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/lives-with-patient-indicator",
+                "valueBoolean": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "responses": {
+      "400": {
+        "$ref": "/responses/common-error-responses.json#/400-bad-request"
+      },
+      "401": {
+        "$ref": "/responses/common-error-responses.json#/401-unauthorised"
+      },
+      "403": {
+        "$ref": "/responses/common-error-responses.json#/403-forbidden"
+      },
+      "404": {
+        "$ref": "/responses/common-error-responses.json#/404-not-found"
+      },
+      "405": {
+        "$ref": "/responses/common-error-responses.json#/405-not-supported"
+      },
+      "406": {
+        "$ref": "/responses/common-error-responses.json#/406-not-acceptable"
+      },
+      "409": {
+        "$ref": "/responses/common-error-responses.json#/409-conflict"
+      },
+      "415": {
+        "$ref": "/responses/common-error-responses.json#/415-media-not-supported"
+      },
+      "429": {
+        "$ref": "/responses/common-error-responses.json#/429-too-many-request"
+      },
+      "500": {
+        "$ref": "/responses/common-error-responses.json#/500-server-error"
+      },
+      "501": {
+        "$ref": "/responses/common-error-responses.json#/501-not-implemented"
+      },
+      "502": {
+        "$ref": "/responses/common-error-responses.json#/502-bad-gateway"
+      },
+      "503": {
+        "$ref": "/responses/common-error-responses.json#/503-service-unavailable"
+      },
+      "504": {
+        "$ref": "/responses/common-error-responses.json#/504-timeout"
+      }
+    }
+  }
+}

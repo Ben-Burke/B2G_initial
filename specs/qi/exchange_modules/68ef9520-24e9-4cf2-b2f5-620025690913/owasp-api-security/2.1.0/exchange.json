@@ -1,0 +1,1 @@
+{"main":"ruleset.yaml","name":"OWASP API Security Top 10 2019 Checklist","organizationId":"68ef9520-24e9-4cf2-b2f5-620025690913","groupId":"68ef9520-24e9-4cf2-b2f5-620025690913","assetId":"owasp-api-security","version":"2.1.0","classifier":"ruleset","dependencies":[],"tags":[],"descriptorVersion":"1.0.0"}

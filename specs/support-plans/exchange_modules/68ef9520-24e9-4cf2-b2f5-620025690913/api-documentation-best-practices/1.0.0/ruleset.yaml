@@ -1,0 +1,51 @@
+#%Validation Profile 1.0
+profile: API Documentation Best Practices
+description: |-
+  This ruleset contains several best practices for API documentation associated with an API asset that is published in Exchange.
+
+warning:
+  - documentation-should-be-defined
+  - api-notebook
+  - faq
+
+prefixes:
+  api: http://anypoint.com/vocabs/api#
+  catalog: http://anypoint.com/vocabs/digital-repository#
+validations:
+  documentation-should-be-defined:
+    message: The API should have documentation.
+    targetClass: api.Project
+    aspect:
+      - anypoint.documentation
+    propertyConstraints:
+      api.documentation:
+        minCount: 1
+
+  api-notebook:
+    message: The API documentation should include an API notebook. 
+    targetClass: api.Project
+    aspect:
+      - anypoint.documentation
+    propertyConstraints:
+      api.documentation:
+        atLeast:
+          count: 1
+          validation:
+            propertyConstraints:
+              core.name:
+                in:
+                  - api-notebook
+  faq:
+    message: The API documentation should include an FAQ page.
+    targetClass: api.Project
+    aspect:
+      - anypoint.documentation
+    propertyConstraints:
+      api.documentation:
+        atLeast:
+          count: 1
+          validation:
+            propertyConstraints:
+              core.name:
+                in:
+                  - faq

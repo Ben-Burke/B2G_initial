@@ -1,0 +1,55 @@
+import uuid
+from typing import Any
+import requests
+from core_b2g.config import B2GConfig
+from core_b2g.auth import TokenManager
+
+
+class B2GClient:
+    def __init__(self, config: B2GConfig | None = None):
+        self.config = config or B2GConfig.from_env()
+        self.auth = TokenManager(self.config)
+        self.session = requests.Session()
+
+    def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
+        headers = {
+            "Authorization": f"Bearer {self.auth.get_token()}",
+            "client_id": self.config.client_id,
+            "client_secret": self.config.client_secret,
+            "X-Correlation-Id": str(uuid.uuid4()),
+            "Accept": "application/json",
+        }
+        if self.config.federated_id:
+            headers["X-Federated-Id"] = self.config.federated_id
+        if extra:
+            headers.update(extra)
+        return headers
+
+    def request(
+        self,
+        method: str,
+        api: str,
+        path: str,
+        params: dict[str, Any] | None = None,
+        json_body: dict[str, Any] | None = None,
+    ) -> requests.Response:
+        api_base = self.config.api_urls[api]
+        url = f"{api_base}/{path.lstrip('/')}"
+        headers = self._headers({"Content-Type": "application/json"} if json_body else None)
+        return self.session.request(
+            method=method.upper(),
+            url=url,
+            headers=headers,
+            params=params,
+            json=json_body,
+            timeout=30,
+        )
+
+    def get(self, api: str, path: str, params: dict[str, Any] | None = None) -> requests.Response:
+        return self.request("GET", api, path, params=params)
+
+    def post(self, api: str, path: str, json_body: dict[str, Any]) -> requests.Response:
+        return self.request("POST", api, path, json_body=json_body)
+
+    def patch(self, api: str, path: str, json_body: dict[str, Any]) -> requests.Response:
+        return self.request("PATCH", api, path, json_body=json_body)

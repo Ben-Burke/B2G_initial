@@ -1,0 +1,3268 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "1.0.11",
+    "title": "Support Plans Experience API",
+    "description": "Support Plans Experience API"
+  },
+  "security": [
+    {
+      "jwt-enforcement": []
+    }
+  ],
+  "paths": {
+    "/CarePlan": {
+      "get": {
+        "description": "Get details of support plan",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/identifier"
+          },
+          {
+            "$ref": "#/components/parameters/_include"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/BundleType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/CarePlanType"
+                      }
+                    ]
+                  }
+                },
+                "examples": {
+                  "get-care-plan-bundle-example": {
+                    "$ref": "#/components/examples/get-care-plan-bundle-example"
+                  },
+                  "get-care-plan-partial-bundle-example": {
+                    "$ref": "#/components/examples/get-care-plan-partial-bundle-example"
+                  },
+                  "get-care-plan-example": {
+                    "$ref": "#/components/examples/get-care-plan-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/Coverage": {
+      "get": {
+        "description": "Get approvals of related support plan",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/BundleType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/CoverageType"
+                      }
+                    ]
+                  }
+                },
+                "examples": {
+                  "get-coverage-bundle-example": {
+                    "$ref": "#/components/examples/get-coverage-bundle-example"
+                  },
+                  "get-coverage-by-identifier-example": {
+                    "$ref": "#/components/examples/get-coverage-by-identifier-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/Coverage/{id}": {
+      "get": {
+        "description": "Get specific approval of related support plan",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "[A-Za-z0-9](?:-[A-Za-z0-9]+){1,2}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CoverageType"
+                  }
+                },
+                "examples": {
+                  "get-coverage-by-id-example": {
+                    "$ref": "#/components/examples/get-coverage-by-id-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/Condition/{id}": {
+      "get": {
+        "description": "Get specific residential care of related support Ppan",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9](?:-[A-Za-z0-9]+){1,2}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/subject"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConditionType"
+                  }
+                },
+                "examples": {
+                  "get-condition-by-identifier-example": {
+                    "$ref": "#/components/examples/get-condition-by-identifier-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/Goal/{id}": {
+      "get": {
+        "description": "Get specific goal of related support plan",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9](?:-[A-Za-z0-9]+){1,2}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/subject"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GoalType"
+                  }
+                },
+                "examples": {
+                  "get-goal-by-identifier-example": {
+                    "$ref": "#/components/examples/get-goal-by-identifier-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/Task/{id}": {
+      "get": {
+        "description": "Get specific recommendation or reablement of related support plan",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9](?:-[A-Za-z0-9]+){1,2}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/subject"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TaskType"
+                  }
+                },
+                "examples": {
+                  "get-task-recommendation-example-1": {
+                    "$ref": "#/components/examples/get-task-recommendation-example-1"
+                  },
+                  "get-task-recommendation-example-2": {
+                    "$ref": "#/components/examples/get-task-recommendation-example-2"
+                  },
+                  "get-task-reablement-example": {
+                    "$ref": "#/components/examples/get-task-reablement-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "transaction-id": {
+        "$ref": "/parameters/header-parameters.json#/transaction-id"
+      },
+      "x-federated-id": {
+        "$ref": "/parameters/header-parameters.json#/x-federated-id"
+      },
+      "x-outlet-id": {
+        "$ref": "/parameters/header-parameters.json#/x-outlet-id"
+      },
+      "correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/correlation_id"
+      },
+      "identifier": {
+        "$ref": "/parameters/query-parameters.json#/identifier"
+      },
+      "_include": {
+        "$ref": "/parameters/query-parameters.json#/_include"
+      },
+      "subject": {
+        "$ref": "/parameters/query-parameters.json#/subject"
+      }
+    },
+    "headers": {
+      "x_correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/x_correlation_id"
+      }
+    },
+    "securitySchemes": {
+      "jwt-enforcement": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "BundleType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "type"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "Indicates this is a domain resource of type 'Bundle'",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "A persistent identifier for the bundle that won't change as a bundle is copied from server to server.",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType"
+            }
+          },
+          "type": {
+            "description": "Indicates the purpose of this bundle - how it is intended to be used. Permissible Values | document | message | transaction | transaction-response | batch | batch-response | history | searchset | collection | subscription-notification",
+            "x-signature": "MAoXyW7qbb",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "timestamp": {
+            "description": "The date/time that the bundle was assembled - i.e. when the resources were placed in the bundle.",
+            "x-signature": "Reeqjkr9na",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "total": {
+            "description": "If a set of search matches, this is the (potentially estimated) total number of entries of type 'match' across all pages in the search. It does not include search.mode = 'include' or 'outcome' entries and it does not provide a count of the number of entries in the Bundle.",
+            "x-signature": "Q0lHCcmTFR",
+            "type": "integer"
+          },
+          "link": {
+            "description": "A series of links that provide context to this bundle.",
+            "x-signature": "fexa7UB6ZK",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LinkType"
+            }
+          },
+          "entry": {
+            "description": "An entry in a bundle resource - will either contain a resource or information about a resource (transactions and history only).",
+            "x-signature": "UPn8S4DV8O",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntryType"
+            }
+          }
+        }
+      },
+      "CarePlanType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "status",
+          "intent",
+          "subject"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "A unique external business identifier for the Condition.  | Supported Systems:  | ?official? = tba",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType"
+            }
+          },
+          "status": {
+            "description": "draft | active | on-hold | entered-in-error | ended | completed | revoked | unknown | Binding: RequestStatus (Required)",
+            "x-signature": "N3B4pNaQZl",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "intent": {
+            "description": "proposal | plan | order | option | directive | Binding: Care Plan Intent (Required)",
+            "x-signature": "Y9gpWW3AQF",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "category": {
+            "description": "The type of condition",
+            "x-signature": "E5k6y/xLIW",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "title": {
+            "description": "Human-friendly name for the care plan",
+            "x-signature": "DgoLKE3Prc",
+            "type": "string"
+          },
+          "subject": {
+            "description": "A reference from one resource to another",
+            "x-signature": "BGHerO5K/e",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "supportingInfo": {
+            "description": "Information considered as part of plan (including coverage of services)",
+            "x-signature": "cTHYsP6KL1",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReferenceType"
+            }
+          },
+          "addresses": {
+            "description": "Health issues this plan addresses",
+            "x-signature": "GaLxu3MvXY",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableReferenceType"
+            }
+          },
+          "goal": {
+            "description": "Desired outcome of plan",
+            "x-signature": "aKE/FsZrFj",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReferenceType"
+            }
+          },
+          "activity": {
+            "description": "Action to occur or has occurred as part of plan",
+            "x-signature": "iIThWwkVZi",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityType"
+            }
+          }
+        }
+      },
+      "ResponseType": {
+        "x-amf-examples": {
+          "amf_example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Bad Gateway. The Server is unable to process your request at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Requested method is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "amf_example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "forbidden",
+                "details": {
+                  "text": "User is forbidden to perform this action"
+                }
+              }
+            ]
+          },
+          "example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "security",
+                "details": {
+                  "text": "Unauthorised. Incoming request is not authorized"
+                }
+              }
+            ]
+          },
+          "amf_example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "exception",
+                "details": {
+                  "text": "Internal Server Error. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-implemented",
+                "details": {
+                  "text": "The resource you are trying to access is not implemented"
+                }
+              }
+            ]
+          },
+          "amf_example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-found",
+                "details": {
+                  "text": "Requested resource not found"
+                }
+              }
+            ]
+          },
+          "example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Too many requests"
+                }
+              }
+            ]
+          },
+          "amf_example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Media type of the incoming request is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_0": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "invalid",
+                "details": {
+                  "text": "Bad request"
+                }
+              }
+            ]
+          },
+          "amf_example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Not acceptable. Data supplied in the Accept header is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Service Unavailable. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "conflict",
+                "details": {
+                  "text": "Request cannot be processed due to a conflict in the requested data"
+                }
+              }
+            ]
+          },
+          "amf_example_7": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "timeout",
+                "details": {
+                  "text": "Gateway timeout. The server processing your request is unable to respond within the stipulated timeframe"
+                }
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "resourceType",
+          "issue"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "Indicates this is a domain resource of type 'OperationOutcome'",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "issue": {
+            "description": "A single issue associated with the action",
+            "x-signature": "IiWj/k08sV",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IssueType"
+            }
+          }
+        }
+      },
+      "CoverageType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "beneficiary"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "status": {
+            "description": "",
+            "x-signature": "UNmrZnouKe",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "type": {
+            "description": "Coverage category such as medical or accident",
+            "x-signature": "YttyaWTa8f",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "beneficiary": {
+            "description": "A reference from one resource to another",
+            "x-signature": "Ccj7EL9xG3",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "kind": {
+            "description": "",
+            "x-signature": "XHmhenbOUU",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "period": {
+            "description": "Coverage start and end dates",
+            "x-signature": "GcSxjevfFC",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          },
+          "extension": {
+            "x-signature": "gk47gsx7XD",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PlaceAssignedExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/PlaceAssignedDateExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/TakeUpDeadlineDateExtensionType"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "ConditionType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "subject",
+          "clinicalStatus"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "subject": {
+            "description": "A reference from one resource to another",
+            "x-signature": "BGHerO5K/e",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "clinicalStatus": {
+            "description": "A concept that may be defined by a formal reference to a terminology or ontology or may be provided by text.",
+            "x-signature": "P7vVp9tKcy",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "category": {
+            "description": "The type of condition",
+            "x-signature": "E5k6y/xLIW",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "onsetDateTime": {
+            "description": "DateTime of Condition start",
+            "x-signature": "UAcD8HXG0e",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "note": {
+            "description": "Additional information about the observation",
+            "x-signature": "ApEOlm+yUb",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "GoalType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "lifecycleStatus"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "subject": {
+            "description": "A reference from one resource to another",
+            "x-signature": "HfrvAk6MwT",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "priority": {
+            "description": "The patients motivation to achieve a goal",
+            "x-signature": "VpGD5mGch+",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "lifecycleStatus": {
+            "description": "",
+            "x-signature": "imXnxWfQ/r",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "achievementStatus": {
+            "description": "A concept that may be defined by a formal reference to a terminology or ontology or may be provided by text.",
+            "x-signature": "YCrEcqmoUg",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "description": {
+            "description": "bound to snomed code for 'functional finding'",
+            "x-signature": "QLbVxo6TYZ",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "addresses": {
+            "description": "Areas of Concern addressed by this goal",
+            "x-signature": "CsHtLjUs0b",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReferenceType"
+            }
+          },
+          "target": {
+            "description": "Target outcome for the goal | + Rule: Goal.target.measure is required if Goal.target.detail is populated",
+            "x-signature": "jLmlf9xJJ/",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TargetType"
+            }
+          }
+        }
+      },
+      "TaskType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "status",
+          "intent"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "basedOn": {
+            "description": "A reference from one resource to another",
+            "x-signature": "G7uCUkW7E0",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReferenceType"
+            }
+          },
+          "status": {
+            "description": "draft | requested | received | accepted | + | Binding: Task Status (Required)",
+            "x-signature": "N3B4pNaQZl",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "intent": {
+            "description": "unknown | proposal | plan | order | original-order | reflex-order | filler-order | instance-order | option | Binding: Task Intent (Required)",
+            "x-signature": "Y9gpWW3AQF",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "priority": {
+            "description": "routine | urgent | asap | stat | Binding: RequestPriority (Required)",
+            "x-signature": "TKzsEXafcD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "code": {
+            "description": "Task Type",
+            "x-signature": "InYtfqYkIg",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "description": {
+            "description": "Human-readable explanation of task",
+            "x-signature": "MNxG0kDiLW",
+            "type": "string"
+          },
+          "focus": {
+            "description": "What task is acting on",
+            "x-signature": "E9e1sLkI9L",
+            "type": "object",
+            "properties": {
+              "valueReference": {
+                "description": "reference to what task is being acted on",
+                "x-signature": "armqNlXoXK",
+                "type": "object",
+                "properties": {
+                  "reference": {
+                    "description": "Literal reference, Relative, internal or absolute URL",
+                    "x-signature": "NW1dhipDLe",
+                    "type": "string"
+                  },
+                  "display": {
+                    "description": "Text alternative for the resource",
+                    "x-signature": "AhgXLN9og1",
+                    "type": "string"
+                  },
+                  "type": {
+                    "description": "Type the reference refers to (e.g. 'Patient')",
+                    "x-signature": "REtYpULEaj",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  }
+                }
+              }
+            }
+          },
+          "for": {
+            "description": "The entity who benefits from the performance of the service specified in the task (e.g., the patient).",
+            "x-signature": "LsYNMJ6uaU",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "note": {
+            "description": "Comments made about the task",
+            "x-signature": "eVkwhQOqMF",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnnotationType"
+            }
+          },
+          "requestedPeriod": {
+            "description": "When the task should be performed",
+            "x-signature": "KC9Yqofuht",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          },
+          "executionPeriod": {
+            "description": "Actual start and end time of execution",
+            "x-signature": "WQJ+x3RyMX",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          }
+        }
+      },
+      "IdentifierType": {
+        "type": "object",
+        "properties": {
+          "use": {
+            "description": "usual | official | temp | secondary | old (If known)",
+            "x-signature": "lI9Cwk0nYZ",
+            "type": "string"
+          },
+          "type": {
+            "description": "Description of identifier",
+            "x-signature": "fxN2P+NXD2",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "system": {
+            "description": "The namespace for the identifier value",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "value": {
+            "description": "The value that is unique",
+            "x-signature": "jJWDYuvJc7",
+            "type": "string"
+          },
+          "period": {
+            "description": "Time period when id is/was valid for use",
+            "x-signature": "GcSxjevfFC",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          },
+          "assigner": {
+            "description": "Organization that issued id (may be just text)",
+            "x-signature": "E4nuyxnfTk",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "LinkType": {
+        "type": "object",
+        "required": [
+          "relation",
+          "url"
+        ],
+        "properties": {
+          "relation": {
+            "description": "A name which details the functional use for this link - see http://www.iana.org/assignments/link-relations/link-relations.xhtml#link-relations-1 icon.",
+            "x-signature": "IlBqy3n0XJ",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "url": {
+            "description": "The reference details for the link.",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          }
+        }
+      },
+      "EntryType": {
+        "type": "object",
+        "properties": {
+          "fullUrl": {
+            "description": "The Absolute URL for the resource. Except for transactions and batches, each entry in a Bundle must have a fullUrl. The fullUrl SHALL NOT disagree with the id in the resource - i.e. if the fullUrl is not a urn:uuid, the URL shall be version-independent URL consistent with the Resource.id. The fullUrl is a version independent reference to the resource. Even when not required, fullUrl MAY be set to a urn:uuid to allow referencing entries in a transaction. The fullUrl can be an arbitrary URI and is not limited to urn:uuid, urn:oid, http, and https. The fullUrl element SHALL have a value except when:  | invoking a create | invoking or responding to an operation where the body is not a single identified resource | invoking or returning the results of a search or history operation.",
+            "x-signature": "Eg3tEl7FJO",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "resource": {
+            "description": "This specification defines a series of different types of resource that can be used to exchange and/or store data in order to solve a wide range of healthcare related problems, both clinical and administrative. In addition, this specification defines several different ways of exchanging the resources.",
+            "x-signature": "lhma9frizy",
+            "type": "object",
+            "properties": {
+              "meta": {
+                "description": "The metadata about the resource. This is content that is maintained by the infrastructure. Changes to the content might not always be associated with version changes to the resource.",
+                "x-signature": "haXj0rccyp",
+                "type": "object",
+                "properties": {
+                  "versionId": {
+                    "description": "The version specific identifier, as it appears in the version portion of the URL. This value changes when the resource is created, updated, or deleted.",
+                    "x-signature": "bvS7qypYb8",
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+                  },
+                  "profile": {
+                    "description": "A list of profiles (references to StructureDefinition resources) that this resource claims to conform to. The URL is a reference to StructureDefinition.url.",
+                    "x-signature": "APdPK+iRlW",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  },
+                  "source": {
+                    "description": "A uri that identifies the source system of the resource. This provides a minimal amount of Provenance information that can be used to track or differentiate the source of information in the resource. The source may identify another FHIR server, document, message, database, etc.",
+                    "x-signature": "T1esinViXN",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  },
+                  "security": {
+                    "description": "Security labels applied to this resource. These tags connect specific resources to the overall security policy and infrastructure.",
+                    "x-signature": "VfAldhp0c4",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "tag": {
+                    "description": "Tags applied to this resource. Tags are intended to be used to identify and relate resources to process and workflow, and applications are not required to consider the tags when interpreting the meaning of a resource.",
+                    "x-signature": "RwAy1+Qat7",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "lastUpdated": {
+                    "description": "An instant in time in a format that is a subset of [ISO8601] icon: YYYY-MM-DDThh:mm:ss.sss+zz:zz (e.g. 2015-02-07T13:28:17.239+02:00 or 2017-01-01T00:00:00Z). The time SHALL specified at least to the second and SHALL include a timezone offset. Actual timezone codes can be sent using the [[[http://hl7.org/fhir/StructureDefinition/timezone extension]]], if desired. Note: This is intended for when precisely observed times are required (typically system logs etc.), and not human-reported times - for those, use date or dateTime (which can be as precise as instant, but is not required to be). instant is a more constrained dateTime",
+                    "x-signature": "DBWSuI5bQK",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  }
+                }
+              },
+              "language": {
+                "description": "The base language in which the resource is written.",
+                "x-signature": "eP1hkLDVKm",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "id": {
+                "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+                "x-signature": "b7lzRVz4nN",
+                "type": "string",
+                "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+              },
+              "implicitRules": {
+                "description": "A reference to a set of rules that were followed when the resource was constructed, and which must be understood when processing the content. Often, this is a reference to an implementation guide that defines the special rules along with other profiles etc.",
+                "x-signature": "cmmPkMt5UO",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "CodeableConceptType": {
+        "type": "object",
+        "properties": {
+          "coding": {
+            "description": "Code defined by a terminology system",
+            "x-signature": "I+esH1JKTE",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodingType"
+            }
+          },
+          "text": {
+            "description": "Plain text representation of the concept",
+            "x-signature": "Ic/60UScHT",
+            "type": "string"
+          }
+        }
+      },
+      "ReferenceType": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "description": "Literal reference, Relative, internal or absolute URL",
+            "x-signature": "NW1dhipDLe",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type the reference refers to (e.g. 'Patient')",
+            "x-signature": "REtYpULEaj",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "display": {
+            "description": "Text alternative for the resource",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          }
+        }
+      },
+      "CodeableReferenceType": {
+        "type": "object",
+        "properties": {
+          "concept": {
+            "description": "Reference to a concept (by class)",
+            "x-signature": "SmaFASoFMO",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "reference": {
+            "description": "A reference from one resource to another",
+            "x-signature": "GffmdQav99",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "ActivityType": {
+        "type": "object",
+        "properties": {
+          "plannedActivityReference": {
+            "description": "Activity that is intended to be part of the care plan",
+            "x-signature": "jruqXKglCA",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "IssueType": {
+        "type": "object",
+        "required": [
+          "severity",
+          "code"
+        ],
+        "properties": {
+          "severity": {
+            "description": "Indicates whether the issue indicates a variation from successful processing. fatal | error | warning | information | success | bounded to https://www.hl7.org/fhir/valueset-issue-severity.html (required)",
+            "x-signature": "Lv+bcLSxDt",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "code": {
+            "description": "Describes the type of the issue. The system that creates an OperationOutcome SHALL choose the most applicable code from the IssueType value set, and may additional provide its own code for the error in the details element.",
+            "x-signature": "BjZAF3EqCL",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "details": {
+            "description": "Describes the type of the issue. The system that creates an OperationOutcome SHALL choose the most applicable code from the IssueType value set, and may additional provide its own code for the error in the details element. Binding: https://www.hl7.org/fhir/valueset-operation-outcome.html (example)",
+            "x-signature": "fcjVcKcWVw",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType_1"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "diagnostics": {
+            "description": "Additional diagnostic information about the issue.",
+            "x-signature": "FUFBzjdCDX",
+            "type": "string"
+          },
+          "expression": {
+            "description": "A simple subset of FHIRPath limited to element names, repetition indicators and the default child accessor that identifies one of the elements in the resource that caused this issue to be raised.",
+            "x-signature": "hevbFgLdum",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PlaceAssignedExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "The place assignment offer type",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "PlaceAssignedDateExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueDate": {
+            "description": "The date the Place was assigned",
+            "x-signature": "HTaOzSwvf9",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$"
+          }
+        }
+      },
+      "TakeUpDeadlineDateExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueDate": {
+            "description": "The deadline date for taking up the Place",
+            "x-signature": "HTaOzSwvf9",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$"
+          }
+        }
+      },
+      "CodingType": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "Identity of the terminology system",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "version": {
+            "description": "Version of the system - if relevant",
+            "x-signature": "eNwr/ek7bR",
+            "type": "string"
+          },
+          "code": {
+            "description": "Symbol in syntax defined by the system",
+            "x-signature": "hLfd/Bh0tD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "display": {
+            "description": "Representation defined by the system",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          },
+          "userSelected": {
+            "description": "If this coding was chosen directly by the user",
+            "x-signature": "bFxVo9fV2x",
+            "type": "boolean"
+          }
+        }
+      },
+      "TargetType": {
+        "type": "object",
+        "properties": {
+          "measure": {
+            "description": "A concept that may be defined by a formal reference to a terminology or ontology or may be provided by text.",
+            "x-signature": "e/Ae3sS/u5",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "detailString": {
+            "description": "The target value to be achieved",
+            "x-signature": "gJ2WKVJI64",
+            "type": "string"
+          }
+        }
+      },
+      "AnnotationType": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "authorString": {
+            "description": "Individual responsible for the annotation",
+            "x-signature": "FQVQWo7DXD",
+            "type": "string"
+          },
+          "authorReference": {
+            "description": "Individual responsible for the annotation",
+            "x-signature": "SwvY8ZHJb9",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "time": {
+            "description": "When the annotation was made | ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+            "x-signature": "HItAfdLORn",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "text": {
+            "description": "The annotation - text content (as markdown)",
+            "x-signature": "UG9CZL6maP",
+            "type": "string"
+          }
+        }
+      },
+      "CodingType_1": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "Identity of the terminology system",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "version": {
+            "description": "Version of the system - if relevant",
+            "x-signature": "eNwr/ek7bR",
+            "type": "string"
+          },
+          "code": {
+            "description": "Symbol in syntax defined by the system",
+            "x-signature": "hLfd/Bh0tD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "display": {
+            "description": "Representation defined by the system",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          },
+          "userSelected": {
+            "description": "If this coding was chosen directly by the user",
+            "x-signature": "bFxVo9fV2x",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "examples": {
+      "get-care-plan-bundle-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 9,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/support-plans/v1/CarePlan?identifier=AC12345678&_include=CarePlan:supportingInfo&_include=CarePlan:goal&_include=CarePlan:activity-plannedActivityReference"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/CarePlan?identifier=AC12345678",
+                "resource": {
+                  "resourceType": "CarePlan",
+                  "status": "active",
+                  "intent": "plan",
+                  "title": "Aged Care Support Plan",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "supportingInfo": [
+                    {
+                      "reference": "Coverage/2-22G7INXT"
+                    },
+                    {
+                      "reference": "Coverage/2-22G7INXU"
+                    },
+                    {
+                      "reference": "Condition/2-22QL8MHB"
+                    }
+                  ],
+                  "goal": [
+                    {
+                      "reference": "Goal/2-22R204C2"
+                    },
+                    {
+                      "reference": "Goal/2-22QYNG68"
+                    }
+                  ],
+                  "activity": [
+                    {
+                      "plannedActivityReference": {
+                        "reference": "Task/1-14LFR8HB"
+                      }
+                    },
+                    {
+                      "plannedActivityReference": {
+                        "reference": "Task/2-94QY-3187"
+                      }
+                    },
+                    {
+                      "plannedActivityReference": {
+                        "reference": "Task/1-14LFR7JG"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Coverage/2-22G7INXT?identifier=AC12345678",
+                "resource": {
+                  "resourceType": "Coverage",
+                  "id": "2-22G7INXT",
+                  "status": "active",
+                  "kind": "other",
+                  "beneficiary": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-service-type",
+                        "code": "Equipment and products"
+                      }
+                    ]
+                  },
+                  "period": {
+                    "start": "2025-11-11",
+                    "end": "2026-12-31"
+                  },
+                  "class": [
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-product-name",
+                            "code": "productname",
+                            "display": "Product Name"
+                          }
+                        ]
+                      },
+                      "value": {
+                        "value": "Assistive technology prescription and clinical support"
+                      }
+                    },
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "https://ontoserver.health.gov.au/fhir/care-services-class-codes",
+                            "code": "serviceclassification",
+                            "display": "Service Classification"
+                          }
+                        ]
+                      },
+                      "value": {
+                        "value": "SaH Classification 4"
+                      }
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/ClassificationPeriod",
+                      "valuePeriod": {
+                        "start": "2025-11-01",
+                        "end": "2026-12-30"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RACSPriority",
+                      "valueCode": "High"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlaceAssigned",
+                      "valueCode": "Full Service Offer"
+                    },
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/PlaceAssignedDate",
+                      "valueDate": "2025-12-12"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/TakeUpDeadlineDate",
+                      "valueDate": "2026-01-15"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Coverage/2-22G7INXU?identifier=AC12345678",
+                "resource": {
+                  "resourceType": "Coverage",
+                  "id": "2-22G7INXU",
+                  "status": "active",
+                  "kind": "other",
+                  "beneficiary": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-service-type",
+                        "code": "Equipment and products"
+                      }
+                    ]
+                  },
+                  "period": {
+                    "start": "2025-12-12",
+                    "end": "2027-12-31"
+                  },
+                  "class": [
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-product-name",
+                            "code": "productname",
+                            "display": "Product Name"
+                          }
+                        ]
+                      },
+                      "value": {
+                        "value": "Assistive technology prescription and clinical support"
+                      }
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RACSPriority",
+                      "valueCode": "High"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Condition/2-22QL8MHB?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Condition",
+                  "id": "2-22QL8MHB",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "clinicalStatus": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                        "code": "active",
+                        "display": "Active"
+                      }
+                    ]
+                  },
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/condition-category",
+                          "code": "anacc",
+                          "display": "AN-ACC Classification"
+                        }
+                      ],
+                      "text": "Class 103"
+                    }
+                  ],
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/FundingAssessmentCareType",
+                        "code": "7",
+                        "display": "RFA Care Type"
+                      }
+                    ],
+                    "text": "Residential Respite"
+                  },
+                  "recordedDate": "2025-11-20"
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Goal/2-22R204C2?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Goal",
+                  "id": "2-22R204C2",
+                  "lifecycleStatus": "active",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "addresses": [
+                    {
+                      "reference": "Condition/area-of-concern-cond-1",
+                      "display": "Client is feeling isolated sometimes due to recent moves."
+                    }
+                  ],
+                  "description": {
+                    "text": "To join activities to engage with community"
+                  },
+                  "priority": {
+                    "coding": [
+                      {
+                        "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/goal-priority",
+                        "code": "10",
+                        "display": "10"
+                      }
+                    ]
+                  },
+                  "achievementStatus": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/goal-achievement",
+                        "code": "in-progress",
+                        "display": "In Progress"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Goal/2-22QYNG68?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Goal",
+                  "id": "2-22QYNG68",
+                  "lifecycleStatus": "active",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "addresses": [
+                    {
+                      "reference": "Condition/area-of-concern-cond-2",
+                      "display": "Client is feeling isolated."
+                    }
+                  ],
+                  "description": {
+                    "text": "Start activities in the community"
+                  },
+                  "priority": {
+                    "coding": [
+                      {
+                        "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/goal-priority",
+                        "code": "10",
+                        "display": "10"
+                      }
+                    ]
+                  },
+                  "achievementStatus": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/goal-achievement",
+                        "code": "in-progress",
+                        "display": "In Progress"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Task/1-14LFR8HB?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Task",
+                  "id": "1-14LFR8HB",
+                  "status": "received",
+                  "intent": "plan",
+                  "for": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "focus": {
+                    "reference": "Goal/2-22R204C2",
+                    "display": "To join activities to engage with community"
+                  },
+                  "reason": [
+                    {
+                      "concept": {
+                        "text": "Support Plan Recommendation"
+                      }
+                    }
+                  ],
+                  "code": {
+                    "text": "Domestic assistance"
+                  },
+                  "priority": "urgent"
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Task/2-94QY-3187?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Task",
+                  "id": "2-94QY-3187",
+                  "status": "received",
+                  "intent": "plan",
+                  "for": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "reason": [
+                    {
+                      "concept": {
+                        "text": "Support Plan Recommendation"
+                      }
+                    }
+                  ],
+                  "code": {
+                    "text": "Allied health and therapy"
+                  },
+                  "priority": "urgent"
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Task/1-14LFR7JG?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Task",
+                  "id": "1-14LFR7JG",
+                  "status": "received",
+                  "intent": "plan",
+                  "for": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "reason": [
+                    {
+                      "concept": {
+                        "text": "Reablement"
+                      }
+                    }
+                  ],
+                  "code": {
+                    "text": "Domestic assistance"
+                  },
+                  "executionPeriod": {
+                    "start": "2016-10-31",
+                    "end": "2026-03-10"
+                  },
+                  "statusReason": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/CodeSystem/CodeSystem/task-status-reason",
+                          "code": "periodofsupportvariance"
+                        }
+                      ],
+                      "text": "Mobility"
+                    }
+                  },
+                  "output": [
+                    {
+                      "type": {
+                        "text": "Outcome"
+                      },
+                      "valueString": "Goals partially met"
+                    }
+                  ],
+                  "businessStatus": {
+                    "text": "CHSP required"
+                  },
+                  "note": [
+                    {
+                      "text": "Occupational therapist has addressed her safety concerns"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-care-plan-partial-bundle-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 6,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/support-plans/v1/CarePlan?identifier=AC12345678&_include=CarePlan:goal&_include=CarePlan:activity-plannedActivityReference"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/CarePlan?identifier=AC12345678",
+                "resource": {
+                  "resourceType": "CarePlan",
+                  "status": "active",
+                  "intent": "plan",
+                  "title": "Aged Care Support Plan",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "supportingInfo": [
+                    {
+                      "reference": "Coverage/2-22G7INXT"
+                    },
+                    {
+                      "reference": "Coverage/2-22G7INXU"
+                    },
+                    {
+                      "reference": "Condition/2-22QL8MHB"
+                    }
+                  ],
+                  "goal": [
+                    {
+                      "reference": "Goal/2-22R204C2"
+                    },
+                    {
+                      "reference": "Goal/2-22QYNG68"
+                    }
+                  ],
+                  "activity": [
+                    {
+                      "plannedActivityReference": {
+                        "reference": "Task/1-14LFR8HB"
+                      }
+                    },
+                    {
+                      "plannedActivityReference": {
+                        "reference": "Task/2-94QY-3187"
+                      }
+                    },
+                    {
+                      "plannedActivityReference": {
+                        "reference": "Task/1-14LFR7JG"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Goal/2-22R204C2?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Goal",
+                  "id": "2-22R204C2",
+                  "lifecycleStatus": "active",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "addresses": [
+                    {
+                      "reference": "Condition/area-of-concern-cond-1",
+                      "display": "Client is feeling isolated sometimes due to recent moves."
+                    }
+                  ],
+                  "description": {
+                    "text": "To join activities to engage with community"
+                  },
+                  "priority": {
+                    "coding": [
+                      {
+                        "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/goal-priority",
+                        "code": "10",
+                        "display": "10"
+                      }
+                    ]
+                  },
+                  "achievementStatus": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/goal-achievement",
+                        "code": "in-progress",
+                        "display": "In Progress"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Goal/2-22QYNG68?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Goal",
+                  "id": "2-22QYNG68",
+                  "lifecycleStatus": "active",
+                  "subject": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "addresses": [
+                    {
+                      "reference": "Condition/area-of-concern-cond-2",
+                      "display": "Client is feeling isolated."
+                    }
+                  ],
+                  "description": {
+                    "text": "Start activities in the community"
+                  },
+                  "priority": {
+                    "coding": [
+                      {
+                        "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/goal-priority",
+                        "code": "10",
+                        "display": "10"
+                      }
+                    ]
+                  },
+                  "achievementStatus": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/goal-achievement",
+                        "code": "in-progress",
+                        "display": "In Progress"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Task/1-14LFR8HB?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Task",
+                  "id": "1-14LFR8HB",
+                  "status": "received",
+                  "intent": "plan",
+                  "for": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "focus": {
+                    "reference": "Goal/2-22R204C2",
+                    "display": "To join activities to engage with community"
+                  },
+                  "reason": [
+                    {
+                      "concept": {
+                        "text": "Support Plan Recommendation"
+                      }
+                    }
+                  ],
+                  "code": {
+                    "text": "Domestic assistance"
+                  },
+                  "priority": "urgent"
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Task/2-94QY-3187?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Task",
+                  "id": "2-94QY-3187",
+                  "status": "received",
+                  "intent": "plan",
+                  "for": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "reason": [
+                    {
+                      "concept": {
+                        "text": "Support Plan Recommendation"
+                      }
+                    }
+                  ],
+                  "code": {
+                    "text": "Allied health and therapy"
+                  },
+                  "priority": "urgent"
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Task/1-14LFR7JG?subject=Patient/AC12345678",
+                "resource": {
+                  "resourceType": "Task",
+                  "id": "1-14LFR7JG",
+                  "status": "received",
+                  "intent": "plan",
+                  "for": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "reason": [
+                    {
+                      "concept": {
+                        "text": "Reablement"
+                      }
+                    }
+                  ],
+                  "code": {
+                    "text": "Domestic assistance"
+                  },
+                  "executionPeriod": {
+                    "start": "2016-10-31",
+                    "end": "2026-03-10"
+                  },
+                  "statusReason": {
+                    "concept": {
+                      "coding": [
+                        {
+                          "system": "http://ontoserver.health.gov.au/CodeSystem/CodeSystem/task-status-reason",
+                          "code": "periodofsupportvariance"
+                        }
+                      ],
+                      "text": "Mobility"
+                    }
+                  },
+                  "output": [
+                    {
+                      "type": {
+                        "text": "Outcome"
+                      },
+                      "valueString": "Goals partially met"
+                    }
+                  ],
+                  "businessStatus": {
+                    "text": "CHSP required"
+                  },
+                  "note": [
+                    {
+                      "text": "Occupational therapist has addressed her safety concerns"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-care-plan-example": {
+        "value": [
+          {
+            "resourceType": "CarePlan",
+            "status": "active",
+            "intent": "plan",
+            "title": "Aged Care Support Plan",
+            "subject": {
+              "reference": "Patient/AC12345678"
+            },
+            "supportingInfo": [
+              {
+                "reference": "Coverage/2-22G7INXT"
+              },
+              {
+                "reference": "Coverage/2-22G7INXU"
+              },
+              {
+                "reference": "Condition/2-22QL8MHB"
+              }
+            ],
+            "goal": [
+              {
+                "reference": "Goal/2-22R204C2"
+              },
+              {
+                "reference": "Goal/2-22QYNG68"
+              }
+            ],
+            "activity": [
+              {
+                "plannedActivityReference": {
+                  "reference": "Task/1-14LFR8HB"
+                }
+              },
+              {
+                "plannedActivityReference": {
+                  "reference": "Task/2-94QY-3187"
+                }
+              },
+              {
+                "plannedActivityReference": {
+                  "reference": "Task/1-14LFR7JG"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-coverage-bundle-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "addcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 2,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/support-plans/v1/Coverage?identifier=AC12345678"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Coverage/2-22G7INXT?identifier=AC12345678",
+                "resource": {
+                  "resourceType": "Coverage",
+                  "id": "2-22G7INXT",
+                  "status": "active",
+                  "kind": "other",
+                  "beneficiary": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-service-type",
+                        "code": "Equipment and products"
+                      }
+                    ]
+                  },
+                  "period": {
+                    "start": "2025-11-11",
+                    "end": "2026-12-31"
+                  },
+                  "class": [
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-product-name",
+                            "code": "productname",
+                            "display": "Product Name"
+                          }
+                        ]
+                      },
+                      "value": {
+                        "value": "Assistive technology prescription and clinical support"
+                      }
+                    },
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "https://ontoserver.health.gov.au/fhir/care-services-class-codes",
+                            "code": "serviceclassification",
+                            "display": "Service Classification"
+                          }
+                        ]
+                      },
+                      "value": {
+                        "value": "SaH Classification 4"
+                      }
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/ClassificationPeriod",
+                      "valuePeriod": {
+                        "start": "2025-11-01",
+                        "end": "2026-12-30"
+                      }
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RACSPriority",
+                      "valueCode": "High"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/PlaceAssigned",
+                      "valueCode": "Full Service Offer"
+                    },
+                    {
+                      "url": "https://api.health.gov.au/fhir/structuredefinition/PlaceAssignedDate",
+                      "valueDate": "2025-12-12"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/TakeUpDeadlineDate",
+                      "valueDate": "2026-01-15"
+                    }
+                  ]
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/support-plans/v1/Coverage/2-22G7INXU?identifier=AC12345678",
+                "resource": {
+                  "resourceType": "Coverage",
+                  "id": "2-22G7INXU",
+                  "status": "active",
+                  "kind": "other",
+                  "beneficiary": {
+                    "reference": "Patient/AC12345678"
+                  },
+                  "type": {
+                    "coding": [
+                      {
+                        "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-service-type",
+                        "code": "Equipment and products"
+                      }
+                    ]
+                  },
+                  "period": {
+                    "start": "2025-12-12",
+                    "end": "2027-12-31"
+                  },
+                  "class": [
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-product-name",
+                            "code": "productname",
+                            "display": "Product Name"
+                          }
+                        ]
+                      },
+                      "value": {
+                        "value": "Assistive technology prescription and clinical support"
+                      }
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/RACSPriority",
+                      "valueCode": "High"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-coverage-by-identifier-example": {
+        "value": [
+          {
+            "resourceType": "Coverage",
+            "id": "2-22G7INXS",
+            "status": "active",
+            "kind": "other",
+            "beneficiary": {
+              "reference": "Patient/AC23456789"
+            },
+            "type": {
+              "coding": [
+                {
+                  "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-service-type",
+                  "code": "Equipment and products"
+                }
+              ]
+            },
+            "period": {
+              "start": "2025-12-12",
+              "end": "2027-12-31"
+            },
+            "class": [
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-product-name",
+                      "code": "productname",
+                      "display": "Product Name"
+                    }
+                  ]
+                },
+                "value": {
+                  "value": "Assistive technology prescription and clinical support"
+                }
+              },
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "https://ontoserver.health.gov.au/fhir/care-services-class-codes",
+                      "code": "serviceclassification",
+                      "display": "Service Classification"
+                    }
+                  ]
+                },
+                "value": {
+                  "value": "SaH Classification 3"
+                }
+              }
+            ],
+            "extension": [
+              {
+                "url": "https://api.health.gov.au/fhir/structuredefinition/ClassificationPeriod",
+                "valuePeriod": {
+                  "start": "2025-11-01",
+                  "end": "2026-12-30"
+                }
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/RACSPriority",
+                "valueCode": "High"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/PlaceAssigned",
+                "valueCode": "Full Service Offer"
+              },
+              {
+                "url": "https://api.health.gov.au/fhir/structuredefinition/PlaceAssignedDate",
+                "valueDate": "2025-12-12"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/TakeUpDeadlineDate",
+                "valueDate": "2026-01-15"
+              }
+            ]
+          }
+        ]
+      },
+      "get-coverage-by-id-example": {
+        "value": [
+          {
+            "resourceType": "Coverage",
+            "id": "2-22G7INXU",
+            "status": "active",
+            "kind": "other",
+            "beneficiary": {
+              "reference": "Patient/AC12345678"
+            },
+            "type": {
+              "coding": [
+                {
+                  "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-service-type",
+                  "code": "Equipment and products"
+                }
+              ]
+            },
+            "period": {
+              "start": "2025-12-12",
+              "end": "2027-12-31"
+            },
+            "class": [
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/aged-care-product-name",
+                      "code": "productname",
+                      "display": "Product Name"
+                    }
+                  ]
+                },
+                "value": {
+                  "value": "Assistive technology prescription and clinical support"
+                }
+              }
+            ],
+            "extension": [
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/RACSPriority",
+                "valueCode": "High"
+              }
+            ]
+          }
+        ]
+      },
+      "get-condition-by-identifier-example": {
+        "value": [
+          {
+            "resourceType": "Condition",
+            "id": "2-22QL8MHB",
+            "subject": {
+              "reference": "Patient/AC12345678"
+            },
+            "clinicalStatus": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                  "code": "active",
+                  "display": "Active"
+                }
+              ]
+            },
+            "category": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/condition-category",
+                    "code": "anacc",
+                    "display": "AN-ACC Classification"
+                  }
+                ],
+                "text": "Class 103"
+              }
+            ],
+            "code": {
+              "coding": [
+                {
+                  "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/FundingAssessmentCareType",
+                  "code": "7",
+                  "display": "RFA Care Type"
+                }
+              ],
+              "text": "Residential Respite"
+            },
+            "recordedDate": "2025-11-20"
+          }
+        ]
+      },
+      "get-goal-by-identifier-example": {
+        "value": [
+          {
+            "resourceType": "Goal",
+            "id": "2-22R204C2",
+            "lifecycleStatus": "active",
+            "subject": {
+              "reference": "Patient/AC12345678"
+            },
+            "addresses": [
+              {
+                "reference": "Condition/area-of-concern-cond-1",
+                "display": "Client is feeling isolated sometimes due to recent moves."
+              }
+            ],
+            "description": {
+              "text": "To join activities to engage with community"
+            },
+            "priority": {
+              "coding": [
+                {
+                  "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/goal-priority",
+                  "code": "10",
+                  "display": "10"
+                }
+              ]
+            },
+            "achievementStatus": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/goal-achievement",
+                  "code": "in-progress",
+                  "display": "In Progress"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "get-task-recommendation-example-1": {
+        "value": [
+          {
+            "resourceType": "Task",
+            "id": "1-14LFR8HB",
+            "status": "received",
+            "intent": "plan",
+            "for": {
+              "reference": "Patient/AC12345678"
+            },
+            "focus": {
+              "reference": "Goal/2-22R204C2",
+              "display": "To join activities to engage with community"
+            },
+            "reason": [
+              {
+                "concept": {
+                  "text": "Support Plan Recommendation"
+                }
+              }
+            ],
+            "code": {
+              "text": "Domestic assistance"
+            },
+            "priority": "urgent"
+          }
+        ]
+      },
+      "get-task-recommendation-example-2": {
+        "value": [
+          {
+            "resourceType": "Task",
+            "id": "2-94QY-3187",
+            "status": "received",
+            "intent": "plan",
+            "for": {
+              "reference": "Patient/AC12345678"
+            },
+            "reason": [
+              {
+                "concept": {
+                  "text": "Support Plan Recommendation"
+                }
+              }
+            ],
+            "code": {
+              "text": "Allied health and therapy"
+            },
+            "priority": "urgent"
+          }
+        ]
+      },
+      "get-task-reablement-example": {
+        "value": [
+          {
+            "resourceType": "Task",
+            "id": "1-14LFR7JG",
+            "status": "received",
+            "intent": "plan",
+            "for": {
+              "reference": "Patient/AC12345678"
+            },
+            "reason": [
+              {
+                "concept": {
+                  "text": "Reablement"
+                }
+              }
+            ],
+            "code": {
+              "text": "Domestic assistance"
+            },
+            "executionPeriod": {
+              "start": "2016-10-31",
+              "end": "2026-03-10"
+            },
+            "statusReason": {
+              "concept": {
+                "coding": [
+                  {
+                    "system": "http://ontoserver.health.gov.au/CodeSystem/CodeSystem/task-status-reason",
+                    "code": "periodofsupportvariance"
+                  }
+                ],
+                "text": "Mobility"
+              }
+            },
+            "output": [
+              {
+                "type": {
+                  "text": "Outcome"
+                },
+                "valueString": "Goals partially met"
+              }
+            ],
+            "businessStatus": {
+              "text": "CHSP required"
+            },
+            "note": [
+              {
+                "text": "Occupational therapist has addressed her safety concerns"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "responses": {
+      "400": {
+        "$ref": "/responses/common-error-responses.json#/400-bad-request"
+      },
+      "401": {
+        "$ref": "/responses/common-error-responses.json#/401-unauthorised"
+      },
+      "403": {
+        "$ref": "/responses/common-error-responses.json#/403-forbidden"
+      },
+      "404": {
+        "$ref": "/responses/common-error-responses.json#/404-not-found"
+      },
+      "405": {
+        "$ref": "/responses/common-error-responses.json#/405-not-supported"
+      },
+      "406": {
+        "$ref": "/responses/common-error-responses.json#/406-not-acceptable"
+      },
+      "409": {
+        "$ref": "/responses/common-error-responses.json#/409-conflict"
+      },
+      "415": {
+        "$ref": "/responses/common-error-responses.json#/415-media-not-supported"
+      },
+      "429": {
+        "$ref": "/responses/common-error-responses.json#/429-too-many-request"
+      },
+      "500": {
+        "$ref": "/responses/common-error-responses.json#/500-server-error"
+      },
+      "501": {
+        "$ref": "/responses/common-error-responses.json#/501-not-implemented"
+      },
+      "502": {
+        "$ref": "/responses/common-error-responses.json#/502-bad-gateway"
+      },
+      "503": {
+        "$ref": "/responses/common-error-responses.json#/503-service-unavailable"
+      },
+      "504": {
+        "$ref": "/responses/common-error-responses.json#/504-timeout"
+      }
+    }
+  }
+}

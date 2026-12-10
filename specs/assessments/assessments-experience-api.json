@@ -1,0 +1,628 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "1.0.5",
+    "title": "Assessments Experience API",
+    "description": "Assessments Experience API"
+  },
+  "paths": {
+    "/ClinicalImpression": {
+      "get": {
+        "description": "Retrieve Clinical Assesments for specified client",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/subject"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+           "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/transaction-id"
+          }, 
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+                "X-Correlation-Id": {
+                   "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "applicaiton/json": {
+                "schema": {                  
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClinicalImpressionType"
+                  }
+                },
+                "examples": {
+                  "example-1": {
+                    "$ref" : "#/components/examples/get-assessment-request-by-id-example-1"
+                  },
+                  "example-2": {
+                    "$ref" : "#/components/examples/get-assessment-request-by-id-example-2"
+                  },
+                  "example-3": {
+                    "$ref" : "#/components/examples/get-assessment-request-by-id-example-3"
+                  }
+
+                }
+              }
+             
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+             "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+             "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+             "$ref": "#/components/responses/500"
+          },
+          "501": {
+             "$ref": "#/components/responses/501"
+          },
+          "502": {
+             "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        },
+        "x-amf-security": [
+          {
+            "jwt-enforcement": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "subject": {
+        "$ref": "/parameters/query-parameters.json#/subject"
+      },
+      "transaction-id": {
+        "$ref": "/parameters/header-parameters.json#/transaction-id"
+      },
+      "correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/correlation_id"
+      },
+      "x-outlet-id": {
+        "$ref": "/parameters/header-parameters.json#/x-outlet-id"
+      },
+      "x-federated-id": {
+        "$ref": "/parameters/header-parameters.json#/x-federated-id"
+      }
+     
+    },
+    "headers": {
+      "x_correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/x_correlation_id"
+      }
+    },
+    "x-amf-securitySchemes": {
+      "jwt-enforcement": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {     
+      "ClinicalImpressionType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "subject",
+          "status"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "subject": {
+            "description": "A reference from one resource to another",
+            "x-signature": "BGHerO5K/e",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "status": {
+            "description": "preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown | Binding: EventStatus (Required)",
+            "x-signature": "N3B4pNaQZl",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "description": {
+            "description": "Why/how the assessment was performed. Namely the type of assessment.",
+            "x-signature": "Udv7S//X64",
+            "type": "string"
+          },
+          "date": {
+            "description": "When the assessment was documented",
+            "x-signature": "U3WverZH0C",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?$"
+          },
+          "performer": {
+            "description": "The clinician / practitionerRole performing the assessment",
+            "x-signature": "LVxpL95RLz",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "protocol": {
+            "description": "Clinical Protocol followed. This points to the type of the assessment",
+            "x-signature": "Zobn+6+7ex",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UriType"
+            }
+          }
+        }
+      },
+      "ResponseType": {
+        "x-amf-examples": {
+          "amf_example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Bad Gateway. The Server is unable to process your request at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Requested method is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "amf_example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "forbidden",
+                "details": {
+                  "text": "User is forbidden to perform this action"
+                }
+              }
+            ]
+          },
+          "example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "security",
+                "details": {
+                  "text": "Unauthorised. Incoming request is not authorized"
+                }
+              }
+            ]
+          },
+          "amf_example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "exception",
+                "details": {
+                  "text": "Internal Server Error. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-implemented",
+                "details": {
+                  "text": "The resource you are trying to access is not implemented"
+                }
+              }
+            ]
+          },
+          "amf_example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-found",
+                "details": {
+                  "text": "Requested resource not found"
+                }
+              }
+            ]
+          },
+          "example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Too many requests"
+                }
+              }
+            ]
+          },
+          "amf_example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Media type of the incoming request is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_0": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "invalid",
+                "details": {
+                  "text": "Bad request"
+                }
+              }
+            ]
+          },
+          "amf_example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "not-supported",
+                "details": {
+                  "text": "Not acceptable. Data supplied in the Accept header is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "transient",
+                "details": {
+                  "text": "Service Unavailable. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "conflict",
+                "details": {
+                  "text": "Request cannot be processed due to a conflict in the requested data"
+                }
+              }
+            ]
+          },
+          "amf_example_7": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "error",
+                "code": "timeout",
+                "details": {
+                  "text": "Gateway timeout. The server processing your request is unable to respond within the stipulated timeframe"
+                }
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "resourceType",
+          "issue"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "Indicates this is a domain resource of type 'OperationOutcome'",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "issue": {
+            "description": "A single issue associated with the action",
+            "x-signature": "IiWj/k08sV",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IssueType"
+            }
+          }
+        }
+      },
+      "UriType": {
+        "description": "A Uniform Resource Identifier Reference (RFC 3986 ). Note: URIs are case sensitive. For UUID (urn:uuid:53fefa32-fcbb-4ff8-8a92-55ee120877b7) use all lowercase | URIs can be absolute or relative, and may have an optional fragment identifier | This data type can be bound to a ValueSet",
+        "x-signature": "bLhNRIpzcG",
+        "type": "string",
+        "pattern": "^\\S*$"
+      },
+      "IssueType": {
+        "type": "object",
+        "required": [
+          "severity",
+          "code"
+        ],
+        "properties": {
+          "severity": {
+            "description": "Indicates whether the issue indicates a variation from successful processing. fatal | error | warning | information | success | bounded to https://www.hl7.org/fhir/valueset-issue-severity.html (required)",
+            "x-signature": "Lv+bcLSxDt",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "code": {
+            "description": "Describes the type of the issue. The system that creates an OperationOutcome SHALL choose the most applicable code from the IssueType value set, and may additional provide its own code for the error in the details element.",
+            "x-signature": "BjZAF3EqCL",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "details": {
+            "description": "Describes the type of the issue. The system that creates an OperationOutcome SHALL choose the most applicable code from the IssueType value set, and may additional provide its own code for the error in the details element. Binding: https://www.hl7.org/fhir/valueset-operation-outcome.html (example)",
+            "x-signature": "fcjVcKcWVw",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "diagnostics": {
+            "description": "Additional diagnostic information about the issue.",
+            "x-signature": "FUFBzjdCDX",
+            "type": "string"
+          },
+          "expression": {
+            "description": "A simple subset of FHIRPath limited to element names, repetition indicators and the default child accessor that identifies one of the elements in the resource that caused this issue to be raised.",
+            "x-signature": "hevbFgLdum",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CodingType": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "Identity of the terminology system",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "version": {
+            "description": "Version of the system - if relevant",
+            "x-signature": "eNwr/ek7bR",
+            "type": "string"
+          },
+          "code": {
+            "description": "Symbol in syntax defined by the system",
+            "x-signature": "hLfd/Bh0tD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "display": {
+            "description": "Representation defined by the system",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          },
+          "userSelected": {
+            "description": "If this coding was chosen directly by the user",
+            "x-signature": "bFxVo9fV2x",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "responses": {
+      "400": {
+        "$ref": "/responses/common-error-responses.json#/400-bad-request"
+      },
+      "401": {
+        "$ref": "/responses/common-error-responses.json#/401-unauthorised"
+      },
+      "403": {
+        "$ref": "/responses/common-error-responses.json#/403-forbidden"
+      },
+      "404": {
+        "$ref": "/responses/common-error-responses.json#/404-not-found"
+      },
+      "405": {
+        "$ref": "/responses/common-error-responses.json#/405-not-supported"
+      },
+      "406": {
+        "$ref": "/responses/common-error-responses.json#/406-not-acceptable"
+      },
+      "409": {
+        "$ref": "/responses/common-error-responses.json#/409-conflict"
+      },
+      "415": {
+        "$ref": "/responses/common-error-responses.json#/415-media-not-supported"
+      },
+      "429": {
+        "$ref": "/responses/common-error-responses.json#/429-too-many-request"
+      },
+      "500": {
+        "$ref": "/responses/common-error-responses.json#/500-server-error"
+      },
+      "501": {
+        "$ref": "/responses/common-error-responses.json#/501-not-implemented"
+      },
+      "502": {
+        "$ref": "/responses/common-error-responses.json#/502-bad-gateway"
+      },
+      "503": {
+        "$ref": "/responses/common-error-responses.json#/503-service-unavailable"
+      },
+      "504": {
+        "$ref": "/responses/common-error-responses.json#/504-timeout"
+      }
+    },
+    "examples": {
+      "get-assessment-request-by-id-example-1": {
+        "value":[
+                      {
+                        "resourceType": "ClinicalImpression",
+                        "id": "1-Q7MND8D",
+                        "subject": {
+                          "reference": "Patient/AC12345678"
+                        },
+                        "status": "Finalised",
+                        "date": "2025-11-22",
+                        "description": "Comprehensive Assessment",
+                        "protocol": [
+                          "https://www.health.gov.au/our-work/single-assessment-system/about/tools"
+                        ],
+                        "performer": {
+                          "display": "Bendigo ACAS"
+                        }
+                      }
+          ]
+      },
+      "get-assessment-request-by-id-example-2": {
+        "value":[
+                      {
+                        "resourceType": "ClinicalImpression",
+                        "id": "1-Q7MND9D",
+                        "subject": {
+                          "reference": "Patient/AC23456789"
+                        },
+                        "status": "Triage Completed",
+                        "description": "Comprehensive Assessment",
+                        "protocol": [
+                          "https://www.health.gov.au/our-work/single-assessment-system/about/tools"
+                        ],
+                        "performer": {
+                          "display": "Bendigo ACAS"
+                        }
+                      }
+          ]
+      },
+      "get-assessment-request-by-id-example-3": {
+        "value":[
+          {
+                        "resourceType": "ClinicalImpression",
+                        "id": "1-Q7MND0D",
+                        "subject": {
+                          "reference": "Patient/AC34567890"
+                        },
+                        "status": "Finalised",
+                        "date": "2025-11-23",
+                        "description": "Home Support Assessment",
+                        "protocol": [
+                          "https://www.health.gov.au/our-work/single-assessment-system/about/tools"
+                        ],
+                        "performer": {
+                          "display": "B2G Assessment Service"
+                        }
+                      }
+          ]
+      }
+
+    }
+    
+  }
+}

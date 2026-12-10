@@ -1,0 +1,3876 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "version": "2.2.15",
+    "title": "Providers Experience API",
+    "description": "Providers Experience API"
+  },
+  "security": [
+    {
+      "jwt-enforcement": []
+    }
+  ],
+  "paths": {
+    "/Organization": {
+      "get": {
+        "description": "Find providers affiliated with my organisation",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/_count"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/type"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x_svt_access"
+          },
+          {
+            "$ref": "#/components/parameters/X-Source-System"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/BundleType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/OrganizationType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/OutletOrganizationType"
+                      }
+                    ]
+                  }
+                },
+                "examples": {
+                  "get-organization-bundle": {
+                    "$ref": "#/components/examples/get-organization-bundle-example"
+                  },
+                  "get-organization-type-bundle-regprov-example": {
+                    "$ref": "#/components/examples/get-organization-type-bundle-regprov-example"
+                  },
+                  "get-organization-type-bundle-arch-example": {
+                    "$ref": "#/components/examples/get-organization-type-bundle-arch-example"
+                  },
+                  "get-organization-type-bundle-out-example": {
+                    "$ref": "#/components/examples/get-organization-type-bundle-out-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/Organization/{id}": {
+      "get": {
+        "description": "Find a provider utilising a specific provider ID",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Provider Id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "description": "Provider Id",
+              "type": "string",
+              "pattern": "^((PRV|ARCH)-\\d+|OUT-[A-Za-z0-9](?:-[A-Za-z0-9]+){1,2})$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x_svt_access"
+          },
+          {
+            "$ref": "#/components/parameters/X-Source-System"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/OrganizationType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/OutletOrganizationType"
+                      }
+                    ]
+                  }
+                },
+                "examples": {
+                  "get-organization-prv": {
+                    "$ref": "#/components/examples/get-organization-prv-example"
+                  },
+                  "get-organization-arch": {
+                    "$ref": "#/components/examples/get-organization-arch-example"
+                  },
+                  "get-organization-out": {
+                    "$ref": "#/components/examples/get-organization-out-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/HealthcareService": {
+      "get": {
+        "description": "Find Healthcare services",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/organizationId"
+          },
+          {
+            "$ref": "#/components/parameters/_count"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/service-type"
+          },
+          {
+            "$ref": "#/components/parameters/x_svt_access"
+          },
+          {
+            "$ref": "#/components/parameters/X-Source-System"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/BundleType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/HealthcareServiceType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/OutletHealthcareServiceType"
+                      }
+                    ]
+                  }
+                },
+                "examples": {
+                  "get-healthcareservice-bundle-all": {
+                    "$ref": "#/components/examples/get-healthcareservice-bundle-all-example"
+                  },
+                  "get-healthcareservice-bundle-gpms": {
+                    "$ref": "#/components/examples/get-healthcareservice-bundle-gpms-example"
+                  },
+                  "get-healthcareservice-bundle-arch": {
+                    "$ref": "#/components/examples/get-healthcareservice-bundle-arch-example"
+                  },
+                  "get-healthcareservice-bundle-out": {
+                    "$ref": "#/components/examples/get-healthcareservice-bundle-out-example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    },
+    "/HealthcareService/{id}": {
+      "get": {
+        "description": "Find Healthcare service details utilising a specific service ID",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Service Id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "description": "Service Id",
+              "type": "string",
+              "pattern": "^(SRV-\\d+|OSI-[A-Za-z0-9](?:-[A-Za-z0-9]+){1,2})$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/transaction_id"
+          },
+          {
+            "$ref": "#/components/parameters/correlation_id"
+          },
+          {
+            "$ref": "#/components/parameters/x-federated-id"
+          },
+          {
+            "$ref": "#/components/parameters/x-outlet-id"
+          },
+          {
+            "$ref": "#/components/parameters/organizationId"
+          },
+          {
+            "$ref": "#/components/parameters/x_svt_access"
+          },
+          {
+            "$ref": "#/components/parameters/X-Source-System"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/x_correlation_id"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/BundleType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/HealthcareServiceType"
+                      },
+                      {
+                        "$ref": "#/components/schemas/OutletHealthcareServiceType"
+                      }
+                    ]
+                  }
+                },
+                "examples": {
+                  "get-healthcareservice-srv-1": {
+                    "$ref": "#/components/examples/get-healthcareservice-srv-example-1"
+                  },
+                  "get-healthcareservice-srv-2": {
+                    "$ref": "#/components/examples/get-healthcareservice-srv-example-2"
+                  },
+                  "get-healthcareservice-srv-3": {
+                    "$ref": "#/components/examples/get-healthcareservice-srv-example-3"
+                  },
+                  "get-healthcareservice-srv-4": {
+                    "$ref": "#/components/examples/get-healthcareservice-srv-example-4"
+                  },
+                  "get-healthcareservice-out-1": {
+                    "$ref": "#/components/examples/get-healthcareservice-out-example-1"
+                  },
+                  "get-healthcareservice-out-2": {
+                    "$ref": "#/components/examples/get-healthcareservice-out-example-2"
+                  },
+                  "get-healthcareservice-out-3": {
+                    "$ref": "#/components/examples/get-healthcareservice-out-example-3"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "405": {
+            "$ref": "#/components/responses/405"
+          },
+          "406": {
+            "$ref": "#/components/responses/406"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
+          },
+          "501": {
+            "$ref": "#/components/responses/501"
+          },
+          "502": {
+            "$ref": "#/components/responses/502"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "504": {
+            "$ref": "#/components/responses/504"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "transaction_id": {
+        "$ref": "/parameters/header-parameters.json#/transaction_id"
+      },
+      "correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/correlation_id"
+      },
+      "organizationId": {
+        "$ref": "/parameters/query-parameters.json#/organizationId"
+      },
+      "_count": {
+        "$ref": "/parameters/query-parameters.json#/_count"
+      },
+      "page": {
+        "$ref": "/parameters/query-parameters.json#/page"
+      },
+      "type": {
+        "$ref": "/parameters/query-parameters.json#/type"
+      },
+      "x-federated-id": {
+        "$ref": "/parameters/header-parameters.json#/x-federated-id"
+      },
+      "x-outlet-id": {
+        "$ref": "/parameters/header-parameters.json#/x-outlet-id"
+      },
+      "service-type": {
+        "$ref": "/parameters/query-parameters.json#/service-type"
+      },
+      "x_svt_access": {
+        "$ref": "/parameters/header-parameters.json#/x_svt_access"
+      },
+      "X-Source-System": {
+        "$ref": "/parameters/header-parameters.json#/X-Source-System"
+      }
+    },
+    "headers": {
+      "x_correlation_id": {
+        "$ref": "/parameters/header-parameters.json#/x_correlation_id"
+      }
+    },
+    "securitySchemes": {
+      "jwt-enforcement": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "BundleType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "type"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "Indicates this is a domain resource of type 'Bundle'",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "A persistent identifier for the bundle that won't change as a bundle is copied from server to server.",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType"
+            }
+          },
+          "type": {
+            "description": "Indicates the purpose of this bundle - how it is intended to be used. Permissible Values | document | message | transaction | transaction-response | batch | batch-response | history | searchset | collection | subscription-notification",
+            "x-signature": "MAoXyW7qbb",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "timestamp": {
+            "description": "The date/time that the bundle was assembled - i.e. when the resources were placed in the bundle.",
+            "x-signature": "Reeqjkr9na",
+            "type": "string",
+            "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+          },
+          "total": {
+            "description": "If a set of search matches, this is the (potentially estimated) total number of entries of type 'match' across all pages in the search. It does not include search.mode = 'include' or 'outcome' entries and it does not provide a count of the number of entries in the Bundle.",
+            "x-signature": "Q0lHCcmTFR",
+            "type": "integer"
+          },
+          "link": {
+            "description": "A series of links that provide context to this bundle.",
+            "x-signature": "fexa7UB6ZK",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LinkType"
+            }
+          },
+          "entry": {
+            "description": "An entry in a bundle resource - will either contain a resource or information about a resource (transactions and history only).",
+            "x-signature": "UPn8S4DV8O",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntryType"
+            }
+          }
+        }
+      },
+      "OrganizationType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "type"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "Identifies this organization across multiple systems | Supported Systems:  | ?official? = 'Integration ID' - This is the GPMS Integration ID for the Organization entity.",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType"
+            }
+          },
+          "type": {
+            "description": "The kind(s) of organization that this is.",
+            "x-signature": "b0WS8CQaMA",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "name": {
+            "description": "A name associated with the organization.",
+            "x-signature": "JpPa//8K9f",
+            "type": "string"
+          },
+          "partOf": {
+            "description": "The organization of which this organization forms a part.",
+            "x-signature": "Y0NXbVM/YR",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "OutletOrganizationType": {
+        "type": "object",
+        "required": [
+          "resourceType",
+          "type"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "Identifies this organization across multiple systems | Supported Systems:  |  official  = 'Integration ID' - This is the GPMS Integration ID for the Organization entity.",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType"
+            }
+          },
+          "type": {
+            "description": "The kind(s) of organization that this is.",
+            "x-signature": "b0WS8CQaMA",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "name": {
+            "description": "A name associated with the organization.",
+            "x-signature": "JpPa//8K9f",
+            "type": "string"
+          },
+          "partOf": {
+            "description": "The organization of which this organization forms a part.",
+            "x-signature": "Y0NXbVM/YR",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "ResponseType": {
+        "x-amf-examples": {
+          "amf_example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "transient",
+                "details": {
+                  "text": "Service Unavailable. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "not-supported",
+                "details": {
+                  "text": "Requested method is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "amf_example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "forbidden",
+                "details": {
+                  "text": "User is forbidden to perform this action"
+                }
+              }
+            ]
+          },
+          "example_1": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "security",
+                "details": {
+                  "text": "Unauthorised. Incoming request is not authorized"
+                }
+              }
+            ]
+          },
+          "amf_example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "not-implemented",
+                "details": {
+                  "text": "The resource you are trying to access is not implemented"
+                }
+              }
+            ]
+          },
+          "example_5": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "transient",
+                "details": {
+                  "text": "Bad Gateway. The Server is unable to process your request at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "amf_example_2": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "not-found",
+                "details": {
+                  "text": "Requested resource not found"
+                }
+              }
+            ]
+          },
+          "example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "exception",
+                "details": {
+                  "text": "Internal Server Error. The Service you are trying to access is not available at the moment, please try after sometime"
+                }
+              }
+            ]
+          },
+          "amf_example_4": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "not-supported",
+                "details": {
+                  "text": "Media type of the incoming request is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_0": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "invalid",
+                "details": {
+                  "text": "Bad request"
+                }
+              }
+            ]
+          },
+          "amf_example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "not-supported",
+                "details": {
+                  "text": "Not acceptable. Data supplied in the Accept header is not supported by this resource"
+                }
+              }
+            ]
+          },
+          "example_6": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "timeout",
+                "details": {
+                  "text": "Gateway timeout. The server processing your request is unable to respond within the stipulated timeframe"
+                }
+              }
+            ]
+          },
+          "example_3": {
+            "resourceType": "OperationOutcome",
+            "issue": [
+              {
+                "severity": "ERROR",
+                "code": "conflict",
+                "details": {
+                  "text": "Request cannot be processed due to a conflict in the requested data"
+                }
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "resourceType",
+          "issue"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "Indicates this is a domain resource of type 'OperationOutcome'",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "issue": {
+            "description": "A single issue associated with the action",
+            "x-signature": "IiWj/k08sV",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IssueType"
+            }
+          }
+        }
+      },
+      "HealthcareServiceType": {
+        "type": "object",
+        "required": [
+          "resourceType"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "lBqVAuvGtD",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "External identifiers for this item. Supported Systems:  | ?official? = 'Integration ID' - This is the GPMS identifier for the Service  | ?usual? = ?AU Residential Aged Care Service Identifier? - This is the residential aged care service identifier (RACS ID).",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType"
+            }
+          },
+          "name": {
+            "description": "Further description of the service as it would be presented to a consumer while searching.",
+            "x-signature": "JpPa//8K9f",
+            "type": "string"
+          },
+          "type": {
+            "description": "The specific type of service that may be delivered or performed.",
+            "x-signature": "YttyaWTa8f",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "active": {
+            "description": "This flag is used to mark the record to not be used. This is not used when a center is closed for maintenance, or for holidays, the notAvailable period is to be used for this.",
+            "x-signature": "eQJqtKjokr",
+            "type": "boolean"
+          },
+          "providedBy": {
+            "description": "Provider that provides this service",
+            "x-signature": "UDK3jylKBi",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "OutletHealthcareServiceType": {
+        "type": "object",
+        "required": [
+          "resourceType"
+        ],
+        "properties": {
+          "resourceType": {
+            "description": "The type indicates what information the resource payload relates to.",
+            "x-signature": "LhQGGsajwq",
+            "type": "string"
+          },
+          "id": {
+            "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+            "x-signature": "b7lzRVz4nN",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+          },
+          "identifier": {
+            "description": "External identifiers for this item. Supported Systems:  |  official  = 'Integration ID' - This is the GPMS identifier for the Service  |  usual  =  AU Residential Aged Care Service Identifier  - This is the residential aged care service identifier (RACS ID).",
+            "x-signature": "PKRX+Z8Gds",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentifierType"
+            }
+          },
+          "name": {
+            "description": "Further description of the service as it would be presented to a consumer while searching.",
+            "x-signature": "JpPa//8K9f",
+            "type": "string"
+          },
+          "type": {
+            "description": "The specific type of service that may be delivered or performed.",
+            "x-signature": "YttyaWTa8f",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "category": {
+            "description": "Broad category of service being performed or delivered",
+            "x-signature": "E5k6y/xLIW",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "program": {
+            "description": "Programs that this service is applicable to",
+            "x-signature": "E964Ui1Yby",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeableConceptType"
+            }
+          },
+          "active": {
+            "description": "This flag is used to mark the record to not be used. This is not used when a center is closed for maintenance, or for holidays, the notAvailable period is to be used for this.",
+            "x-signature": "eQJqtKjokr",
+            "type": "boolean"
+          },
+          "providedBy": {
+            "description": "Provider that provides this service",
+            "x-signature": "UDK3jylKBi",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "coverageArea": {
+            "description": "Location(s) service is intended for/available to | For Funding Region, the Reference.display text is used to exchange the funding region name.",
+            "x-signature": "P3LoxzHOgU",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReferenceType"
+            }
+          },
+          "offeredIn": {
+            "description": "The service within which this service is offered",
+            "x-signature": "AaS8QHqJGn",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          },
+          "extension": {
+            "x-signature": "ivcbPEu4y5",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ServiceItemStatusExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/ServiceItemAvailabilityExtensionType"
+                },
+                {
+                  "$ref": "#/components/schemas/ServiceItemFundingExtensionType"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "IdentifierType": {
+        "type": "object",
+        "properties": {
+          "use": {
+            "description": "usual | official | temp | secondary | old (If known)",
+            "x-signature": "lI9Cwk0nYZ",
+            "type": "string"
+          },
+          "type": {
+            "description": "Description of identifier",
+            "x-signature": "fxN2P+NXD2",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "system": {
+            "description": "The namespace for the identifier value",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "value": {
+            "description": "The value that is unique",
+            "x-signature": "jJWDYuvJc7",
+            "type": "string"
+          },
+          "period": {
+            "description": "Time period when id is/was valid for use",
+            "x-signature": "GcSxjevfFC",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "eEXt1Jsfnv",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              },
+              "end": {
+                "description": "The start of the period. The boundary is inclusive. ISO8601: YYYY-MM-DD or YYYY-MM-DDThh:mm:ss:sss",
+                "x-signature": "H+tfQxzpD2",
+                "type": "string",
+                "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+              }
+            }
+          },
+          "assigner": {
+            "description": "Organization that issued id (may be just text)",
+            "x-signature": "E4nuyxnfTk",
+            "type": "object",
+            "properties": {
+              "reference": {
+                "description": "Literal reference, Relative, internal or absolute URL",
+                "x-signature": "NW1dhipDLe",
+                "type": "string"
+              },
+              "display": {
+                "description": "Text alternative for the resource",
+                "x-signature": "AhgXLN9og1",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type the reference refers to (e.g. 'Patient')",
+                "x-signature": "REtYpULEaj",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "LinkType": {
+        "type": "object",
+        "required": [
+          "relation",
+          "url"
+        ],
+        "properties": {
+          "relation": {
+            "description": "A name which details the functional use for this link - see http://www.iana.org/assignments/link-relations/link-relations.xhtml#link-relations-1 icon.",
+            "x-signature": "IlBqy3n0XJ",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "url": {
+            "description": "The reference details for the link.",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          }
+        }
+      },
+      "EntryType": {
+        "type": "object",
+        "properties": {
+          "fullUrl": {
+            "description": "The Absolute URL for the resource. Except for transactions and batches, each entry in a Bundle must have a fullUrl. The fullUrl SHALL NOT disagree with the id in the resource - i.e. if the fullUrl is not a urn:uuid, the URL shall be version-independent URL consistent with the Resource.id. The fullUrl is a version independent reference to the resource. Even when not required, fullUrl MAY be set to a urn:uuid to allow referencing entries in a transaction. The fullUrl can be an arbitrary URI and is not limited to urn:uuid, urn:oid, http, and https. The fullUrl element SHALL have a value except when:  | invoking a create | invoking or responding to an operation where the body is not a single identified resource | invoking or returning the results of a search or history operation.",
+            "x-signature": "Eg3tEl7FJO",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "resource": {
+            "description": "This specification defines a series of different types of resource that can be used to exchange and/or store data in order to solve a wide range of healthcare related problems, both clinical and administrative. In addition, this specification defines several different ways of exchanging the resources.",
+            "x-signature": "lhma9frizy",
+            "type": "object",
+            "properties": {
+              "meta": {
+                "description": "The metadata about the resource. This is content that is maintained by the infrastructure. Changes to the content might not always be associated with version changes to the resource.",
+                "x-signature": "haXj0rccyp",
+                "type": "object",
+                "properties": {
+                  "versionId": {
+                    "description": "The version specific identifier, as it appears in the version portion of the URL. This value changes when the resource is created, updated, or deleted.",
+                    "x-signature": "bvS7qypYb8",
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+                  },
+                  "profile": {
+                    "description": "A list of profiles (references to StructureDefinition resources) that this resource claims to conform to. The URL is a reference to StructureDefinition.url.",
+                    "x-signature": "APdPK+iRlW",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  },
+                  "source": {
+                    "description": "A uri that identifies the source system of the resource. This provides a minimal amount of Provenance information that can be used to track or differentiate the source of information in the resource. The source may identify another FHIR server, document, message, database, etc.",
+                    "x-signature": "T1esinViXN",
+                    "type": "string",
+                    "pattern": "^\\S*$"
+                  },
+                  "security": {
+                    "description": "Security labels applied to this resource. These tags connect specific resources to the overall security policy and infrastructure.",
+                    "x-signature": "VfAldhp0c4",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "tag": {
+                    "description": "Tags applied to this resource. Tags are intended to be used to identify and relate resources to process and workflow, and applications are not required to consider the tags when interpreting the meaning of a resource.",
+                    "x-signature": "RwAy1+Qat7",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CodingType"
+                    }
+                  },
+                  "lastUpdated": {
+                    "description": "An instant in time in a format that is a subset of [ISO8601] icon: YYYY-MM-DDThh:mm:ss.sss+zz:zz (e.g. 2015-02-07T13:28:17.239+02:00 or 2017-01-01T00:00:00Z). The time SHALL specified at least to the second and SHALL include a timezone offset. Actual timezone codes can be sent using the [[[http://hl7.org/fhir/StructureDefinition/timezone extension]]], if desired. Note: This is intended for when precisely observed times are required (typically system logs etc.), and not human-reported times - for those, use date or dateTime (which can be as precise as instant, but is not required to be). instant is a more constrained dateTime",
+                    "x-signature": "DBWSuI5bQK",
+                    "type": "string",
+                    "pattern": "^([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?)?)?|(\\s*$)|null$"
+                  }
+                }
+              },
+              "language": {
+                "description": "The base language in which the resource is written.",
+                "x-signature": "eP1hkLDVKm",
+                "type": "string",
+                "pattern": "^[^\\s]+( [^\\s]+)*$"
+              },
+              "id": {
+                "description": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+                "x-signature": "b7lzRVz4nN",
+                "type": "string",
+                "pattern": "^[A-Za-z0-9\\-\\.]{1,64}$"
+              },
+              "implicitRules": {
+                "description": "A reference to a set of rules that were followed when the resource was constructed, and which must be understood when processing the content. Often, this is a reference to an implementation guide that defines the special rules along with other profiles etc.",
+                "x-signature": "cmmPkMt5UO",
+                "type": "string",
+                "pattern": "^\\S*$"
+              }
+            }
+          }
+        }
+      },
+      "CodeableConceptType": {
+        "type": "object",
+        "properties": {
+          "coding": {
+            "description": "Code defined by a terminology system",
+            "x-signature": "I+esH1JKTE",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodingType"
+            }
+          },
+          "text": {
+            "description": "Plain text representation of the concept",
+            "x-signature": "Ic/60UScHT",
+            "type": "string"
+          }
+        }
+      },
+      "IssueType": {
+        "type": "object",
+        "required": [
+          "severity",
+          "code"
+        ],
+        "properties": {
+          "severity": {
+            "description": "fatal | error | warning | information | success | bounded to https://www.hl7.org/fhir/valueset-issue-severity.html (required)",
+            "x-signature": "Lv+bcLSxDt",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "code": {
+            "description": "",
+            "x-signature": "BjZAF3EqCL",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "details": {
+            "description": "Additional details about the error | Binding: https://www.hl7.org/fhir/valueset-operation-outcome.html (example)",
+            "x-signature": "fcjVcKcWVw",
+            "type": "object",
+            "properties": {
+              "coding": {
+                "description": "Code defined by a terminology system",
+                "x-signature": "I+esH1JKTE",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CodingType_1"
+                }
+              },
+              "text": {
+                "description": "Plain text representation of the concept",
+                "x-signature": "Ic/60UScHT",
+                "type": "string"
+              }
+            }
+          },
+          "diagnostics": {
+            "description": "",
+            "x-signature": "FUFBzjdCDX",
+            "type": "string"
+          },
+          "expression": {
+            "description": "FHIRPath of element(s) related to issue",
+            "x-signature": "hevbFgLdum",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ReferenceType": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "description": "Literal reference, Relative, internal or absolute URL",
+            "x-signature": "NW1dhipDLe",
+            "type": "string"
+          },
+          "type": {
+            "description": "Type the reference refers to (e.g. 'Patient')",
+            "x-signature": "REtYpULEaj",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "display": {
+            "description": "Text alternative for the resource",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          }
+        }
+      },
+      "ServiceItemStatusExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueCode": {
+            "description": "the operational status of the outlet's service item",
+            "x-signature": "fQK35Zud5m",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          }
+        }
+      },
+      "ServiceItemAvailabilityExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueBoolean": {
+            "description": "true/false whether the Outlet's service item is available",
+            "x-signature": "MNfRiYdaRT",
+            "type": "boolean"
+          }
+        }
+      },
+      "ServiceItemFundingExtensionType": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "identifies the meaning of the extension",
+            "x-signature": "TwiAwVuwwn",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "valueBoolean": {
+            "description": "true/false value for whether or not the Outlet's service item is funded",
+            "x-signature": "MNfRiYdaRT",
+            "type": "boolean"
+          }
+        }
+      },
+      "CodingType": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "Identity of the terminology system",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "version": {
+            "description": "Version of the system - if relevant",
+            "x-signature": "eNwr/ek7bR",
+            "type": "string"
+          },
+          "code": {
+            "description": "Symbol in syntax defined by the system",
+            "x-signature": "hLfd/Bh0tD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "display": {
+            "description": "Representation defined by the system",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          },
+          "userSelected": {
+            "description": "If this coding was chosen directly by the user",
+            "x-signature": "bFxVo9fV2x",
+            "type": "boolean"
+          }
+        }
+      },
+      "CodingType_1": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "description": "Identity of the terminology system",
+            "x-signature": "BY4PnjO9Vu",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "version": {
+            "description": "Version of the system - if relevant",
+            "x-signature": "eNwr/ek7bR",
+            "type": "string"
+          },
+          "code": {
+            "description": "Symbol in syntax defined by the system",
+            "x-signature": "hLfd/Bh0tD",
+            "type": "string",
+            "pattern": "^[^\\s]+( [^\\s]+)*$"
+          },
+          "display": {
+            "description": "Representation defined by the system",
+            "x-signature": "AhgXLN9og1",
+            "type": "string"
+          },
+          "userSelected": {
+            "description": "If this coding was chosen directly by the user",
+            "x-signature": "bFxVo9fV2x",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "examples": {
+      "get-organization-bundle-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "edddcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 6,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/providers/v2/Organization?_count=6&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/providers/v2/Organization?_count=6&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/providers/v2/Organization?_count=6&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/PRV-99999",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "PRV-99999",
+                  "identifier": [
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "https://terminology.hl7.org/CodeSystem/v2-0203",
+                            "code": "PRN"
+                          }
+                        ],
+                        "text": "IntegrationID"
+                      },
+                      "system": "https://api.health.gov.au/integrationID",
+                      "value": "PRV-99999"
+                    },
+                    {
+                      "type": {
+                        "coding": [
+                          {
+                            "system": "https://terminology.hl7.org/CodeSystem/v2-0203",
+                            "code": "XX"
+                          }
+                        ],
+                        "text": "ABN"
+                      },
+                      "system": "https://hl7.org.au/id/abn",
+                      "use": "secondary",
+                      "value": "12345678901"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/organization-type",
+                          "code": "regprov",
+                          "display": "Registered Provider"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Provider Name Pty Ltd"
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/ARCH-12345",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "ARCH-12345",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "ARCH-12345"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/servicedelivery-type",
+                          "code": "arch",
+                          "display": "Approved Residential Care Home"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Residential Care Home Name 1",
+                  "partOf": {
+                    "reference": "Organization/PRV-99999"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/ARCH-54321",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "ARCH-54321",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "ARCH-54321"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/servicedelivery-type",
+                          "code": "arch",
+                          "display": "Approved Residential Care Home"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Residential Care Home Name 2",
+                  "partOf": {
+                    "reference": "Organization/PRV-99999"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/OUT-1-234AB1",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "OUT-1-234AB1",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/macOutletID",
+                      "use": "official",
+                      "value": "OUT-1-234AB1"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "out",
+                          "display": "Outlet"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Outlet Name 1",
+                  "partOf": {
+                    "reference": "Organization/2-22Q7BGIP",
+                    "type": "Organization",
+                    "display": "Provider Name Pty Ltd"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/OUT-1-234AB2",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "OUT-1-234AB2",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/macOutletID",
+                      "use": "official",
+                      "value": "OUT-1-234AB2"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "out",
+                          "display": "Outlet"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Outlet Name 2",
+                  "partOf": {
+                    "reference": "Organization/2-22Q7BGIP",
+                    "type": "Organization",
+                    "display": "Provider Name Pty Ltd"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/OUT-1-234AB3",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "OUT-1-234AB3",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/macOutletID",
+                      "use": "official",
+                      "value": "OUT-1-234AB3"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "out",
+                          "display": "Outlet"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Outlet Name 3",
+                  "partOf": {
+                    "reference": "Organization/2-22Q7BGIP",
+                    "type": "Organization",
+                    "display": "Provider Name Pty Ltd"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-organization-type-bundle-regprov-example": {
+        "value": [
+          {
+            "resourceType": "Organization",
+            "id": "PRV-99999",
+            "identifier": [
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "https://terminology.hl7.org/CodeSystem/v2-0203",
+                      "code": "PRN"
+                    }
+                  ],
+                  "text": "IntegrationID"
+                },
+                "system": "https://api.health.gov.au/integrationID",
+                "value": "PRV-99999"
+              },
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "https://terminology.hl7.org/CodeSystem/v2-0203",
+                      "code": "XX"
+                    }
+                  ],
+                  "text": "ABN"
+                },
+                "system": "https://hl7.org.au/id/abn",
+                "use": "secondary",
+                "value": "12345678901"
+              }
+            ],
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://health.gov.au/CodeSystem/organization-type",
+                    "code": "regprov",
+                    "display": "Registered Provider"
+                  }
+                ]
+              }
+            ],
+            "name": "Provider Name Pty Ltd"
+          }
+        ]
+      },
+      "get-organization-type-bundle-arch-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "edddcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 2,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/providers/v2/Organization?type=arch&_count=2&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/providers/v2/Organization?type=arch&_count=2&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/providers/v2/Organization?type=arch&_count=2&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/ARCH-12345",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "ARCH-12345",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "ARCH-12345"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/servicedelivery-type",
+                          "code": "arch",
+                          "display": "Approved Residential Care Home"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Residential Care Home Name 1",
+                  "partOf": {
+                    "reference": "Organization/PRV-99999"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/ARCH-54321",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "ARCH-54321",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "ARCH-54321"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/servicedelivery-type",
+                          "code": "arch",
+                          "display": "Approved Residential Care Home"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Residential Care Home Name 2",
+                  "partOf": {
+                    "reference": "Organization/PRV-99999"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-organization-type-bundle-out-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "edddcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 3,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/providers/v2/Organization?type=out&_count=3&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/providers/v2/Organization?type=out&_count=3&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/providers/v2/Organization?type=out&_count=3&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/OUT-1-234AB1",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "OUT-1-234AB1",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/macOutletID",
+                      "use": "official",
+                      "value": "OUT-1-234AB1"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "out",
+                          "display": "Outlet"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Outlet Name 1",
+                  "partOf": {
+                    "reference": "Organization/2-22Q7BGIP",
+                    "type": "Organization",
+                    "display": "Provider Name Pty Ltd"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/OUT-1-234AB2",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "OUT-1-234AB2",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/macOutletID",
+                      "use": "official",
+                      "value": "OUT-1-234AB2"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "out",
+                          "display": "Outlet"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Outlet Name 2",
+                  "partOf": {
+                    "reference": "Organization/2-22Q7BGIP",
+                    "type": "Organization",
+                    "display": "Provider Name Pty Ltd"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/Organization/OUT-1-234AB3",
+                "resource": {
+                  "resourceType": "Organization",
+                  "id": "OUT-1-234AB3",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/macOutletID",
+                      "use": "official",
+                      "value": "OUT-1-234AB3"
+                    }
+                  ],
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "out",
+                          "display": "Outlet"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Outlet Name 3",
+                  "partOf": {
+                    "reference": "Organization/2-22Q7BGIP",
+                    "type": "Organization",
+                    "display": "Provider Name Pty Ltd"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-organization-prv-example": {
+        "value": [
+          {
+            "resourceType": "Organization",
+            "id": "PRV-99999",
+            "identifier": [
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "https://terminology.hl7.org/CodeSystem/v2-0203",
+                      "code": "PRN"
+                    }
+                  ],
+                  "text": "IntegrationID"
+                },
+                "system": "https://api.health.gov.au/integrationID",
+                "value": "PRV-99999"
+              },
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "https://terminology.hl7.org/CodeSystem/v2-0203",
+                      "code": "XX"
+                    }
+                  ],
+                  "text": "ABN"
+                },
+                "system": "https://hl7.org.au/id/abn",
+                "use": "secondary",
+                "value": "12345678901"
+              }
+            ],
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://health.gov.au/CodeSystem/organization-type",
+                    "code": "regprov",
+                    "display": "Registered Provider"
+                  }
+                ]
+              }
+            ],
+            "name": "Provider Name Pty Ltd"
+          }
+        ]
+      },
+      "get-organization-arch-example": {
+        "value": [
+          {
+            "resourceType": "Organization",
+            "id": "ARCH-54321",
+            "identifier": [
+              {
+                "system": "https://api.health.gov.au/integrationID",
+                "use": "official",
+                "value": "ARCH-54321"
+              }
+            ],
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://health.gov.au/CodeSystem/servicedelivery-type",
+                    "code": "arch",
+                    "display": "Approved Residential Care Home"
+                  }
+                ]
+              }
+            ],
+            "name": "Residential Care Home Name 2",
+            "partOf": {
+              "reference": "Organization/PRV-99999"
+            }
+          }
+        ]
+      },
+      "get-organization-out-example": {
+        "value": [
+          {
+            "resourceType": "Organization",
+            "id": "OUT-1-234AB1",
+            "identifier": [
+              {
+                "system": "https://api.health.gov.au/macOutletID",
+                "use": "official",
+                "value": "OUT-1-234AB1"
+              }
+            ],
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                    "code": "out",
+                    "display": "Outlet"
+                  }
+                ]
+              }
+            ],
+            "name": "Outlet Name 1",
+            "partOf": {
+              "reference": "Organization/2-22Q7BGIP",
+              "type": "Organization",
+              "display": "Provider Name Pty Ltd"
+            }
+          }
+        ]
+      },
+      "get-healthcareservice-bundle-all-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "edddcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 12,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?service-type=all&organization=OUT-1-FW-2222&_count=15&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?service-type=all&organization=OUT-1-FW-2222&_count=15&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?service-type=all&organization=OUT-1-FW-2222&_count=15&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-11111",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-11111",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-11111"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 1",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-22222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-22222",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-22222"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 2",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-12345"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-33333",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-33333",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-33333"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 3",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-12345"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-44444",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-44444",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-44444"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 4",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-55555",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-55555",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-55555"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 5",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-66666",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-66666",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-66666"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 6",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "tcp",
+                          "display": "Transition Care Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-77777",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-77777",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-77777"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 7",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "mps",
+                          "display": "MPS Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-88888",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-88888",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-88888"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 8",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "natsifac",
+                          "display": "NATSIFAC Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/OSI-2-22MOTSZ8?organization=OUT-1-FW-2222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "OSI-2-22MOTSZ8",
+                  "active": true,
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "osi",
+                          "display": "Outlet Service Item"
+                        }
+                      ]
+                    }
+                  ],
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/MacServiceInventoryID",
+                      "value": "27636_Short-Term Restorative Care_Aged Care Planning Region_206"
+                    }
+                  ],
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                          "code": "1-2527VN",
+                          "display": "Short-Term Restorative Care"
+                        }
+                      ]
+                    }
+                  ],
+                  "program": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                          "code": "FLEXI",
+                          "display": "Flexible Care (FLEXI)"
+                        }
+                      ],
+                      "text": "FLEXI"
+                    }
+                  ],
+                  "coverageArea": [
+                    {
+                      "display": "Loddon-Mallee"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                      "valueCode": "Operational"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                      "valueBoolean": true
+                    }
+                  ],
+                  "name": "Community Care Services",
+                  "offeredIn": [
+                    {
+                      "reference": "HealthcareService/SRV-11111"
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/OUT-1-FW-2222"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/OSI-2-21CFYYWN?organization=OUT-1-FW-2222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "OSI-2-21CFYYWN",
+                  "active": true,
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "osi",
+                          "display": "Outlet Service Item"
+                        }
+                      ]
+                    }
+                  ],
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/MacServiceInventoryID",
+                      "value": "25236_Personal care_Aged Care Planning Region_206"
+                    }
+                  ],
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                          "code": "2-20OPW3D",
+                          "display": "Social support and community engagement"
+                        }
+                      ]
+                    }
+                  ],
+                  "program": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                          "code": "CHSP",
+                          "display": "Commonwealth Home Support Programme (CHSP)"
+                        }
+                      ],
+                      "text": "CHSP"
+                    }
+                  ],
+                  "coverageArea": [
+                    {
+                      "display": "Loddon-Mallee"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                      "valueCode": "Operational"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                      "valueBoolean": true
+                    }
+                  ],
+                  "name": "Bendigo Health Care Group - Community and Home Support",
+                  "offeredIn": [
+                    {
+                      "reference": "HealthcareService/SRV-22222"
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/OUT-1-FW-2222"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/OSI-2-22D89U6W?organization=OUT-1-FW-2222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "OSI-2-22D89U6W",
+                  "active": true,
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "osi",
+                          "display": "Outlet Service Item"
+                        }
+                      ]
+                    }
+                  ],
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/MacServiceInventoryID",
+                      "value": "25236_Social support and community engagement_Aged Care Planning Region_206"
+                    }
+                  ],
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                          "code": "2-20J1NYE",
+                          "display": "Restorative care management"
+                        }
+                      ]
+                    }
+                  ],
+                  "program": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                          "code": "SAH",
+                          "display": "Support at Home (SAH)"
+                        }
+                      ],
+                      "text": "SAH"
+                    }
+                  ],
+                  "coverageArea": [
+                    {
+                      "display": "Lilydale"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                      "valueCode": "Operational"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                      "valueBoolean": true
+                    }
+                  ],
+                  "name": "Cleaning service",
+                  "offeredIn": [
+                    {
+                      "reference": "HealthcareService/SRV-33333"
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/OUT-1-FW-2222"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/OSI-2-22D89UCL?organization=OUT-1-FW-2222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "OSI-2-22D89UCL",
+                  "active": true,
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "osi",
+                          "display": "Outlet Service Item"
+                        }
+                      ]
+                    }
+                  ],
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/MacServiceInventoryID",
+                      "value": "25556_Social support and residential care"
+                    }
+                  ],
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                          "code": "2-20PLNYM",
+                          "display": "Dementia and cognition management "
+                        }
+                      ]
+                    }
+                  ],
+                  "program": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                          "code": "RESI",
+                          "display": "Residential Care (RESI)"
+                        }
+                      ],
+                      "text": "RESI"
+                    }
+                  ],
+                  "coverageArea": [
+                    {
+                      "display": "Boxhill"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                      "valueCode": "Operational"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                      "valueBoolean": true
+                    }
+                  ],
+                  "name": "Opal HealthCare",
+                  "offeredIn": [
+                    {
+                      "reference": "HealthcareService/SRV-44444"
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/OUT-1-FW-2222"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-healthcareservice-bundle-gpms-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "edddcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 8,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?_count=10&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?_count=10&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?_count=10&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-11111",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-11111",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-11111"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 1",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-22222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-22222",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-22222"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 2",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-12345"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-33333",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-33333",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-33333"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 3",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-12345"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-44444",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-44444",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-44444"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 4",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-55555",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-55555",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-55555"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 5",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-66666",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-66666",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-66666"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 6",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "tcp",
+                          "display": "Transition Care Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-77777",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-77777",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-77777"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 7",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "mps",
+                          "display": "MPS Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-88888",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-88888",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-88888"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 8",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "natsifac",
+                          "display": "NATSIFAC Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-healthcareservice-bundle-arch-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "edddcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 6,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?_count=10&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?_count=10&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?_count=10&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-11111",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-11111",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-11111"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 1",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-44444",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-44444",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-44444"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 4",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-55555",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-55555",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-55555"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 5",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "resi",
+                          "display": "RESI Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-66666",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-66666",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-66666"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 6",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "tcp",
+                          "display": "Transition Care Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-77777",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-77777",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-77777"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 7",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "mps",
+                          "display": "MPS Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/SRV-88888",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "SRV-88888",
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/integrationID",
+                      "use": "official",
+                      "value": "SRV-88888"
+                    }
+                  ],
+                  "name": "Program Payment Entity Name 8",
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                          "code": "natsifac",
+                          "display": "NATSIFAC Program"
+                        }
+                      ]
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/ARCH-54321"
+                  },
+                  "active": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-healthcareservice-bundle-out-example": {
+        "value": [
+          {
+            "resourceType": "Bundle",
+            "id": "edddcc3c-f95c-4c4d-a314-26e3a22d11b8",
+            "type": "searchset",
+            "total": 4,
+            "link": [
+              {
+                "relation": "self",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?organization=OUT-1-FW-2222&_count=10&page=1"
+              },
+              {
+                "relation": "first",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?organization=OUT-1-FW-2222&_count=10&page=1"
+              },
+              {
+                "relation": "last",
+                "url": "https://api.health.gov.au/providers/v2/HealthcareService?organization=OUT-1-FW-2222&_count=10&page=1"
+              }
+            ],
+            "entry": [
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/OSI-2-22MOTSZ8?organization=OUT-1-FW-2222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "OSI-2-22MOTSZ8",
+                  "active": true,
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "osi",
+                          "display": "Outlet Service Item"
+                        }
+                      ]
+                    }
+                  ],
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/MacServiceInventoryID",
+                      "value": "27636_Short-Term Restorative Care_Aged Care Planning Region_206"
+                    }
+                  ],
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                          "code": "1-2527VN",
+                          "display": "Short-Term Restorative Care"
+                        }
+                      ]
+                    }
+                  ],
+                  "program": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                          "code": "FLEXI",
+                          "display": "Flexible Care (FLEXI)"
+                        }
+                      ],
+                      "text": "FLEXI"
+                    }
+                  ],
+                  "coverageArea": [
+                    {
+                      "display": "Loddon-Mallee"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                      "valueCode": "Operational"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                      "valueBoolean": true
+                    }
+                  ],
+                  "name": "Community Care Services",
+                  "offeredIn": [
+                    {
+                      "reference": "HealthcareService/SRV-11111"
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/OUT-1-FW-2222"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/OSI-2-21CFYYWN?organization=OUT-1-FW-2222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "OSI-2-21CFYYWN",
+                  "active": true,
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "osi",
+                          "display": "Outlet Service Item"
+                        }
+                      ]
+                    }
+                  ],
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/MacServiceInventoryID",
+                      "value": "25236_Personal care_Aged Care Planning Region_206"
+                    }
+                  ],
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                          "code": "2-20OPW3D",
+                          "display": "Social support and community engagement"
+                        }
+                      ]
+                    }
+                  ],
+                  "program": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                          "code": "CHSP",
+                          "display": "Commonwealth Home Support Programme (CHSP)"
+                        }
+                      ],
+                      "text": "CHSP"
+                    }
+                  ],
+                  "coverageArea": [
+                    {
+                      "display": "Loddon-Mallee"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                      "valueCode": "Operational"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                      "valueBoolean": true
+                    }
+                  ],
+                  "name": "Bendigo Health Care Group - Community and Home Support",
+                  "offeredIn": [
+                    {
+                      "reference": "HealthcareService/SRV-22222"
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/OUT-1-FW-2222"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/OSI-2-22D89U6W?organization=OUT-1-FW-2222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "OSI-2-22D89U6W",
+                  "active": true,
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "osi",
+                          "display": "Outlet Service Item"
+                        }
+                      ]
+                    }
+                  ],
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/MacServiceInventoryID",
+                      "value": "25236_Social support and community engagement_Aged Care Planning Region_206"
+                    }
+                  ],
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                          "code": "2-20J1NYE",
+                          "display": "Restorative care management"
+                        }
+                      ]
+                    }
+                  ],
+                  "program": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                          "code": "SAH",
+                          "display": "Support at Home (SAH)"
+                        }
+                      ],
+                      "text": "SAH"
+                    }
+                  ],
+                  "coverageArea": [
+                    {
+                      "display": "Lilydale"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                      "valueCode": "Operational"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                      "valueBoolean": true
+                    }
+                  ],
+                  "name": "Cleaning service",
+                  "offeredIn": [
+                    {
+                      "reference": "HealthcareService/SRV-33333"
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/OUT-1-FW-2222"
+                  }
+                }
+              },
+              {
+                "fullUrl": "https://api.health.gov.au/providers/v2/HealthcareService/OSI-2-22D89UCL?organization=OUT-1-FW-2222",
+                "resource": {
+                  "resourceType": "HealthcareService",
+                  "id": "OSI-2-22D89UCL",
+                  "active": true,
+                  "type": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                          "code": "osi",
+                          "display": "Outlet Service Item"
+                        }
+                      ]
+                    }
+                  ],
+                  "identifier": [
+                    {
+                      "system": "https://api.health.gov.au/MacServiceInventoryID",
+                      "value": "25556_Social support and residential care"
+                    }
+                  ],
+                  "category": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                          "code": "2-20PLNYM",
+                          "display": "Dementia and cognition management "
+                        }
+                      ]
+                    }
+                  ],
+                  "program": [
+                    {
+                      "coding": [
+                        {
+                          "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                          "code": "RESI",
+                          "display": "Residential Care (RESI)"
+                        }
+                      ],
+                      "text": "RESI"
+                    }
+                  ],
+                  "coverageArea": [
+                    {
+                      "display": "Boxhill"
+                    }
+                  ],
+                  "extension": [
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                      "valueCode": "Operational"
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                      "valueBoolean": true
+                    },
+                    {
+                      "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                      "valueBoolean": true
+                    }
+                  ],
+                  "name": "Opal HealthCare",
+                  "offeredIn": [
+                    {
+                      "reference": "HealthcareService/SRV-44444"
+                    }
+                  ],
+                  "providedBy": {
+                    "reference": "Organization/OUT-1-FW-2222"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "get-healthcareservice-srv-example-1": {
+        "value": [
+          {
+            "resourceType": "HealthcareService",
+            "id": "SRV-11111",
+            "identifier": [
+              {
+                "system": "https://api.health.gov.au/integrationID",
+                "use": "official",
+                "value": "SRV-11111"
+              }
+            ],
+            "name": "Program Payment Entity Name 1",
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                    "code": "resi",
+                    "display": "RESI Program"
+                  }
+                ]
+              }
+            ],
+            "providedBy": {
+              "reference": "Organization/ARCH-54321"
+            },
+            "active": true
+          }
+        ]
+      },
+      "get-healthcareservice-srv-example-2": {
+        "value": [
+          {
+            "resourceType": "HealthcareService",
+            "id": "SRV-22222",
+            "identifier": [
+              {
+                "system": "https://api.health.gov.au/integrationID",
+                "use": "official",
+                "value": "SRV-22222"
+              }
+            ],
+            "name": "Program Payment Entity Name 2",
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                    "code": "resi",
+                    "display": "RESI Program"
+                  }
+                ]
+              }
+            ],
+            "providedBy": {
+              "reference": "Organization/ARCH-12345"
+            },
+            "active": true
+          }
+        ]
+      },
+      "get-healthcareservice-srv-example-3": {
+        "value": [
+          {
+            "resourceType": "HealthcareService",
+            "id": "SRV-33333",
+            "identifier": [
+              {
+                "system": "https://api.health.gov.au/integrationID",
+                "use": "official",
+                "value": "SRV-33333"
+              }
+            ],
+            "name": "Program Payment Entity Name 3",
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                    "code": "resi",
+                    "display": "RESI Program"
+                  }
+                ]
+              }
+            ],
+            "providedBy": {
+              "reference": "Organization/ARCH-12345"
+            },
+            "active": true
+          }
+        ]
+      },
+      "get-healthcareservice-srv-example-4": {
+        "value": [
+          {
+            "resourceType": "HealthcareService",
+            "id": "SRV-44444",
+            "identifier": [
+              {
+                "system": "https://api.health.gov.au/integrationID",
+                "use": "official",
+                "value": "SRV-44444"
+              }
+            ],
+            "name": "Program Payment Entity Name 4",
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://health.gov.au/CodeSystem/program-payment-type",
+                    "code": "resi",
+                    "display": "RESI Program"
+                  }
+                ]
+              }
+            ],
+            "providedBy": {
+              "reference": "Organization/ARCH-54321"
+            },
+            "active": true
+          }
+        ]
+      },
+      "get-healthcareservice-out-example-1": {
+        "value": [
+          {
+            "resourceType": "HealthcareService",
+            "id": "OSI-2-21CFYYWN",
+            "active": true,
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                    "code": "osi",
+                    "display": "Outlet Service Item"
+                  }
+                ]
+              }
+            ],
+            "identifier": [
+              {
+                "system": "https://api.health.gov.au/MacServiceInventoryID",
+                "value": "25236_Personal care_Aged Care Planning Region_206"
+              }
+            ],
+            "category": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                    "code": "2-20OPW3D",
+                    "display": "Social support and community engagement"
+                  }
+                ]
+              }
+            ],
+            "program": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                    "code": "CHSP",
+                    "display": "Commonwealth Home Support Programme (CHSP)"
+                  }
+                ],
+                "text": "CHSP"
+              }
+            ],
+            "coverageArea": [
+              {
+                "display": "Loddon-Mallee"
+              }
+            ],
+            "extension": [
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                "valueCode": "Operational"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                "valueBoolean": true
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                "valueBoolean": true
+              }
+            ],
+            "name": "Bendigo Health Care Group - Community and Home Support",
+            "offeredIn": [
+              {
+                "reference": "HealthcareService/SRV-22222"
+              }
+            ],
+            "providedBy": {
+              "reference": "Organization/OUT-1-FW-2222"
+            }
+          }
+        ]
+      },
+      "get-healthcareservice-out-example-2": {
+        "value": [
+          {
+            "resourceType": "HealthcareService",
+            "id": "OSI-2-22D89U6W",
+            "active": true,
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                    "code": "osi",
+                    "display": "Outlet Service Item"
+                  }
+                ]
+              }
+            ],
+            "identifier": [
+              {
+                "system": "https://api.health.gov.au/MacServiceInventoryID",
+                "value": "25236_Social support and community engagement_Aged Care Planning Region_206"
+              }
+            ],
+            "category": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                    "code": "2-20J1NYE",
+                    "display": "Restorative care management"
+                  }
+                ]
+              }
+            ],
+            "program": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                    "code": "SAH",
+                    "display": "Support at Home (SAH)"
+                  }
+                ],
+                "text": "SAH"
+              }
+            ],
+            "coverageArea": [
+              {
+                "display": "Lilydale"
+              }
+            ],
+            "extension": [
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                "valueCode": "Operational"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                "valueBoolean": true
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                "valueBoolean": true
+              }
+            ],
+            "name": "Cleaning service",
+            "offeredIn": [
+              {
+                "reference": "HealthcareService/SRV-33333"
+              }
+            ],
+            "providedBy": {
+              "reference": "Organization/OUT-1-FW-2222"
+            }
+          }
+        ]
+      },
+      "get-healthcareservice-out-example-3": {
+        "value": [
+          {
+            "resourceType": "HealthcareService",
+            "id": "OSI-2-22D89UCL",
+            "active": true,
+            "type": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/servicedelivery-type",
+                    "code": "osi",
+                    "display": "Outlet Service Item"
+                  }
+                ]
+              }
+            ],
+            "identifier": [
+              {
+                "system": "https://api.health.gov.au/MacServiceInventoryID",
+                "value": "25556_Social support and residential care"
+              }
+            ],
+            "category": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/serviceinventoryname",
+                    "code": "2-20PLNYM",
+                    "display": "Dementia and cognition management "
+                  }
+                ]
+              }
+            ],
+            "program": [
+              {
+                "coding": [
+                  {
+                    "system": "https://ontoserver.health.gov.au/fhir/CodeSystem/agedcareprogram",
+                    "code": "RESI",
+                    "display": "Residential Care (RESI)"
+                  }
+                ],
+                "text": "RESI"
+              }
+            ],
+            "coverageArea": [
+              {
+                "display": "Boxhill"
+              }
+            ],
+            "extension": [
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemStatus",
+                "valueCode": "Operational"
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemAvailability",
+                "valueBoolean": true
+              },
+              {
+                "url": "https://health.gov.au/fhir/StructureDefinition/ServiceItemFunding",
+                "valueBoolean": true
+              }
+            ],
+            "name": "Opal HealthCare",
+            "offeredIn": [
+              {
+                "reference": "HealthcareService/SRV-44444"
+              }
+            ],
+            "providedBy": {
+              "reference": "Organization/OUT-1-FW-2222"
+            }
+          }
+        ]
+      }
+    },
+    "responses": {
+      "400": {
+        "$ref": "/responses/common-error-responses.json#/400-bad-request"
+      },
+      "401": {
+        "$ref": "/responses/common-error-responses.json#/401-unauthorised"
+      },
+      "403": {
+        "$ref": "/responses/common-error-responses.json#/403-forbidden"
+      },
+      "404": {
+        "$ref": "/responses/common-error-responses.json#/404-not-found"
+      },
+      "405": {
+        "$ref": "/responses/common-error-responses.json#/405-not-supported"
+      },
+      "406": {
+        "$ref": "/responses/common-error-responses.json#/406-not-acceptable"
+      },
+      "409": {
+        "$ref": "/responses/common-error-responses.json#/409-conflict"
+      },
+      "415": {
+        "$ref": "/responses/common-error-responses.json#/415-media-not-supported"
+      },
+      "429": {
+        "$ref": "/responses/common-error-responses.json#/429-too-many-request"
+      },
+      "500": {
+        "$ref": "/responses/common-error-responses.json#/500-server-error"
+      },
+      "501": {
+        "$ref": "/responses/common-error-responses.json#/501-not-implemented"
+      },
+      "502": {
+        "$ref": "/responses/common-error-responses.json#/502-bad-gateway"
+      },
+      "503": {
+        "$ref": "/responses/common-error-responses.json#/503-service-unavailable"
+      },
+      "504": {
+        "$ref": "/responses/common-error-responses.json#/504-timeout"
+      }
+    }
+  }
+}

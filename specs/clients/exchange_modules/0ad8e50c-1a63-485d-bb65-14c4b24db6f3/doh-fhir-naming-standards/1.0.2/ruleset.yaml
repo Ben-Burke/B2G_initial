@@ -1,0 +1,82 @@
+#%Validation Profile 1.0
+profile: FHIR API Naming Standards
+description: This ruleset contains rules for APIs based on FHIR naming standards. These include :-
+  URI Resource Names use PascalCase
+  URI Parameters use kebab-case
+  Query Parameters use kebab-case
+  Field Names use camelCase
+tags:
+  - naming-standards
+violation:
+  - field-names-camel-case
+  - query-parameters-kebab-case
+  - resource-names-pascal-case
+validations:
+  field-names-camel-case:
+    message: "Field names: field '{{shacl.name}}' must use camelCase. Underscores as the first char only to be used for custom FHIR extensions. Avoid dashes."
+    targetClass: shacl.PropertyShape
+    propertyConstraints:
+      shacl.name:
+        pattern: ^_?[a-z]+[0-9]?([A-Z][a-z0-9]+)*$
+    examples:
+      invalid: |
+        properties:
+          name_of_person:
+            type: string
+            example: "John"
+      valid: |
+        properties:
+          nameOfPerson:
+            type: string
+            example: "John"
+  query-parameters-kebab-case:
+    message: "Query parameter: '{{apiContract.paramName}}' must use kebab-case."
+    targetClass: apiContract.Parameter
+    if:
+      propertyConstraints:
+        apiContract.binding:
+          pattern: query
+    then:
+      propertyConstraints:
+        apiContract.paramName:
+          pattern: ^(([a-z][a-z0-9]*)(-[a-z0-9]+)*|_content|_filter|_has|_id|_in|_language|_lastUpdated|_list|_profile|_query|_security|_source|_tag|_text|_contained|_containedType|_count|_elements|_graph|_include|_maxresults|_revinclude|_score|_sort|_summary|_total)$
+    examples:
+      valid: |
+        /RegisteredNurses:
+          get:
+            queryParameter:
+              filter-date:
+                type: string
+      invalid: |
+        /RegisteredNurses:
+          get:
+            queryParameter:
+              filterDate:
+                type: string     
+  resource-names-pascal-case:
+    message: "'{{apiContract.path}}' should be PascalCase. URI parameters must be kebab-case"
+    documentation: |
+      Naming conventions for resources:
+      - Use PascalCase (example: /RegisteredNurses)
+      - Use kebab-case for URI parameters (example: /RegisteredNurses/{nurse-id})
+    targetClass: apiContract.EndPoint
+    propertyConstraints:
+      apiContract.path:
+        pattern: ^\/[A-Z][A-Za-z0-9]*(\/([A-Z][A-Za-z0-9]*|\{[a-z0-9\-]*\}))*$
+    examples:
+      valid: |
+        /RegisteredNurses:
+          /{nurse-id}:
+            get:
+              description: Gets a list of registered nurses
+              responses:
+                200:
+                  description: Ok!
+      invalid: |
+        /registered-nurses:
+          /{nurseId}:
+            get:
+              description: Gets a list of registered nurses
+              responses:
+                200:
+                  description: Not ok ;(

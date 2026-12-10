@@ -1,0 +1,87 @@
+{
+  "organization": {
+    "name": "organization",
+    "description": "Organization",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Organization",
+      "type": "string",
+      "pattern": "^PRV-\\d+$"
+    },
+    "example": ""
+  },
+  "subject": {
+    "name": "subject",
+    "description": "Subject",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Subject",
+      "pattern": "^SRV-\\d+$",
+      "type": "string"
+    },
+    "example": ""
+  },
+  "required-subject": {
+    "name": "subject",
+    "description": "Subject",
+    "required": true,
+    "in": "query",
+    "schema": {
+      "description": "Subject",
+      "pattern": "^SRV-\\d+$",
+      "type": "string"
+    },
+    "example": ""
+  },
+  "reporting-start": {
+    "name": "reporting-start",
+    "description": "Reporting Start Period",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Reporting Start Period",
+      "pattern": "^(19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "type": "string"
+    },
+    "example": ""
+  },
+  "reporting-end": {
+    "name": "reporting-end",
+    "description": "Reporting End Period",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Reporting End Period",
+      "pattern": "^(19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "type": "string"
+    },
+    "example": ""
+  },
+  "_count": {
+    "name": "_count",
+    "description": "Number of records per page",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Number of records per page",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 80
+    },
+    "example": 50
+  },
+  "page": {
+    "name": "page",
+    "description": "Page number",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Page number",
+      "type": "integer",
+      "minimum": 1
+    },
+    "example": 1
+  }
+}

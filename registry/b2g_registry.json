@@ -1,0 +1,1543 @@
+{
+  "apis": [
+    {
+      "api_folder": "assessments",
+      "spec_file": "specs/assessments/assessments-experience-api.json",
+      "title": "Assessments Experience API",
+      "version": "1.0.5",
+      "servers": [],
+      "endpoint_count": 1,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/ClinicalImpression",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "subject",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        }
+      ],
+      "component_schemas": [
+        "ClinicalImpressionType",
+        "ResponseType",
+        "UriType",
+        "IssueType",
+        "CodingType"
+      ]
+    },
+    {
+      "api_folder": "authentication",
+      "spec_file": "specs/authentication/authentication-experience-api.json",
+      "title": "Authentication Experience API",
+      "version": "2.0.2",
+      "servers": [],
+      "endpoint_count": 4,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/oauth2/access-tokens",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [],
+          "header_params": [
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "201",
+            "ref": "#/components/schemas/post-access-tokens-response-datatype"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/oauth2/registration",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [],
+          "header_params": [
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "ref": "#/components/schemas/post-register-token-response-datatype"
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/oauth2/registration/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [],
+          "header_params": [
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "ref": "#/components/schemas/patch-register-token-response-datatype"
+          }
+        },
+        {
+          "method": "DELETE",
+          "path": "/oauth2/registration/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [],
+          "header_params": [
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {}
+        }
+      ],
+      "component_schemas": [
+        "post-access-tokens-request-datatype",
+        "post-access-tokens-response-datatype",
+        "error-response-datatype",
+        "post-register-token-request-datatype",
+        "post-register-token-response-datatype",
+        "patch-register-token-request-datatype",
+        "patch-register-token-response-datatype",
+        "_meta",
+        "access-token-response-type",
+        "type",
+        "uri-type",
+        "oauth2-register-response-type",
+        "oauth2-patch-response-type"
+      ]
+    },
+    {
+      "api_folder": "clients",
+      "spec_file": "specs/clients/clients-experience-api.json",
+      "title": "Clients Experience API",
+      "version": "1.1.11",
+      "servers": [],
+      "endpoint_count": 4,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/Patient",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "identifier",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "_revinclude",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/Patient/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/RelatedPerson",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "patient",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/RelatedPerson/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [
+            {
+              "name": "patient",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        }
+      ],
+      "component_schemas": [
+        "schema",
+        "schema_1",
+        "BundleType",
+        "PatientType",
+        "ResponseType",
+        "RelatedPersonType",
+        "IdentifierType",
+        "LinkType",
+        "EntryType",
+        "IdentifierType_2",
+        "HumanNameType",
+        "AccuracyIndicatorExtensionType",
+        "ContactPointType",
+        "IndigenousStatusExtensionType",
+        "BirthPlaceExtensionType",
+        "AccommodationTypeExtensionType",
+        "EthnicityExtensionType",
+        "LivingArrangementExtensionType",
+        "VeteranOrWidowExtensionType",
+        "PreferredCorrespondenceMethodExtensionType",
+        "AddressType",
+        "ContactType",
+        "CodingType",
+        "CommunicationType",
+        "IssueType",
+        "CodeableConceptType",
+        "RelationshipStatusExtensionType",
+        "LivesWithPatientIndicatorExtensionType",
+        "PrimaryContactIndicatorExtensionType",
+        "PeriodType",
+        "ReferenceType",
+        "CodingType_3"
+      ]
+    },
+    {
+      "api_folder": "provider",
+      "spec_file": "specs/provider/provider-healthcare-service-experience-api.json",
+      "title": "Providers Experience API",
+      "version": "2.2.15",
+      "servers": [],
+      "endpoint_count": 4,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/Organization",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "_count",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "name": "page",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "name": "type",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/Organization/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/HealthcareService",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "organization",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "_count",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "name": "page",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "name": "service-type",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/HealthcareService/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [
+            {
+              "name": "organization",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        }
+      ],
+      "component_schemas": [
+        "BundleType",
+        "OrganizationType",
+        "OutletOrganizationType",
+        "ResponseType",
+        "HealthcareServiceType",
+        "OutletHealthcareServiceType",
+        "IdentifierType",
+        "LinkType",
+        "EntryType",
+        "CodeableConceptType",
+        "IssueType",
+        "ReferenceType",
+        "ServiceItemStatusExtensionType",
+        "ServiceItemAvailabilityExtensionType",
+        "ServiceItemFundingExtensionType",
+        "CodingType",
+        "CodingType_1"
+      ]
+    },
+    {
+      "api_folder": "qi",
+      "spec_file": "specs/qi/quality-indicators-experience-api.json",
+      "title": "Quality Indicators Experience API",
+      "version": "2.0.15",
+      "servers": [],
+      "endpoint_count": 6,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/Questionnaire",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "organization",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "subject",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/Questionnaire/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [
+            {
+              "name": "organization",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "subject",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "ref": "#/components/schemas/QuestionnaireType"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/QuestionnaireResponse",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "organization",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "subject",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "reporting-start",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "reporting-end",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "_count",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "name": "page",
+              "required": false,
+              "type": "integer"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/QuestionnaireResponse",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {}
+        },
+        {
+          "method": "GET",
+          "path": "/QuestionnaireResponse/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [
+            {
+              "name": "organization",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "subject",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "reporting-start",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "reporting-end",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/QuestionnaireResponse/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Source-System",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {}
+        }
+      ],
+      "component_schemas": [
+        "QuestionnaireType",
+        "ResponseType",
+        "BundleType",
+        "QuestionnaireResponseType",
+        "IdentifierType",
+        "CodeType",
+        "QuestionnaireItemType",
+        "IssueType",
+        "LinkType",
+        "EntryType",
+        "ReportingPeriodExtensionType",
+        "DueDateExtensionType",
+        "FirstSubmittedDateExtensionType",
+        "QuestionnaireResponseItemType",
+        "CodingType",
+        "PeriodType",
+        "EnableWhenType",
+        "AnswerOptionType",
+        "InitialType",
+        "CodingType_1",
+        "AnswerType",
+        "QuantityType",
+        "ReferenceType"
+      ]
+    },
+    {
+      "api_folder": "referrals",
+      "spec_file": "specs/referrals/referrals-experience-api.json",
+      "title": "Referrals Experience API",
+      "version": "1.1.9",
+      "servers": [],
+      "endpoint_count": 1,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/ServiceRequest",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "subject",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "performer",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "page",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "name": "_count",
+              "required": false,
+              "type": "integer"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        }
+      ],
+      "component_schemas": [
+        "BundleType",
+        "ServiceRequestType",
+        "ResponseType",
+        "IdentifierType",
+        "LinkType",
+        "EntryType",
+        "CodeableConceptType",
+        "CodingType",
+        "OrderDetailType",
+        "AnnotationType",
+        "ReferenceType",
+        "DueDateExtensionType",
+        "AcceptedDateExtensionType",
+        "RecommendedPeriodExtensionType",
+        "RecommendedServiceFrequencyExtensionType",
+        "RecommendedServiceIntensityExtensionType",
+        "PlannedReviewDateExtensionType",
+        "IssueType",
+        "ParameterType",
+        "CodingType_1"
+      ]
+    },
+    {
+      "api_folder": "registered-nurses",
+      "spec_file": "specs/registered-nurses/registered-nurses-experience-api.json",
+      "title": "Registered Nurses Experience API",
+      "version": "3.0.9",
+      "servers": [],
+      "endpoint_count": 3,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/RegisteredNurseAttendance",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "organization",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "service",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "reporting-period",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "_count",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "name": "page",
+              "required": false,
+              "type": "integer"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/RegisteredNurseAttendance/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [
+            {
+              "name": "organization",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "service",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "reporting-period",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/RegisteredNurseAttendance/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-SVT-Access",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {}
+        }
+      ],
+      "component_schemas": [
+        "BundleType",
+        "IdentifierType",
+        "LinkType",
+        "EntryType",
+        "RegisteredNurseAttendanceType",
+        "ResponseType",
+        "OperationOutcome",
+        "PeriodType",
+        "AttendanceDayType",
+        "IssueType",
+        "NonAttendanceTimeType",
+        "CodingType"
+      ]
+    },
+    {
+      "api_folder": "support-plans",
+      "spec_file": "specs/support-plans/support-plans-experience-api.json",
+      "title": "Support Plans Experience API",
+      "version": "1.0.11",
+      "servers": [],
+      "endpoint_count": 6,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/CarePlan",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "identifier",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "_include",
+              "required": false,
+              "type": "array"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/Coverage",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [],
+          "query_params": [
+            {
+              "name": "identifier",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/Coverage/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [
+            {
+              "name": "identifier",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/Condition/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [
+            {
+              "name": "subject",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/Goal/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [
+            {
+              "name": "subject",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/Task/{id}",
+          "operation_id": "",
+          "summary": "",
+          "path_params": [
+            {
+              "name": "id",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "query_params": [
+            {
+              "name": "subject",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "header_params": [
+            {
+              "name": "transaction_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "X-Federated-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Outlet-Id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "X-Correlation-Id",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "success_response": {
+            "status": "200",
+            "type": "array"
+          }
+        }
+      ],
+      "component_schemas": [
+        "BundleType",
+        "CarePlanType",
+        "ResponseType",
+        "CoverageType",
+        "ConditionType",
+        "GoalType",
+        "TaskType",
+        "IdentifierType",
+        "LinkType",
+        "EntryType",
+        "CodeableConceptType",
+        "ReferenceType",
+        "CodeableReferenceType",
+        "ActivityType",
+        "IssueType",
+        "PlaceAssignedExtensionType",
+        "PlaceAssignedDateExtensionType",
+        "TakeUpDeadlineDateExtensionType",
+        "CodingType",
+        "TargetType",
+        "AnnotationType",
+        "CodingType_1"
+      ]
+    }
+  ]
+}

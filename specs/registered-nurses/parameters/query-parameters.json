@@ -1,0 +1,75 @@
+{
+  "organization": {
+    "name": "organization",
+    "description": "Provider Id",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Provider Id",
+      "type": "string",
+      "pattern": "^PRV-\\d+$"
+    },
+    "example": "PRV-1122"
+  },
+  "service": {
+    "name": "service",
+    "description": "Service Id",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Service Id",
+      "type": "string",
+      "pattern": "^SRV-\\d+$"
+    },
+    "example": "SRV-1111"
+  },
+  "summary": {
+    "name": "summary",
+    "description": "Attendance Summary",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Attendance Summary",
+      "type": "string",
+      "pattern": "^(true|false)$"
+    },
+    "example": "false"
+  },
+  "reporting-period": {
+    "name": "reporting-period",
+    "description": "Attendance Reporting Period",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Attendance Reporting Period",
+      "type": "string",
+      "pattern": "^(19|20)\\d{2}\\-(0[1-9]|1[012])$"
+    },
+    "example": "2023-09"
+  },
+  "_count": {
+    "name": "_count",
+    "description": "Number of records per page",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Number of records per page",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 80
+    },
+    "example": 50
+  },
+  "page": {
+    "name": "page",
+    "description": "Page number",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Page number",
+      "type": "integer",
+      "minimum": 1
+    },
+    "example": 1
+  }
+}

@@ -1,0 +1,84 @@
+#%Validation Profile 1.0
+profile: Internal API Naming Standards
+description: This ruleset contains rules for APIs based on Internal naming standards. These include :-
+  URI Resource Names use kebab-case
+  URI Parameters use kebab-case
+  Query Parameters use snake_case
+  Field Names use camelCase or snake_case
+tags:
+  - naming-standards
+violation:
+  - field-names-camel-case
+  - query-parameters-snake-case
+  - resource-names-kebab-case
+validations:
+  field-names-camel-case:
+    message: "Field names: field '{{shacl.name}}' must use camelCase OR snake_case. Avoid dashes."
+    targetClass: shacl.PropertyShape
+    propertyConstraints:
+      shacl.name:
+        pattern: ^(([a-z][a-z0-9]*)([_A-Z][a-z0-9]+)*|_meta)$
+    examples:
+      valid: |
+        properties:
+          name_of_person:
+            type: string
+            example: "John"
+          userAge:
+            type: integer
+      invalid: |
+        properties:
+          name-of-person:
+            type: string
+            example: "John"
+          user-age:
+            type: integer
+  query-parameters-snake-case:
+    message: "Query parameter: '{{apiContract.paramName}}' must use snake_case."
+    targetClass: apiContract.Parameter
+    if:
+      propertyConstraints:
+        apiContract.binding:
+          pattern: query
+    then:
+      propertyConstraints:
+        apiContract.paramName:
+          pattern: ^([a-z][a-z0-9]*)(_[a-z0-9]+)*$
+    examples:
+      valid: |
+        /RegisteredNurses:
+          get:
+            queryParameter:
+              filter_date:
+                type: string
+      invalid: |
+        /RegisteredNurses:
+          get:
+            queryParameter:
+              filterDate:
+                type: string     
+  resource-names-kebab-case:
+    message: "'{{apiContract.path}}' must use kebab-case."
+    documentation: |
+      Naming conventions for resources:
+      - Use kebab-case for URI resources (example: /nurse-eligibility-supplement)
+      - Use kebab-case for URI parameters (example: /nurse-eligibility-supplement/{nurse-id})
+    targetClass: apiContract.EndPoint
+    propertyConstraints:
+      apiContract.path:
+        pattern: ^[a-z0-9\/\{\}-]+$
+    examples:
+      valid: |
+        /nurse-eligibility-supplement:
+          get:
+            description: Get details of a registered nurses supplement eligibility
+            responses:
+              200:
+                description: Ok!
+      invalid: |
+        /NurseEligibilitySupplement:
+          get:
+            description: Get details of a registered nurses supplement eligibility
+            responses:
+              200:
+                description: Not ok ;(

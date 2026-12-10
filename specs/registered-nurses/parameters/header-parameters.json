@@ -1,0 +1,58 @@
+{
+  "transaction-id": {
+    "name": "transaction_id",
+    "description": "The Transaction ID of the consumer",
+    "required": false,
+    "in": "header",
+    "schema": {
+      "description": "The Transaction ID of the consumer",
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9\\-\\_]*$"
+    },
+    "example": "86032cbe-a804-4c3b-86ce-ec3041e3effc"
+  },
+  "x-federated-id": {
+    "name": "X-Federated-Id",
+    "description": "This is the enterprise email address of the user when their GPMS account was created",
+    "required": false,
+    "in": "header",
+    "schema": {
+      "description": "This is the enterprise email address of the user when their GPMS account was created",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9\\_\\-@.]+$"
+    },
+    "example": "B2GCMAPIUser@b2g.com"
+  },
+  "x-svt-access": {
+    "name": "X-SVT-Access",
+    "description": "Use this flag to switch between the mock service (false) and the integrated system (true)",
+    "required": false,
+    "in": "header",
+    "schema": {
+      "description": "Use this flag to switch between the mock service (false) and the integrated system (true)",
+      "type": "boolean"   
+    },
+    "example": true
+  },
+  "correlation_id": {
+    "name": "X-Correlation-Id",
+    "description": "The Correlation ID of the consumer",
+    "required": false,
+    "in": "header",
+    "schema": {
+      "description": "The Correlation ID of the consumer",
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "example": "86032cbe-a804-4c3b-86ce-ec3041e3effc"
+  },
+  "x_correlation_id": {  
+    "description": "Correlation ID for tracing the request",
+    "required": true,
+    "schema": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "example": "86032cbe-a804-4c3b-86ce-ec3041e3effc"
+  }
+}

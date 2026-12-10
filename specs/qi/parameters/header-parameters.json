@@ -1,0 +1,83 @@
+{
+  "authorization": {
+    "name": "authorization",
+    "description": "Bearer {JWT Token}",
+    "required": true,
+    "in": "header",
+    "schema": {
+      "description": "Bearer {JWT Token}",
+      "example": "Bearer rzYfAAUCas_9LNMP1jsmesfrmUxw31Q8CkniJ0v2cbcCzcIr-fU0WoR0lZ315LO2qWiTNA39mPU-2uqdGfo-hg",
+      "type": "string",
+      "pattern": "Bearer\\s[A-Za-z0-9-_]*.[A-Za-z0-9-_]*.[A-Za-z0-9-_]*"
+    }
+  },
+  "transaction_id": {
+    "name": "transaction_id",
+    "description": "The Transaction ID of the consumer",
+    "required": false,
+    "in": "header",
+    "schema": {
+      "description": "The Transaction ID of the consumer",
+      "example": "86032cbe-a804-4c3b-86ce-ec3041e3effc",
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9\\-\\_]*$"
+    }
+  },
+  "x_svt_access": {
+    "name": "X-SVT-Access",
+    "description": "Use this flag to switch between the mock service (false) and the integrated system (true)",
+    "required": false,
+    "in": "header",
+    "schema": {
+      "description": "Use this flag to switch between the mock service (false) and the integrated system (true)",
+      "example": true,
+      "type": "boolean"      
+    }    
+  },
+  "x-federated-id": {
+    "name": "X-Federated-Id",
+    "description": "Digital ID in RAM for the GPMS user",
+    "required": false,
+    "in": "header",
+    "schema": {
+      "description": "Digital ID in RAM for the GPMS user",
+      "example": "john.smith@acme.com.au",
+      "type": "string",
+      "pattern": "^\\S+@\\S+.\\S+$"
+    }
+  },
+  "correlation_id": {
+    "name": "X-Correlation-Id",
+    "description": "The Correlation ID of the consumer",
+    "required": false,
+    "in": "header",
+    "schema": {
+      "description": "The Correlation ID of the consumer",
+      "example": "86032cbe-a804-4c3b-86ce-ec3041e3effc",
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    }
+  },
+  "x_correlation_id": {  
+    "description": "Correlation ID for tracing the request",
+    "schema": {
+      "type": "string",
+      "required": "true",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "example": "86032cbe-a804-4c3b-86ce-ec3041e3effc"
+  }
+},
+  "X-Source-System": {
+      "name": "X-Source-System",
+      "description": "Use this flag to identify the source system",
+      "required": false,
+      "in": "header",
+      "schema": {
+        "description": "Use this flag to identify the source system",
+        "example": "Salesforce",        
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9 _-]+$"
+      }    
+  }
+
+}

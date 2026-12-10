@@ -1,0 +1,47 @@
+{
+  "identifier": {
+    "name": "identifier",
+    "description": "Patient Id",
+    "required": true,
+    "in": "query",
+    "schema": {
+      "description": "Patient Id",
+      "type": "string",
+      "pattern": "^AC[0-9]{8}$"
+    }
+  },
+  "id": {
+    "name": "id",
+    "description": "Patient Id",
+    "required": true,
+    "in": "path",
+    "schema": {
+      "description": "Patient Id",
+      "type": "string",
+      "pattern": "^AC[0-9]{8}$"
+    }
+  },
+  "_revinclude": {
+    "name": "_revinclude",
+    "description": "Include additional resource into Bundle",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "List of resource to include",
+      "type": "string",
+      "enum": [ "RelatedPerson:patient" ],
+      "pattern": "^(RelatedPerson:patient)$"
+    }
+  },
+  "patient": {
+    "name": "patient",
+    "description": "Patient Id",
+    "required": true,
+    "in": "query",
+    "schema": {
+      "description": "Patient Id",
+      "type": "string",
+      "pattern": "^AC[0-9]{8}$"
+    }
+  }
+}

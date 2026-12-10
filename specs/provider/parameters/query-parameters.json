@@ -1,0 +1,65 @@
+{
+  "organizationId": {
+    "name": "organization",
+    "description": "Organization Id",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Organization Id",
+      "type": "string",
+      "pattern": "^(ARCH-\\d+$)|(OUT-[A-Za-z0-9](?:-[A-Za-z0-9]+){1,2}$)"
+    }
+  },
+  "_count": {
+    "name": "_count",
+    "description": "Number of records per page",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Number of records per page",
+      "example": 50,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 80,
+      "default": 50
+    }
+  },
+  "page": {
+    "name": "page",
+    "description": "Page number",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Page number",
+      "example": 1,
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "type": {
+    "name": "type",
+    "description": "Organization Type",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Organization Type",
+      "example": "regprov",
+      "type": "string",      
+      "enum": ["regprov", "arch", "out"],
+      "pattern": "^(regprov|arch|out)$"
+    }
+  },
+  "service-type": {
+    "name": "service-type",
+    "description": "Service Type",
+    "required": false,
+    "in": "query",
+    "schema": {
+      "description": "Service Type",
+      "example": "all",
+      "type": "string",      
+      "enum": ["all"],
+      "pattern": "^(all)$"
+    }
+  }
+}
