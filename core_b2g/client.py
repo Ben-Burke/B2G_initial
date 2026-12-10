@@ -11,7 +11,7 @@ class B2GClient:
         self.auth = TokenManager(self.config)
         self.session = requests.Session()
 
-    def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
+    def _headers(self, extra: dict[str, str | None] | None = None) -> dict[str, str]:
         headers = {
             "Authorization": f"Bearer {self.auth.get_token()}",
             "client_id": self.config.client_id,
@@ -22,7 +22,11 @@ class B2GClient:
         if self.config.federated_id:
             headers["X-Federated-Id"] = self.config.federated_id
         if extra:
-            headers.update(extra)
+            for k, v in extra.items():
+                if v is None:
+                    headers.pop(k, None)
+                else:
+                    headers[k] = v
         return headers
 
     def request(
@@ -32,10 +36,16 @@ class B2GClient:
         path: str,
         params: dict[str, Any] | None = None,
         json_body: dict[str, Any] | None = None,
+        extra_headers: dict[str, str | None] | None = None,
     ) -> requests.Response:
         api_base = self.config.api_urls[api]
         url = f"{api_base}/{path.lstrip('/')}"
-        headers = self._headers({"Content-Type": "application/json"} if json_body else None)
+        merged_extra: dict[str, str | None] = {}
+        if json_body is not None:
+            merged_extra["Content-Type"] = "application/json"
+        if extra_headers:
+            merged_extra.update(extra_headers)
+        headers = self._headers(merged_extra or None)
         return self.session.request(
             method=method.upper(),
             url=url,
@@ -45,11 +55,29 @@ class B2GClient:
             timeout=30,
         )
 
-    def get(self, api: str, path: str, params: dict[str, Any] | None = None) -> requests.Response:
-        return self.request("GET", api, path, params=params)
+    def get(
+        self,
+        api: str,
+        path: str,
+        params: dict[str, Any] | None = None,
+        extra_headers: dict[str, str | None] | None = None,
+    ) -> requests.Response:
+        return self.request("GET", api, path, params=params, extra_headers=extra_headers)
 
-    def post(self, api: str, path: str, json_body: dict[str, Any]) -> requests.Response:
-        return self.request("POST", api, path, json_body=json_body)
+    def post(
+        self,
+        api: str,
+        path: str,
+        json_body: dict[str, Any],
+        extra_headers: dict[str, str | None] | None = None,
+    ) -> requests.Response:
+        return self.request("POST", api, path, json_body=json_body, extra_headers=extra_headers)
 
-    def patch(self, api: str, path: str, json_body: dict[str, Any]) -> requests.Response:
-        return self.request("PATCH", api, path, json_body=json_body)
+    def patch(
+        self,
+        api: str,
+        path: str,
+        json_body: dict[str, Any],
+        extra_headers: dict[str, str | None] | None = None,
+    ) -> requests.Response:
+        return self.request("PATCH", api, path, json_body=json_body, extra_headers=extra_headers)
