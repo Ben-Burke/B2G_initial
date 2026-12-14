@@ -51,7 +51,16 @@ class B2GConfig:
         if os.getenv("B2G_RN_URL"):
             api_urls["registered-nurses"] = os.environ["B2G_RN_URL"].rstrip("/")
         if os.getenv("B2G_QI_URL"):
-            api_urls["qi"] = os.environ["B2G_QI_URL"].rstrip("/")            
+            api_urls["qi"] = os.environ["B2G_QI_URL"].rstrip("/")     
+        if os.getenv("B2G_SUPPORT_PLANS_URL"):
+            api_urls["support-plans"] = os.environ["B2G_SUPPORT_PLANS_URL"].rstrip("/")
+        if os.getenv("B2G_REFERRALS_URL"):
+            api_urls["referrals"] = os.environ["B2G_REFERRALS_URL"].rstrip("/")
+        if os.getenv("B2G_ASSESSMENTS_URL"):
+            api_urls["assessments"] = os.environ["B2G_ASSESSMENTS_URL"].rstrip("/")
+        if os.getenv("B2G_CLIENTS_URL"):
+            api_urls["clients"] = os.environ["B2G_CLIENTS_URL"].rstrip("/")
+        
 
         return cls(
             client_id=client_id,
