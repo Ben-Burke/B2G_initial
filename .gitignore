@@ -30,3 +30,4 @@ dist/
 *.log
 data/
 call_logs/
+.b2g_token_cache.json

@@ -1,7 +1,12 @@
+import json
+import os
 import time
 import uuid
+from pathlib import Path
 import requests
 from core_b2g.config import B2GConfig, API_PREFIXES
+
+TOKEN_CACHE_PATH = Path(".b2g_token_cache.json")
 
 
 class TokenManager:
@@ -10,10 +15,47 @@ class TokenManager:
         self._access_token: str | None = None
         self._expires_at: float = 0.0
 
+    def _load_cached_token(self, now: float) -> str | None:
+        if not TOKEN_CACHE_PATH.exists():
+            return None
+        try:
+            cached = json.loads(TOKEN_CACHE_PATH.read_text(encoding="utf-8"))
+            if (
+                cached.get("client_id") == self.config.client_id
+                and cached.get("access_token")
+                and now < float(cached.get("expires_at", 0.0))
+            ):
+                self._access_token = cached["access_token"]
+                self._expires_at = float(cached["expires_at"])
+                return self._access_token
+        except (ValueError, KeyError, OSError):
+            return None
+        return None
+
+    def _save_cached_token(self) -> None:
+        try:
+            TOKEN_CACHE_PATH.write_text(
+                json.dumps(
+                    {
+                        "client_id": self.config.client_id,
+                        "access_token": self._access_token,
+                        "expires_at": self._expires_at,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            os.chmod(TOKEN_CACHE_PATH, 0o600)
+        except OSError:
+            pass
+
     def get_token(self, force_refresh: bool = False) -> str:
         now = time.time()
-        if not force_refresh and self._access_token and now < self._expires_at:
-            return self._access_token
+        if not force_refresh:
+            if self._access_token and now < self._expires_at:
+                return self._access_token
+            cached = self._load_cached_token(now)
+            if cached:
+                return cached
 
         auth_base = self.config.api_urls["authentication"]
         url = auth_base if auth_base.endswith("/access-tokens") else f"{auth_base}/oauth2/access-tokens"
@@ -40,4 +82,5 @@ class TokenManager:
         self._access_token = payload["access_token"]
         ttl = int(payload.get("expires_in", 299))
         self._expires_at = now + max(ttl - 15, 10)
+        self._save_cached_token()
         return self._access_token

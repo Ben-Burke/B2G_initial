@@ -30,6 +30,7 @@ for script in scripts/run_*.py; do
         failed_suites+=("$script (test failures)")
     fi
     echo
+    sleep "${SUITE_DELAY}"
 done
 
 echo "============================================================"
