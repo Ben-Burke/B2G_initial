@@ -2,6 +2,7 @@
 """Execute Mock=Y test cases from the Client Management SVT Excel Test Harness."""
 
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -111,6 +112,8 @@ def main() -> None:
         params = parse_query_list(row[query_col])
         extra_headers = parse_headers(row[idx["API \nRequest Header"]])
         expected_code = int(row[idx["Expected HTTP Response Code"]])
+        if os.getenv("B2G_POSITIVE_ONLY") == "1" and expected_code >= 400:
+            continue
 
         method, path = parse_method_and_path(steps, uri_params)
         resp = client.request(
@@ -150,6 +153,8 @@ def main() -> None:
             },
         }
         (log_dir / f"{tc_id}.json").write_text(json.dumps(log_payload, indent=2), encoding="utf-8")
+        if os.getenv("B2G_SMOKE") == "1":
+            break
 
     print(f"\nDone: {passed} passed, {failed} failed. Call logs saved to {log_dir}/")
 

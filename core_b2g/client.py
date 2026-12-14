@@ -1,3 +1,5 @@
+import os
+import time
 import uuid
 from typing import Any
 import requests
@@ -45,15 +47,32 @@ class B2GClient:
             merged_extra["Content-Type"] = "application/json"
         if extra_headers:
             merged_extra.update(extra_headers)
-        headers = self._headers(merged_extra or None)
-        return self.session.request(
-            method=method.upper(),
-            url=url,
-            headers=headers,
-            params=params,
-            json=json_body,
-            timeout=30,
-        )
+
+        cooldown = int(os.getenv("B2G_WAF_COOLDOWN", "65"))
+        for attempt in range(2):
+            headers = self._headers(merged_extra or None)
+            resp = self.session.request(
+                method=method.upper(),
+                url=url,
+                headers=headers,
+                params=params,
+                json=json_body,
+                timeout=30,
+            )
+            if (
+                resp.status_code == 403
+                and "volt-adc" in resp.headers.get("server", "").lower()
+                and attempt == 0
+            ):
+                print(f"  [WAF] volt-adc 403 on {path}; waiting {cooldown}s for cooldown...", flush=True)
+                time.sleep(cooldown)
+                continue
+            break
+
+        delay = float(os.getenv("B2G_REQUEST_DELAY", "0"))
+        if delay > 0:
+            time.sleep(delay)
+        return resp
 
     def get(
         self,

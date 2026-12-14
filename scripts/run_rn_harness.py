@@ -2,6 +2,7 @@
 """Execute Mock=Yes test cases from the Registered Nurses SVT Excel Test Harness."""
 
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -168,6 +169,8 @@ def main() -> None:
             },
         }
         (log_dir / f"{tc_id}.json").write_text(json.dumps(log_payload, indent=2), encoding="utf-8")
+        if os.getenv("B2G_SMOKE") == "1":
+            break
 
     print(f"\nDone: {passed} passed, {failed} failed. Call logs saved to {log_dir}/")
 
